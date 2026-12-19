@@ -1,4 +1,11 @@
-2026.09.22 16:39:03,303	INFO	3	com.l2journey.commons.util.IXmlReader	Network Config: ipconfig.xml exists, using manual configuration...
-2026.09.22 16:39:03,468	INFO	3	com.l2journey.Config	Loaded 6 Filter Words.
-2026.09.22 16:39:03,483	INFO	3	com.l2journey.gameserver.GameServer	------------------------------------------------=[ Database ]
-2026.09.22 16:39:03,646	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.09.22 16:39:19,307	INFO	3	com.l2journey.commons.util.IXmlReader	Network Config: ipconfig.xml exists, using manual configuration...
+2026.09.22 16:39:19,472	INFO	3	com.l2journey.Config	Loaded 6 Filter Words.
+2026.09.22 16:39:19,487	INFO	3	com.l2journey.gameserver.GameServer	------------------------------------------------=[ Database ]
+2026.09.22 16:39:19,650	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.09.22 16:40:19,663	SEVERE	3	com.l2journey.commons.database.DatabaseFactory	Database: Problem initializing connection pool.
+2026.09.22 16:40:19,684	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------------=[ ThreadPool ]
+2026.09.22 16:40:19,689	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
+2026.09.22 16:40:19,690	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 8 high priority threads.
+2026.09.22 16:40:19,695	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 32 total threads.
+2026.09.22 16:40:19,695	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 16 total threads.
+2026.09.22 16:40:19,696	INFO	3	com.l2journey.gameserver.GameServer	-----------------------------------------------=[ IdManager ]
