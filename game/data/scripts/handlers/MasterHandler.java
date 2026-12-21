@@ -202,6 +202,7 @@ import handlers.chathandlers.ChatWhisper;
 import handlers.communityboard.BufferBoard;
 import handlers.communityboard.BufferBoardPremium;
 import handlers.communityboard.ClanBoard;
+import handlers.communityboard.CommunityBosses;
 import handlers.communityboard.DropSearchBoard;
 import handlers.communityboard.FavoriteBoard;
 import handlers.communityboard.FriendsBoard;
@@ -505,6 +506,7 @@ public class MasterHandler
 			BufferBoard.class,
 			Config.isCommunityPremiumBufferEnabled() ? BufferBoardPremium.class : null,
 			ClanBoard.class,
+			CommunityBosses.class,
 			DropSearchBoard.class,
 			FavoriteBoard.class,
 			FriendsBoard.class,

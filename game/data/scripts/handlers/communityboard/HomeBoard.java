@@ -147,14 +147,14 @@ public class HomeBoard implements IParseBoardHandler
 	}
 	
 	/**
-	 * Builds the top row with feature cards (Buffer, Buffer Premium, DropSearch, Teleport). Cards are filtered by their corresponding configs and resized to fit the 720px row.
+	 * Builds the top row with feature cards (Buffer, Buffer Premium, DropSearch, Teleport, Raid Bosses). Cards are resized to fit the 720px row.
 	 * @param lang player language code
 	 * @return the HTML fragment, or empty string if no card is enabled
 	 */
 	private static String buildTopFeaturesBlock(String lang)
 	{
 		// Cells in fixed display order: { icon, title, subtitle, button_label, button_action }.
-		final List<String[]> cells = new ArrayList<>(4);
+		final List<String[]> cells = new ArrayList<>(5);
 		if (Config.COMMUNITYBOARD_BUFFER)
 		{
 			cells.add(new String[]
@@ -199,13 +199,21 @@ public class HomeBoard implements IParseBoardHandler
 				"bypass _bbstop;gatekeeper/main.html"
 			});
 		}
+		cells.add(new String[]
+		{
+			"Icon.skill5861",
+			localize(lang, "Raid Bosses", "Chefes de Raid"),
+			localize(lang, "Check status, location and drops.", "Consulte status, localizacao e drops."),
+			localize(lang, "Boss Status", "Status dos Bosses"),
+			"bypass _bbsbosslist 1 0"
+		});
 		
 		if (cells.isEmpty())
 		{
 			return "";
 		}
 		
-		// Each cell shares the 720px row equally (max 4 cells).
+		// Each cell shares the 720px row equally (max 5 cells).
 		final int count = cells.size();
 		final int cellWidth = 720 / count;
 		final int innerWidth = cellWidth - 4; // accounts for cellpadding/spacing.

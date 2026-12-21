@@ -1,0 +1,33 @@
+<html noscrollbar>
+<head><title>Raid Boss Status</title></head>
+<body>
+<table width=760 cellpadding=0 cellspacing=0>
+	<tr><td align=center>
+		<table width=720 cellpadding=8 cellspacing=0 bgcolor="1A1919">
+			<tr>
+				<td width=310>
+					<font name="__SYSTEMWORLDFONT" color="F26262">Raid Boss Status</font><br>
+					<font color="AFA196">Search and sort the raid bosses configured on this server.</font>
+				</td>
+				<td align=right>
+					<edit var="search" width=180 height=15>
+					<button value="Search" action="bypass _bbsbosslist 1 0 $search" width=90 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF">
+					<button value="Refresh" action="bypass _bbsbosslist %sort% %page% %search%" width=90 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF">
+				</td>
+			</tr>
+		</table>
+		<br>
+		<table width=720 cellpadding=3 cellspacing=0>
+			<tr>
+				<td width=300><button value="Boss Name" action="bypass _bbsbosslist %nameSort% 0 %search%" width=285 height=24 back="L2UI_CT1.ListCTRL_DF_Title_Down" fore="L2UI_CT1.ListCTRL_DF_Title"></td>
+				<td width=70><button value="Level" action="bypass _bbsbosslist %levelSort% 0 %search%" width=70 height=24 back="L2UI_CT1.ListCTRL_DF_Title_Down" fore="L2UI_CT1.ListCTRL_DF_Title"></td>
+				<td width=120><button value="Status" action="bypass _bbsbosslist %statusSort% 0 %search%" width=120 height=24 back="L2UI_CT1.ListCTRL_DF_Title_Down" fore="L2UI_CT1.ListCTRL_DF_Title"></td>
+				<td width=180 align=center><font color="AFA196">Details</font></td>
+			</tr>
+		</table>
+		%bossRows%
+		<br>%navigation%
+	</td></tr>
+</table>
+</body>
+</html>

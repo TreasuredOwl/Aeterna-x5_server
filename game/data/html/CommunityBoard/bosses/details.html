@@ -1,0 +1,51 @@
+<html noscrollbar>
+<head><title>Raid Boss Details</title></head>
+<body>
+<table width=760 cellpadding=0 cellspacing=0>
+	<tr><td align=center>
+		<table width=720 cellpadding=8 cellspacing=0 bgcolor="1A1919">
+			<tr>
+				<td width=300>
+					<font name="__SYSTEMWORLDFONT" color="F26262">Raid Boss Details</font><br>
+					<font color="AFA196">View status, combat attributes, drops, and location.</font>
+				</td>
+				<td align=right>
+					<edit var="search" width=180 height=15>
+					<button value="Search" action="bypass _bbsbosslist 1 0 $search" width=90 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF">
+					<button value="Refresh" action="bypass _bbsboss %sort% %page% %bossId% view %search%" width=90 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF">
+				</td>
+			</tr>
+		</table>
+		<br>
+		<table width=700 cellpadding=6 cellspacing=0 bgcolor="201D17">
+			<tr><td width=170>Name</td><td><font color="F26262">%name%</font></td></tr>
+			<tr><td>NPC ID</td><td>%bossId%</td></tr>
+			<tr><td>Level</td><td>%level%</td></tr>
+			<tr><td>Status</td><td><font color="%statusColor%">%status%</font></td></tr>
+			<tr><td>HP</td><td>%currentHp% / %maxHp%</td></tr>
+			<tr><td>MP</td><td>%currentMp% / %maxMp%</td></tr>
+			<tr><td>EXP</td><td>%exp%</td></tr>
+			<tr><td>Spawn location</td><td>%spawnX%, %spawnY%, %spawnZ%</td></tr>
+		</table>
+		<br>
+		<table width=700 cellpadding=6 cellspacing=0 bgcolor="292722">
+			<tr><td colspan=4 align=center><font color="F26262">Combat</font></td></tr>
+			<tr><td>P. Atk: %pAtk%</td><td>M. Atk: %mAtk%</td><td>P. Def: %pDef%</td><td>M. Def: %mDef%</td></tr>
+			<tr><td>Atk. Spd: %pAtkSpd%</td><td>Cast. Spd: %mAtkSpd%</td><td>Crit. Rate: %crit%</td><td></td></tr>
+			<tr><td>STR: %str%</td><td>DEX: %dex%</td><td>CON: %con%</td><td>INT: %int%</td></tr>
+			<tr><td>WIT: %wit%</td><td>MEN: %men%</td><td colspan=2></td></tr>
+		</table>
+		<br>
+		<table width=700 cellpadding=4 cellspacing=0>
+			<tr>
+				<td align=center><button value="Show Location" action="bypass _bbsboss %sort% %page% %bossId% location %search%" width=150 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF"></td>
+				<td align=center><button value="View Drops" action="bypass _bbsbossdrops %bossId% 0 %sort% %page% %search%" width=150 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF"></td>
+				<td align=center><button value="Teleport to Boss" action="bypass _bbsboss %sort% %page% %bossId% teleport %search%" width=150 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF"></td>
+				<td align=center><button value="Clear Marker" action="bypass _bbsboss %sort% %page% %bossId% clear %search%" width=130 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF"></td>
+			</tr>
+			<tr><td colspan=4 align=center><button value="Back to List" action="bypass _bbsbosslist %sort% %page% %search%" width=160 height=25 back="L2UI_CT1.Button_DF_Down" fore="L2UI_ct1.Button_DF"></td></tr>
+		</table>
+	</td></tr>
+</table>
+</body>
+</html>

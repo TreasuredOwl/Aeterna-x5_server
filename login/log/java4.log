@@ -1,66 +1,20 @@
-2026.12.21 23:42:57,740	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
-2026.12.21 23:42:58,661	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: Initialized with a valid connection.
-2026.12.21 23:42:58,686	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
-2026.12.21 23:42:58,710	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 2 total threads.
-2026.12.21 23:42:58,720	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 2 total threads.
-2026.12.21 23:42:58,724	INFO	3	com.l2journey.loginserver.LoginController	Loading LoginController...
-2026.12.21 23:42:59,745	INFO	3	com.l2journey.loginserver.LoginController	Cached 10 KeyPairs for RSA communication.
-2026.12.21 23:42:59,841	INFO	3	com.l2journey.loginserver.LoginController	Stored 20 keys for Blowfish communication.
-2026.12.21 23:43:00,058	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 127 server names.
-2026.12.21 23:43:00,114	SEVERE	3	com.l2journey.loginserver.GameServerTable	Error loading registered game servers!
-2026.12.21 23:43:00,121	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 0 registered Game Servers.
-2026.12.21 23:43:00,211	INFO	3	com.l2journey.loginserver.GameServerTable	Cached 10 RSA keys for Game Server communication.
-2026.12.21 23:43:00,227	INFO	3	com.l2journey.loginserver.LoginServer	Loaded 2 IP Bans.
-2026.12.21 23:43:00,230	INFO	3	com.l2journey.loginserver.LoginServer	Scheduled LS restart after 24 hours.
-2026.12.21 23:43:00,234	INFO	3	com.l2journey.loginserver.LoginServer	Listening for GameServers on 127.0.0.1:9014
-2026.12.21 23:43:00,262	INFO	3	com.l2journey.loginserver.LoginServer	LoginServer: is now listening on: 127.0.0.1:2106
-2026.12.21 23:44:29,840	WARNING	46	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:29,842	INFO	46	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:44:34,876	WARNING	47	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:34,877	INFO	47	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:44:39,891	WARNING	48	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:39,892	INFO	48	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:44:44,958	WARNING	49	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:44,958	INFO	49	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:44:50,019	WARNING	50	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:50,020	INFO	50	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:44:55,050	WARNING	51	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:44:55,050	INFO	51	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:00,071	WARNING	52	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:00,072	INFO	52	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:05,099	WARNING	53	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:05,100	INFO	53	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:10,121	WARNING	54	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:10,121	INFO	54	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:15,133	WARNING	55	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:15,134	INFO	55	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:20,154	WARNING	56	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:20,155	INFO	56	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:25,160	WARNING	57	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:25,161	INFO	57	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:30,173	WARNING	58	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:30,174	INFO	58	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:35,184	WARNING	59	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:35,185	INFO	59	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:40,204	WARNING	60	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:40,205	INFO	60	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:45,214	WARNING	61	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:45,214	INFO	61	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:50,219	WARNING	62	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:50,219	INFO	62	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:45:55,226	WARNING	63	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:45:55,226	INFO	63	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:00,230	WARNING	64	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:00,231	INFO	64	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:05,266	WARNING	65	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:05,266	INFO	65	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:10,283	WARNING	66	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:10,283	INFO	66	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:15,301	WARNING	67	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:15,302	INFO	67	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:20,305	WARNING	68	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:20,307	INFO	68	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:25,331	WARNING	69	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:25,333	INFO	69	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:46:30,339	WARNING	70	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:46:30,340	INFO	70	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
+2026.12.21 23:48:36,480	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.12.21 23:48:37,015	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: Initialized with a valid connection.
+2026.12.21 23:48:37,041	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
+2026.12.21 23:48:37,051	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 2 total threads.
+2026.12.21 23:48:37,053	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 2 total threads.
+2026.12.21 23:48:37,058	INFO	3	com.l2journey.loginserver.LoginController	Loading LoginController...
+2026.12.21 23:48:37,890	INFO	3	com.l2journey.loginserver.LoginController	Cached 10 KeyPairs for RSA communication.
+2026.12.21 23:48:37,937	INFO	3	com.l2journey.loginserver.LoginController	Stored 20 keys for Blowfish communication.
+2026.12.21 23:48:38,078	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 127 server names.
+2026.12.21 23:48:38,124	SEVERE	3	com.l2journey.loginserver.GameServerTable	Error loading registered game servers!
+2026.12.21 23:48:38,129	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 0 registered Game Servers.
+2026.12.21 23:48:38,227	INFO	3	com.l2journey.loginserver.GameServerTable	Cached 10 RSA keys for Game Server communication.
+2026.12.21 23:48:38,237	INFO	3	com.l2journey.loginserver.LoginServer	Loaded 2 IP Bans.
+2026.12.21 23:48:38,239	INFO	3	com.l2journey.loginserver.LoginServer	Scheduled LS restart after 24 hours.
+2026.12.21 23:48:38,243	INFO	3	com.l2journey.loginserver.LoginServer	Listening for GameServers on 127.0.0.1:9014
+2026.12.21 23:48:38,287	INFO	3	com.l2journey.loginserver.LoginServer	LoginServer: is now listening on: 127.0.0.1:2106
+2026.12.21 23:49:47,200	WARNING	46	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
+2026.12.21 23:49:47,202	INFO	46	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
+2026.12.21 23:49:52,209	WARNING	47	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
+2026.12.21 23:49:52,209	INFO	47	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed

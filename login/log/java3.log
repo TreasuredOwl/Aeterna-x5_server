@@ -1,20 +1,15 @@
-2026.12.21 23:48:36,480	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
-2026.12.21 23:48:37,015	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: Initialized with a valid connection.
-2026.12.21 23:48:37,041	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
-2026.12.21 23:48:37,051	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 2 total threads.
-2026.12.21 23:48:37,053	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 2 total threads.
-2026.12.21 23:48:37,058	INFO	3	com.l2journey.loginserver.LoginController	Loading LoginController...
-2026.12.21 23:48:37,890	INFO	3	com.l2journey.loginserver.LoginController	Cached 10 KeyPairs for RSA communication.
-2026.12.21 23:48:37,937	INFO	3	com.l2journey.loginserver.LoginController	Stored 20 keys for Blowfish communication.
-2026.12.21 23:48:38,078	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 127 server names.
-2026.12.21 23:48:38,124	SEVERE	3	com.l2journey.loginserver.GameServerTable	Error loading registered game servers!
-2026.12.21 23:48:38,129	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 0 registered Game Servers.
-2026.12.21 23:48:38,227	INFO	3	com.l2journey.loginserver.GameServerTable	Cached 10 RSA keys for Game Server communication.
-2026.12.21 23:48:38,237	INFO	3	com.l2journey.loginserver.LoginServer	Loaded 2 IP Bans.
-2026.12.21 23:48:38,239	INFO	3	com.l2journey.loginserver.LoginServer	Scheduled LS restart after 24 hours.
-2026.12.21 23:48:38,243	INFO	3	com.l2journey.loginserver.LoginServer	Listening for GameServers on 127.0.0.1:9014
-2026.12.21 23:48:38,287	INFO	3	com.l2journey.loginserver.LoginServer	LoginServer: is now listening on: 127.0.0.1:2106
-2026.12.21 23:49:47,200	WARNING	46	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:49:47,202	INFO	46	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
-2026.12.21 23:49:52,209	WARNING	47	com.l2journey.loginserver.network.gameserverpackets.GameServerAuth	GameServer attempted to register with unknown hexid (requested server id 1). Rejecting.
-2026.12.21 23:49:52,209	INFO	47	com.l2journey.loginserver.GameServerThread	GameServer (127.0.0.1): Connection lost: Socket closed
+2026.12.21 23:53:48,022	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.12.21 23:53:48,449	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: Initialized with a valid connection.
+2026.12.21 23:53:48,469	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
+2026.12.21 23:53:48,473	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 2 total threads.
+2026.12.21 23:53:48,474	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 2 total threads.
+2026.12.21 23:53:48,478	INFO	3	com.l2journey.loginserver.LoginController	Loading LoginController...
+2026.12.21 23:53:49,095	INFO	3	com.l2journey.loginserver.LoginController	Cached 10 KeyPairs for RSA communication.
+2026.12.21 23:53:49,126	INFO	3	com.l2journey.loginserver.LoginController	Stored 20 keys for Blowfish communication.
+2026.12.21 23:53:49,215	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 127 server names.
+2026.12.21 23:53:49,248	INFO	3	com.l2journey.loginserver.GameServerTable	Loaded 1 registered Game Servers.
+2026.12.21 23:53:49,326	INFO	3	com.l2journey.loginserver.GameServerTable	Cached 10 RSA keys for Game Server communication.
+2026.12.21 23:53:49,332	INFO	3	com.l2journey.loginserver.LoginServer	Loaded 2 IP Bans.
+2026.12.21 23:53:49,335	INFO	3	com.l2journey.loginserver.LoginServer	Scheduled LS restart after 24 hours.
+2026.12.21 23:53:49,338	INFO	3	com.l2journey.loginserver.LoginServer	Listening for GameServers on 127.0.0.1:9014
+2026.12.21 23:53:49,361	INFO	3	com.l2journey.loginserver.LoginServer	LoginServer: is now listening on: 127.0.0.1:2106
