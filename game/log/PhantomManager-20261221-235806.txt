@@ -1,1 +1,0 @@
-[23:58:06] SYSTEM: New log session: SERVER_START
