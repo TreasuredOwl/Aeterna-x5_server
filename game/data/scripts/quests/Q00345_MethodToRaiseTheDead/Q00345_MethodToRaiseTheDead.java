@@ -95,8 +95,7 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 				}
 				break;
 			}
-			case "30971-02.html":
-			case "30912-05.html":
+			case "30971-02.html", "30912-05.html":
 			{
 				htmltext = event;
 				break;
@@ -184,6 +183,10 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 						htmltext = "30912-04.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -342,6 +345,10 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 							qs.exitQuest(true, true);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -401,6 +408,10 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 							htmltext = "30973-11.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -414,6 +425,10 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 					{
 						htmltext = "30912-06.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

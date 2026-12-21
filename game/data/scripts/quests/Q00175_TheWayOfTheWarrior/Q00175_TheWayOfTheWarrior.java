@@ -167,6 +167,10 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 				htmltext = event;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -221,9 +225,7 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
-						case 3:
+						case 1, 2, 3:
 						{
 							htmltext = "32138-06.html";
 							break;
@@ -256,6 +258,10 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 							{
 								htmltext = "32138-12.html";
 							}
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -310,7 +316,15 @@ public class Q00175_TheWayOfTheWarrior extends Quest
 						htmltext = "32133-07.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -55,6 +55,8 @@ import com.l2journey.gameserver.network.serverpackets.SystemMessage;
  */
 public class AdminSkill implements IAdminCommandHandler
 {
+	private static final String PH_PAGES = "%pages%";
+
 	private static final Logger LOGGER = Logger.getLogger(AdminSkill.class.getName());
 	
 	private static final int PAGE_LIMIT = 7;
@@ -93,14 +95,20 @@ public class AdminSkill implements IAdminCommandHandler
 		}
 		else if (command.startsWith("admin_remove_skills"))
 		{
+			final StringTokenizer st = new StringTokenizer(command);
+			if (st.countTokens() < 2)
+			{
+				activeChar.sendSysMessage("Usage: //remove_skills <page>");
+				return true;
+			}
+			st.nextToken();
 			try
 			{
-				final String val = command.substring(20);
-				removeSkillsPage(activeChar, Integer.parseInt(val));
+				removeSkillsPage(activeChar, Integer.parseInt(st.nextToken()));
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (NumberFormatException _)
 			{
-				// Not important.
+				activeChar.sendSysMessage("Usage: //remove_skills <page>");
 			}
 		}
 		else if (command.startsWith("admin_skill_list"))
@@ -145,15 +153,14 @@ public class AdminSkill implements IAdminCommandHandler
 		}
 		else if (command.startsWith("admin_skill_index"))
 		{
-			try
+			final StringTokenizer st = new StringTokenizer(command);
+			if (st.countTokens() < 2)
 			{
-				final String val = command.substring(18);
-				AdminHtml.showAdminHtml(activeChar, "skills/" + val + ".htm");
+				activeChar.sendSysMessage("Usage: //skill_index <page>");
+				return true;
 			}
-			catch (StringIndexOutOfBoundsException e)
-			{
-				// Not important.
-			}
+			st.nextToken();
+			AdminHtml.showAdminHtml(activeChar, "skills/" + st.nextToken() + ".htm");
 		}
 		else if (command.startsWith("admin_add_skill"))
 		{
@@ -162,7 +169,7 @@ public class AdminSkill implements IAdminCommandHandler
 				final String val = command.substring(15);
 				adminAddSkill(activeChar, val);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //add_skill <skill_id> <level>");
 			}
@@ -175,7 +182,7 @@ public class AdminSkill implements IAdminCommandHandler
 				final int idval = Integer.parseInt(id);
 				adminRemoveSkill(activeChar, idval);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //remove_skill <skill_id>");
 			}
@@ -230,7 +237,7 @@ public class AdminSkill implements IAdminCommandHandler
 				final String[] val = command.split(" ");
 				adminAddClanSkill(activeChar, Integer.parseInt(val[1]), Integer.parseInt(val[2]));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //add_clan_skill <skill_id> <level>");
 			}
@@ -480,11 +487,11 @@ public class AdminSkill implements IAdminCommandHandler
 		html.replace("%skilllist%", result.getBodyTemplate().toString());
 		if (result.getPages() > 1)
 		{
-			html.replace("%pages%", "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
+			html.replace(PH_PAGES, "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
 		}
 		else
 		{
-			html.replace("%pages%", "");
+			html.replace(PH_PAGES, "");
 		}
 		player.sendPacket(html);
 	}
@@ -527,11 +534,11 @@ public class AdminSkill implements IAdminCommandHandler
 		html.replace("%classId%", classId.toString());
 		if (result.getPages() > 1)
 		{
-			html.replace("%pages%", "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
+			html.replace(PH_PAGES, "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
 		}
 		else
 		{
-			html.replace("%pages%", "");
+			html.replace(PH_PAGES, "");
 		}
 		player.sendPacket(html);
 	}
@@ -653,7 +660,17 @@ public class AdminSkill implements IAdminCommandHandler
 				final String level = st.countTokens() == 1 ? st.nextToken() : null;
 				final int idval = Integer.parseInt(id);
 				final int levelval = level == null ? 1 : Integer.parseInt(level);
-				skill = SkillData.getInstance().getSkill(idval, levelval);
+				
+				final int resolvedLevel = SkillData.getInstance().findSkillLevelInBand(idval, levelval);
+				if (resolvedLevel > 0)
+				{
+					if (resolvedLevel != levelval)
+					{
+						activeChar.sendSysMessage("Skill " + idval + " level " + levelval + " does not exist. Added level " + resolvedLevel + " instead.");
+					}
+					
+					skill = SkillData.getInstance().getSkillExact(idval, resolvedLevel);
+				}
 			}
 			catch (Exception e)
 			{

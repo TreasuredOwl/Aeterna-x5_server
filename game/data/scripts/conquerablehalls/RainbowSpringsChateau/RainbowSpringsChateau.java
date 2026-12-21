@@ -342,6 +342,10 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -389,7 +393,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 							{
 								htmltext = "35603-06.htm";
 							}
-							if ((clan.getCastleId() > 0) || (clan.getFortId() > 0) || (clan.getHideoutId() > 0))
+							else if ((clan.getCastleId() > 0) || (clan.getFortId() > 0) || (clan.getHideoutId() > 0))
 							{
 								htmltext = "35603-08.htm";
 							}
@@ -404,12 +408,21 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 							else
 							{
 								portToArena(player, _acceptedClans.indexOf(clan));
+								return null;
 							}
-							return null;
+							return htmltext;
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -465,6 +478,10 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 					case 7:
 					{
 						has = (player.getInventory().getInventoryItemCount(ITEM_S, -1) >= 1) && (player.getInventory().getInventoryItemCount(ITEM_P, -1) >= 1) && (player.getInventory().getInventoryItemCount(ITEM_R, -1) >= 1) && (player.getInventory().getInventoryItemCount(ITEM_I, -1) >= 1) && (player.getInventory().getInventoryItemCount(ITEM_N, -1) >= 1) && (player.getInventory().getInventoryItemCount(ITEM_G, -1) >= 1);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -662,6 +679,10 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 						castDebuffsOnEnemies(caster, warIndex);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 		}
@@ -679,7 +700,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		
 		if (npc.getId() == CHEST)
 		{
-			chestDie(npc);
+			chestDie();
 			if (chests.contains(npc))
 			{
 				chests.remove(npc);
@@ -789,7 +810,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 						}
 					}
 					_playersOnArena = new ArrayList<>();
-				}, 120 * 1000);
+				}, 120 * 1000L);
 			}
 		}
 	}
@@ -867,7 +888,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 	{
 		if ((arena < 0) || (arena > 3))
 		{
-			LOGGER.warning(getClass().getSimpleName() + ": Wrong arena id passed: " + arena);
+			LOGGER.warning(() -> getClass().getSimpleName() + ": Wrong arena id passed: " + arena);
 			return;
 		}
 		
@@ -1067,8 +1088,9 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 			{
 				long counter = 0;
 				Clan fightclan = null;
-				for (int clanId : _warDecreesCount.keySet())
+				for (Map.Entry<Integer, Long> entry : _warDecreesCount.entrySet())
 				{
+					int clanId = entry.getKey();
 					final Clan actingClan = ClanTable.getInstance().getClan(clanId);
 					if ((actingClan == null) || (actingClan.getDissolvingExpiryTime() > 0))
 					{
@@ -1076,7 +1098,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 						continue;
 					}
 					
-					final long counts = _warDecreesCount.get(clanId);
+					final long counts = entry.getValue();
 					if (counts > counter)
 					{
 						counter = counts;
@@ -1126,7 +1148,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 	{
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			final PreparedStatement statement = con.prepareStatement("SELECT * FROM rainbowsprings_attacker_list");
+			final PreparedStatement statement = con.prepareStatement("SELECT clanId, war_decrees_count FROM rainbowsprings_attacker_list");
 			final ResultSet rset = statement.executeQuery();
 			while (rset.next())
 			{
@@ -1238,7 +1260,7 @@ public class RainbowSpringsChateau extends ClanHallSiegeEngine
 		}
 	}
 	
-	protected void chestDie(Npc npc)
+	protected void chestDie()
 	{
 		for (int i = 0; i < _acceptedClans.size(); i++)
 		{

@@ -45,23 +45,25 @@ import quests.Q00727_HopeWithinTheDarkness.Q00727_HopeWithinTheDarkness;
 
 public class Q00726_LightWithinTheDarkness extends Quest
 {
+	private static final String KANADIS = "kanadis";
+
 	protected class PAWORLD extends InstanceWorld
 	{
 	}
 	
 	public static class FortDungeon
 	{
-		private final int INSTANCEID;
+		private final int instanceId;
 		private long _reEnterTime = 0;
 		
 		public FortDungeon(int iId)
 		{
-			INSTANCEID = iId;
+			instanceId = iId;
 		}
 		
 		public int getInstanceId()
 		{
-			return INSTANCEID;
+			return instanceId;
 		}
 		
 		public long getReEnterTime()
@@ -88,7 +90,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 	private static final int KANADIS_FOLLOWER2 = 25663;
 	private static final int KANADIS_FOLLOWER3 = 25664;
 	
-	private final Map<Integer, FortDungeon> _fortDungeons = new HashMap<>(21);
+	private final Map<Integer, FortDungeon> _fortDungeons = HashMap.newHashMap(21);
 	
 	public Q00726_LightWithinTheDarkness()
 	{
@@ -136,7 +138,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 		final String htmltext = event;
 		if (event.equalsIgnoreCase("FortWarden-04.htm"))
 		{
-			qs.set("kanadis", "0");
+			qs.set(KANADIS, "0");
 			qs.startQuest();
 		}
 		else if (event.equalsIgnoreCase("reward") && qs.isCond(2) && (qs.getInt("done") == 1))
@@ -152,7 +154,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 			tele[0] = 48200;
 			tele[1] = -12232;
 			tele[2] = -9128;
-			return enterInstance(player, "RimPailakaCastle.xml", tele, _fortDungeons.get(npc.getId()), checkFortCondition(player, npc, true));
+			return enterInstance(player, tele, _fortDungeons.get(npc.getId()), checkFortCondition(player, npc, true));
 		}
 		return htmltext;
 	}
@@ -202,6 +204,10 @@ public class Q00726_LightWithinTheDarkness extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -216,17 +222,16 @@ public class Q00726_LightWithinTheDarkness extends Quest
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof PAWORLD)
+		if (tmpworld instanceof PAWORLD world)
 		{
-			final PAWORLD world = (PAWORLD) tmpworld;
 			for (Player partymember : party.getMembers())
 			{
 				final QuestState qs = partymember.getQuestState(getName());
 				if ((qs != null) && qs.isCond(1) && (npc.getId() == KANADIS_GUIDE3) && !partymember.isDead() && partymember.isInsideRadius3D(npc, 1000))
 				{
-					if (qs.getInt("kanadis") == 0)
+					if (qs.getInt(KANADIS) == 0)
 					{
-						qs.set("kanadis", "1");
+						qs.set(KANADIS, "1");
 					}
 					else
 					{
@@ -241,7 +246,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 		}
 	}
 	
-	protected String enterInstance(Player player, String template, int[] coords, FortDungeon dungeon, String retValue)
+	protected String enterInstance(Player player, int[] coords, FortDungeon dungeon, String retValue)
 	{
 		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
 		if (world != null)
@@ -395,7 +400,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 			{
 				addSpawn(KANADIS_FOLLOWER1, 50536, -12232, -9384, 32768, false, 0, false, world.getInstanceId());
 			}
-			ThreadPool.schedule(() -> SecondWave(world), 8 * 60 * 1000);
+			ThreadPool.schedule(() -> SecondWave(world), (8 * 60L) * 1000);
 		}, 10000);
 	}
 	
@@ -407,7 +412,7 @@ public class Q00726_LightWithinTheDarkness extends Quest
 		{
 			addSpawn(KANADIS_FOLLOWER2, 50536, -12232, -9384, 32768, false, 0, false, world.getInstanceId());
 		}
-		ThreadPool.schedule(() -> ThirdWave(world), 8 * 60 * 1000);
+		ThreadPool.schedule(() -> ThirdWave(world), (8 * 60L) * 1000);
 	}
 	
 	protected void ThirdWave(PAWORLD world)

@@ -157,6 +157,10 @@ public class Race extends Event
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				});
@@ -173,7 +177,7 @@ public class Race extends Event
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
 			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+			LOGGER.info(() -> "Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 		}
 	}
 	
@@ -204,7 +208,7 @@ public class Race extends Event
 		Broadcast.toAllOnlinePlayers("Visit Event Manager in Dion village and signup, you have " + REGISTER_TIME + " min before Race Start...");
 		
 		// Schedule Event end
-		_eventTask = ThreadPool.schedule(this::StartRace, REGISTER_TIME * 60 * 1000);
+		_eventTask = ThreadPool.schedule(this::StartRace, (REGISTER_TIME * 60L) * 1000);
 		return true;
 	}
 	
@@ -245,7 +249,7 @@ public class Race extends Event
 			}
 		}
 		// Schedule timeup for Race
-		_eventTask = ThreadPool.schedule(this::timeUp, RACE_TIME * 60 * 1000);
+		_eventTask = ThreadPool.schedule(this::timeUp, (RACE_TIME * 60L) * 1000);
 	}
 	
 	@Override

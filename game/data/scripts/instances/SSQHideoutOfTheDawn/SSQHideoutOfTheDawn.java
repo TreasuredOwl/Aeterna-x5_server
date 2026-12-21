@@ -58,13 +58,18 @@ public class SSQHideoutOfTheDawn extends AbstractInstance
 	}
 	
 	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		return npc.getId() + ".html";
+	}
+	
+	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = null;
 		switch (event)
 		{
-			case "32617-01.html":
-			case "32617-02a.html":
+			case "32617-01.html", "32617-02a.html":
 			{
 				htmltext = event;
 				break;
@@ -80,6 +85,10 @@ public class SSQHideoutOfTheDawn extends AbstractInstance
 			{
 				enterInstance(player, TEMPLATE_ID);
 				htmltext = event;
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return htmltext;

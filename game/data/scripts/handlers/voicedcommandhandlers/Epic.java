@@ -34,6 +34,7 @@ import java.util.logging.Logger;
 import com.l2journey.gameserver.data.xml.NpcData;
 import com.l2journey.gameserver.handler.IVoicedCommandHandler;
 import com.l2journey.gameserver.managers.GrandBossManager;
+import com.l2journey.gameserver.managers.GrandBossStatus;
 import com.l2journey.gameserver.model.actor.Player;
 import com.l2journey.gameserver.network.serverpackets.NpcHtmlMessage;
 
@@ -84,27 +85,24 @@ public class Epic implements IVoicedCommandHandler
 		for (int boss : BOSSES)
 		{
 			final String bossName = NpcData.getInstance().getTemplate(boss).getName();
-			long delay = GrandBossManager.getInstance().getStatSet(boss).getLong("respawn_time");
-			if (delay <= System.currentTimeMillis())
+			final int status = GrandBossManager.getInstance().getStatus(boss);
+			final long delay = GrandBossManager.getInstance().getStatSet(boss).getLong("respawn_time");
+			final long now = System.currentTimeMillis();
+			tb.append("<tr><td width=5></td>");
+			tb.append("<td width=40>" + getBossIcon(bossName) + "</td>");
+			tb.append("<td width=70 align=center>" + bossName + "</td>");
+			if (GrandBossStatus.isDead(boss, status) && (delay > now))
 			{
-				tb.append("<tr><td width=5></td>");
-				tb.append("<td width=40>" + getBossIcon(bossName) + "</td>");
-				tb.append("<td width=70 align=center>" + bossName + "</td>");
-				tb.append("<td width=100 align=center><font color=\"32C332\">Is Alive</font></td>");
-				tb.append("<tr><td width=50></td>");
-				tb.append("</tr>");
+				final int hours = (int) ((delay - now) / 1000 / 60 / 60);
+				final int mins = (int) (((delay - (hours * 60 * 60 * 1000)) - now) / 1000 / 60);
+				tb.append("<td width=100 align=center>respawn in: " + " " + "<font color=\"32C332\"> " + hours + " : " + mins + "</font></td>");
 			}
 			else
 			{
-				int hours = (int) ((delay - System.currentTimeMillis()) / 1000 / 60 / 60);
-				int mins = (int) (((delay - (hours * 60 * 60 * 1000)) - System.currentTimeMillis()) / 1000 / 60);
-				tb.append("<tr><td width=5></td>");
-				tb.append("<td width=40>" + getBossIcon(bossName) + "</td>");
-				tb.append("<td width=70 align=center>" + bossName + "</td>");
-				tb.append("<td width=100 align=center>respawn in: " + " " + "<font color=\"32C332\"> " + hours + " : " + mins + "</font></td>");
-				tb.append("<tr><td width=50></td>");
-				tb.append("</tr>");
+				tb.append("<td width=100 align=center><font color=\"32C332\">Is Alive</font></td>");
 			}
+			tb.append("<tr><td width=50></td>");
+			tb.append("</tr>");
 		}
 		
 		tb.append("</tr>");
@@ -115,7 +113,7 @@ public class Epic implements IVoicedCommandHandler
 		return true;
 	}
 	
-	public final static String getBossIcon(String bossName)
+	public static final String getBossIcon(String bossName)
 	{
 		Map<String, String> icons = Map.of("Queen Ant", "<img src=\"icon.accessory_ring_of_queen_ant_i00\" width=\"32\" height=\"32\">", "Core", "<img src=\"icon.accessory_ring_of_core_i00\" width=\"32\" height=\"32\">", "Orfen", "<img src=\"icon.accessory_earring_of_orfen_i00\" width=\"32\" height=\"32\">", "Baium", "<img src=\"icon.accessory_ring_of_baium_i00\" width=\"32\" height=\"32\">", "Valakas", "<img src=\"icon.accessory_necklace_of_valakas_i00\" width=\"32\" height=\"32\">", "Antharas", "<img src=\"icon.accessory_earring_of_antaras_i00\" width=\"32\" height=\"32\">", "Beleth", "<img src=\"icon.accessary_dynasty_ring_i00\" width=\"32\" height=\"32\">");
 		

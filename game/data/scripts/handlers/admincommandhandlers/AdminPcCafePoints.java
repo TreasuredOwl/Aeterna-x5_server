@@ -72,7 +72,7 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 				{
 					value = Integer.parseInt(st.nextToken());
 				}
-				catch (Exception e)
+				catch (Exception _)
 				{
 					showMenuHtml(activeChar);
 					activeChar.sendSysMessage("Invalid Value!");
@@ -143,7 +143,7 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 						{
 							range = Integer.parseInt(st.nextToken());
 						}
-						catch (Exception e)
+						catch (Exception _)
 						{
 						}
 						
@@ -157,6 +157,10 @@ public class AdminPcCafePoints implements IAdminCommandHandler
 							final int count = increaseForAll(World.getInstance().getVisibleObjectsInRange(activeChar, Player.class, range), value);
 							activeChar.sendSysMessage("You increased PC Cafe point(s) of all players (" + count + ") in range " + range + " by " + value + ".");
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}

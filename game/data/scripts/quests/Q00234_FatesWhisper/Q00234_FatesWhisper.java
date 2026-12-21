@@ -36,6 +36,9 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00234_FatesWhisper extends Quest
 {
+	private static final String HTML_N_31002_34 = "31002-34.html";
+	private static final String HTML_N_31002_44 = "31002-44.html";
+
 	// NPCs
 	private static final int ZENKIN = 30178;
 	private static final int CLIFF = 30182;
@@ -161,22 +164,26 @@ public class Q00234_FatesWhisper extends Quest
 		{
 			case COFFER_OF_THE_DEAD:
 			{
-				startQuestTimer("23401", 1000 * 120, npc, null);
+				startQuestTimer("23401", 1000 * 120L, npc, null);
 				break;
 			}
 			case CHEST_OF_KERNON:
 			{
-				startQuestTimer("23402", 1000 * 120, npc, null);
+				startQuestTimer("23402", 1000 * 120L, npc, null);
 				break;
 			}
 			case CHEST_OF_HALLATE:
 			{
-				startQuestTimer("23403", 1000 * 120, npc, null);
+				startQuestTimer("23403", 1000 * 120L, npc, null);
 				break;
 			}
 			case CHEST_OF_GOLKONDA:
 			{
-				startQuestTimer("23404", 1000 * 120, npc, null);
+				startQuestTimer("23404", 1000 * 120L, npc, null);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -204,6 +211,10 @@ public class Q00234_FatesWhisper extends Quest
 					case 8:
 					{
 						return "30178-04.html";
+					}
+					default:
+					{
+						break;
 					}
 				}
 				break;
@@ -456,6 +467,10 @@ public class Q00234_FatesWhisper extends Quest
 						}
 						return "31002-43i.html";
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -515,6 +530,10 @@ public class Q00234_FatesWhisper extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -568,6 +587,10 @@ public class Q00234_FatesWhisper extends Quest
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 						return "30178-02.html";
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -590,6 +613,10 @@ public class Q00234_FatesWhisper extends Quest
 							giveItems(player, Q_INFERNIUM_VARNISH, 1);
 							return "30182-04.html";
 						}
+					}
+					default:
+					{
+						break;
 					}
 				}
 				break;
@@ -628,6 +655,10 @@ public class Q00234_FatesWhisper extends Quest
 							qs.showQuestionMark(234);
 							return "30833-03b.html";
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -731,7 +762,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-26.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -747,7 +778,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-26a.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -763,7 +794,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-27.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -779,7 +810,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-28.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -795,7 +826,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-29.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -811,7 +842,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-30.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -827,7 +858,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-31.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -843,7 +874,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-32.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -859,7 +890,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-33.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -875,7 +906,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-33a.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -891,7 +922,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-33b.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -907,7 +938,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-33c.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -923,7 +954,7 @@ public class Q00234_FatesWhisper extends Quest
 								qs.showQuestionMark(234);
 								return "31002-33d.html";
 							}
-							return "31002-34.html";
+							return HTML_N_31002_34;
 						}
 						break;
 					}
@@ -931,7 +962,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, TALLUM_BLADE))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -939,7 +970,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, CARNIUM_BOW))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -947,7 +978,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, HALBARD))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -955,7 +986,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, ELEMENTAL_SWORD))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -963,7 +994,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, DASPARIONS_STAFF))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -971,7 +1002,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, BLOODY_ORCHID))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -979,7 +1010,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, BLOOD_TORNADO))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -987,7 +1018,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, METEOR_SHOWER))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -995,7 +1026,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, KSHANBERK_KSHANBERK))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -1003,7 +1034,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, INFERNO_MASTER))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -1011,7 +1042,7 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, EYE_OF_SOUL))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
@@ -1019,11 +1050,19 @@ public class Q00234_FatesWhisper extends Quest
 					{
 						if (calculateReward(qs, player, HAMMER_OF_DESTROYER))
 						{
-							return "31002-44.html";
+							return HTML_N_31002_44;
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return htmltext;
@@ -1085,6 +1124,10 @@ public class Q00234_FatesWhisper extends Quest
 			{
 				return getReward(qs, player, BONE_OF_KAIM_VANUL, BONE_OF_KAIM_VANUL_MANAUP, BONE_OF_KAIM_VANUL_MAGICSILENCE, BONE_OF_KAIM_VANUL_UPDOWN, reward);
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return false;
 	}
@@ -1143,6 +1186,10 @@ public class Q00234_FatesWhisper extends Quest
 				addSpawn(CHEST_OF_HALLATE, npc.getLocation());
 				return;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
 		final QuestState qs = getRandomPlayerFromParty(killer, npc, 8);
@@ -1150,14 +1197,7 @@ public class Q00234_FatesWhisper extends Quest
 		{
 			switch (npc.getId())
 			{
-				case PLATINUM_TRIBE_GRUNT:
-				case PLATINUM_TRIBE_ARCHER:
-				case PLATINUM_TRIBE_WARRIOR:
-				case PLATINUM_TRIBE_SHAMAN:
-				case PLATINUM_TRIBE_LORD:
-				case GUARDIAN_ANGEL:
-				case SEAL_ANGEL:
-				case SEAL_ANGEL_R:
+				case PLATINUM_TRIBE_GRUNT, PLATINUM_TRIBE_ARCHER, PLATINUM_TRIBE_WARRIOR, PLATINUM_TRIBE_SHAMAN, PLATINUM_TRIBE_LORD, GUARDIAN_ANGEL, SEAL_ANGEL, SEAL_ANGEL_R:
 				{
 					final Player member = qs.getPlayer();
 					if (member != null)
@@ -1174,6 +1214,10 @@ public class Q00234_FatesWhisper extends Quest
 							playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

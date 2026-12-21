@@ -131,15 +131,7 @@ public class Q00225_TestOfTheSearcher extends Quest
 				}
 				break;
 			}
-			case "30291-05.html":
-			case "30291-01t.html":
-			case "30291-06.html":
-			case "30730-01a.html":
-			case "30730-01b.html":
-			case "30730-01c.html":
-			case "30730-02.html":
-			case "30730-02a.html":
-			case "30730-02b.html":
+			case "30291-05.html", "30291-01t.html", "30291-06.html", "30730-01a.html", "30730-01b.html", "30730-01c.html", "30730-02.html", "30730-02a.html", "30730-02b.html":
 			{
 				htmltext = event;
 				break;
@@ -198,6 +190,10 @@ public class Q00225_TestOfTheSearcher extends Quest
 					qs.setCond(14, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -310,6 +306,10 @@ public class Q00225_TestOfTheSearcher extends Quest
 						giveItems(killer, STRINGE_MAP, 1);
 						qs.setCond(6, true);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -587,14 +587,15 @@ public class Q00225_TestOfTheSearcher extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == MASTER_LUTHER))
 		{
-			if (npc.getId() == MASTER_LUTHER)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

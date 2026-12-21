@@ -69,6 +69,9 @@ import com.l2journey.gameserver.network.serverpackets.SystemMessage;
  */
 public class AdminEditChar implements IAdminCommandHandler
 {
+	private static final String PH_RESULTS = "%results%";
+	private static final String PH_NUMBER = "%number%";
+
 	private static final Logger LOGGER = Logger.getLogger(AdminEditChar.class.getName());
 	
 	private static final String[] ADMIN_COMMANDS =
@@ -145,7 +148,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final int page = Integer.parseInt(val);
 				listCharacters(activeChar, page);
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				// Case of empty page number
 				activeChar.sendSysMessage("Usage: //show_characters <page_number>");
@@ -158,7 +161,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final String val = command.substring(21);
 				findCharacter(activeChar, val);
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{ // Case of empty character name
 				activeChar.sendSysMessage("Usage: //find_character <character_name>");
 				listCharacters(activeChar, 0);
@@ -171,7 +174,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final String val = command.substring(14);
 				findCharactersPerIp(activeChar, val);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{ // Case of empty or malformed IP number
 				activeChar.sendSysMessage("Usage: //find_ip <www.xxx.yyy.zzz>");
 				listCharacters(activeChar, 0);
@@ -184,7 +187,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final String val = command.substring(19);
 				findCharactersPerAccount(activeChar, val);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{ // Case of empty or malformed player name
 				activeChar.sendSysMessage("Usage: //find_account <player_name>");
 				listCharacters(activeChar, 0);
@@ -349,7 +352,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //rec number");
 			}
@@ -395,12 +398,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					{
 						switch (classidval)
 						{
-							case 123: // Soldier (Male)
-							case 125: // Trooper
-							case 127: // Berserker
-							case 128: // Soul Breaker (Male)
-							case 131: // Doombringer
-							case 132: // Soul Hound (Male)
+							case 123, 125, 127, 128, 131, 132: // Soldier (Male); Trooper; Berserker; Soul Breaker (Male); Doombringer; Soul Hound (Male)
 							{
 								if (appearance.isFemale())
 								{
@@ -409,18 +407,17 @@ public class AdminEditChar implements IAdminCommandHandler
 								}
 								break;
 							}
-							case 124: // Soldier (Female)
-							case 126: // Warder
-							case 129: // Soul Breaker (Female)
-							case 130: // Arbalester
-							case 133: // Soul Hound (Female)
-							case 134: // Trickster
+							case 124, 126, 129, 130, 133, 134: // Soldier (Female); Warder; Soul Breaker (Female); Arbalester; Soul Hound (Female); Trickster
 							{
 								if (!appearance.isFemale())
 								{
 									sexChange = true;
 									appearance.setFemale();
 								}
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -444,11 +441,11 @@ public class AdminEditChar implements IAdminCommandHandler
 					activeChar.sendSysMessage("Usage: //setclass <valid_new_classid>");
 				}
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				AdminHtml.showAdminHtml(activeChar, "setclass/human_fighter.htm");
 			}
-			catch (NumberFormatException e)
+			catch (NumberFormatException _)
 			{
 				activeChar.sendSysMessage("Usage: //setclass <valid_new_classid>");
 			}
@@ -472,7 +469,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				player.sendMessage("Your title has been changed by a GM");
 				player.broadcastTitleInfo();
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{ // Case of empty character title
 				activeChar.sendSysMessage("You need to specify the new title.");
 			}
@@ -517,6 +514,8 @@ public class AdminEditChar implements IAdminCommandHandler
 							member.sendPacket(new PartySmallWindowAll(member, party));
 						}
 					}
+					
+					party.refreshPartyEffectIcons();
 				}
 				
 				final Clan clan = player.getClan();
@@ -525,7 +524,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					clan.broadcastClanStatus();
 				}
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{ // Case of empty character name
 				activeChar.sendSysMessage("Usage: //setname new_name_for_target");
 			}
@@ -578,7 +577,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				player.sendMessage("Your name color has been changed by a GM");
 				player.broadcastUserInfo();
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{ // Case of empty color or invalid hex string
 				activeChar.sendSysMessage("You need to specify a valid new color.");
 			}
@@ -602,7 +601,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				player.sendMessage("Your title color has been changed by a GM");
 				player.broadcastUserInfo();
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{ // Case of empty color or invalid hex string
 				activeChar.sendSysMessage("You need to specify a valid new color.");
 			}
@@ -678,7 +677,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					return false;
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				// Handled above.
 			}
@@ -697,7 +696,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					return false;
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				// Handled above.
 			}
@@ -821,7 +820,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final int objId = Integer.parseInt(val);
 				target = World.getInstance().getPet(objId);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				target = activeChar.getTarget();
 			}
@@ -847,7 +846,7 @@ public class AdminEditChar implements IAdminCommandHandler
 					target = activeChar.getTarget();
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				target = activeChar.getTarget();
 			}
@@ -903,7 +902,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				}
 				target.asCreature().setCurrentHp(Double.parseDouble(data[1]));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //set_hp 1000");
 			}
@@ -921,7 +920,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				}
 				target.asCreature().setCurrentMp(Double.parseDouble(data[1]));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //set_mp 1000");
 			}
@@ -939,7 +938,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				}
 				target.asCreature().setCurrentCp(Double.parseDouble(data[1]));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //set_cp 1000");
 			}
@@ -957,7 +956,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				final Playable playable = target.asPlayable();
 				playable.updatePvPFlag(Math.abs(playable.getPvpFlag() - 1));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //set_pvp_flag");
 			}
@@ -1050,10 +1049,6 @@ public class AdminEditChar implements IAdminCommandHandler
 		else
 		{
 			ip = client.getIp();
-			// if (client.getHWID() != null)
-			// {
-			// hwid = client.getHWID();
-			// }
 		}
 		
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();
@@ -1100,7 +1095,16 @@ public class AdminEditChar implements IAdminCommandHandler
 		adminReply.replace("%protocol%", String.valueOf(player.getClient() != null ? player.getClient().getProtocolVersion() : "NULL"));
 		adminReply.replace("%hwid%", hwid);
 		adminReply.replace("%ai%", player.getAI().getIntention().name());
-		adminReply.replace("%autoplay%", Config.ENABLE_AUTO_PLAY ? "<br1>AutoPlay: " + (player.isAutoPlaying() ? "Enabled" : "Disabled") : "");
+		final String autoPlayText;
+		if (Config.ENABLE_AUTO_PLAY)
+		{
+			autoPlayText = "<br1>AutoPlay: " + (player.isAutoPlaying() ? "Enabled" : "Disabled");
+		}
+		else
+		{
+			autoPlayText = "";
+		}
+		adminReply.replace("%autoplay%", autoPlayText);
 		adminReply.replace("%inst%", player.getInstanceId() > 0 ? "<tr><td>InstanceId:</td><td><a action=\"bypass -h admin_instance_spawns " + player.getInstanceId() + "\">" + player.getInstanceId() + "</a></td></tr>" : "");
 		adminReply.replace("%noblesse%", player.isNoble() ? "Yes" : "No");
 		activeChar.sendPacket(adminReply);
@@ -1194,7 +1198,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				break;
 			}
 		}
-		adminReply.replace("%results%", replyMSG.toString());
+		adminReply.replace(PH_RESULTS, replyMSG.toString());
 		
 		final String replyMSG2;
 		if (charactersFound == 0)
@@ -1203,7 +1207,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		}
 		else if (charactersFound > 20)
 		{
-			adminReply.replace("%number%", " more than 20");
+			adminReply.replace(PH_NUMBER, " more than 20");
 			replyMSG2 = "s.<br>Please refine your search to see all of the results.";
 		}
 		else if (charactersFound == 1)
@@ -1215,7 +1219,7 @@ public class AdminEditChar implements IAdminCommandHandler
 			replyMSG2 = "s.";
 		}
 		
-		adminReply.replace("%number%", String.valueOf(charactersFound));
+		adminReply.replace(PH_NUMBER, String.valueOf(charactersFound));
 		adminReply.replace("%end%", replyMSG2);
 		activeChar.sendPacket(adminReply);
 	}
@@ -1233,7 +1237,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		}
 		else
 		{
-			if (!ipAdress.matches("^(?:(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2(?:[0-4][0-9]|5[0-5]))\\.){3}(?:[0-9]|[1-9][0-9]|1[0-9][0-9]|2(?:[0-4][0-9]|5[0-5]))$"))
+			if (!ipAdress.matches("^(?:(?:\\d|[1-9]\\d|1\\d\\d|2(?:[0-4]\\d|5[0-5]))\\.){3}(?:\\d|[1-9]\\d|1\\d\\d|2(?:[0-4]\\d|5[0-5]))$"))
 			{
 				throw new IllegalArgumentException("Malformed IPv4 number");
 			}
@@ -1295,7 +1299,7 @@ public class AdminEditChar implements IAdminCommandHandler
 				break;
 			}
 		}
-		adminReply.replace("%results%", replyMSG.toString());
+		adminReply.replace(PH_RESULTS, replyMSG.toString());
 		
 		final String replyMSG2;
 		if (charactersFound == 0)
@@ -1304,7 +1308,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		}
 		else if (charactersFound > 20)
 		{
-			adminReply.replace("%number%", " more than " + charactersFound);
+			adminReply.replace(PH_NUMBER, " more than " + charactersFound);
 			replyMSG2 = "s.<br>In order to avoid you a client crash I won't <br1>display results beyond the 20th character.";
 		}
 		else if (charactersFound == 1)
@@ -1316,7 +1320,7 @@ public class AdminEditChar implements IAdminCommandHandler
 			replyMSG2 = "s.";
 		}
 		adminReply.replace("%ip%", ipAdress);
-		adminReply.replace("%number%", String.valueOf(charactersFound));
+		adminReply.replace(PH_NUMBER, String.valueOf(charactersFound));
 		adminReply.replace("%end%", replyMSG2);
 		activeChar.sendPacket(adminReply);
 	}
@@ -1398,7 +1402,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();
 		adminReply.setFile(activeChar, "data/html/admin/dualbox.htm");
 		adminReply.replace("%multibox%", String.valueOf(multibox));
-		adminReply.replace("%results%", results.toString());
+		adminReply.replace(PH_RESULTS, results.toString());
 		adminReply.replace("%strict%", "");
 		activeChar.sendPacket(adminReply);
 	}
@@ -1451,7 +1455,7 @@ public class AdminEditChar implements IAdminCommandHandler
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();
 		adminReply.setFile(activeChar, "data/html/admin/dualbox.htm");
 		adminReply.replace("%multibox%", String.valueOf(multibox));
-		adminReply.replace("%results%", results.toString());
+		adminReply.replace(PH_RESULTS, results.toString());
 		adminReply.replace("%strict%", "strict_");
 		activeChar.sendPacket(adminReply);
 	}

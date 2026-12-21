@@ -58,6 +58,7 @@
 	<admin command="areacancel" accessLevel="100" />
 	<admin command="removereuse" accessLevel="100" />
 	<admin command="switch_gm_buffs" accessLevel="100" />
+	<admin command="npcinfo" accessLevel="100" />
 
 	<!-- ADMIN CAMERA -->
 	<admin command="camera" accessLevel="100" />
@@ -435,6 +436,7 @@
 	<admin command="phantom_stop_all" accessLevel="70" />
 	<admin command="phantom_reload_xml" accessLevel="70" />
 	<admin command="phantom_pload" accessLevel="70" />
+	<admin command="phantom_restore_db" accessLevel="70" />
 	<admin command="phantom_create_10" accessLevel="70" />
 	<admin command="phantom_create_60" accessLevel="70" />
 	<admin command="phantom_go" accessLevel="70" />

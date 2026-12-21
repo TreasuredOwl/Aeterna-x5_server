@@ -70,7 +70,7 @@ public class Q00426_QuestForFishingShot extends Quest
 		32007, // Galba
 		32348, // Burang
 	};
-	private static final Map<Integer, ChanceReward> MOBS = new HashMap<>(250);
+	private static final Map<Integer, ChanceReward> MOBS = HashMap.newHashMap(250);
 	static
 	{
 		MOBS.put(20005, new ChanceReward(45, 1)); // Imp Elder
@@ -331,7 +331,7 @@ public class Q00426_QuestForFishingShot extends Quest
 		MOBS.put(22646, new ChanceReward(750, 5)); // Ashuras of Destruction
 		MOBS.put(22649, new ChanceReward(935, 4)); // Magma Drake
 	}
-	private static final Map<Integer, ChanceReward> MOBS_SPECIAL = new HashMap<>(5);
+	private static final Map<Integer, ChanceReward> MOBS_SPECIAL = HashMap.newHashMap(5);
 	static
 	{
 		MOBS_SPECIAL.put(20829, new ChanceReward(115, 6)); // Platinum Tribe Overlord
@@ -391,6 +391,10 @@ public class Q00426_QuestForFishingShot extends Quest
 				qs.exitQuest(true);
 				return "08.html";
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return event;
 	}
@@ -405,7 +409,7 @@ public class Q00426_QuestForFishingShot extends Quest
 			{
 				if (getRandom(1000) <= MOBS_SPECIAL.get(npc.getId()).chance)
 				{
-					rewardItems(qs.getPlayer(), SWEET_FLUID, MOBS_SPECIAL.get(npc.getId()).reward + 1);
+					rewardItems(qs.getPlayer(), SWEET_FLUID, MOBS_SPECIAL.get(npc.getId()).reward + 1L);
 				}
 				else
 				{
@@ -443,6 +447,10 @@ public class Q00426_QuestForFishingShot extends Quest
 					return "04.html";
 				}
 				return "05.html";
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return htmltext;

@@ -75,7 +75,7 @@ public class ItemSkillsTemplate implements IItemHandler
 		final SkillHolder[] skills = item.getEtcItem().getSkills();
 		if (skills == null)
 		{
-			LOGGER.info("Item " + item + " does not have registered any skill for handler.");
+			LOGGER.info(() -> "Item " + item + " does not have registered any skill for handler.");
 			return false;
 		}
 		
@@ -160,13 +160,16 @@ public class ItemSkillsTemplate implements IItemHandler
 	{
 		switch (item.getTemplate().getDefaultAction())
 		{
-			case CAPSULE:
-			case SKILL_REDUCE:
+			case CAPSULE, SKILL_REDUCE:
 			{
 				if (!hasConsumeSkill && item.getTemplate().hasImmediateEffect())
 				{
 					return true;
 				}
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return false;

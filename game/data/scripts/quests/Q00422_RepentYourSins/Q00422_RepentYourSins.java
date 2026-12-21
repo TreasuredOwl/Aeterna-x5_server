@@ -133,8 +133,7 @@ public class Q00422_RepentYourSins extends Quest
 				}
 				break;
 			}
-			case "30981-14.html":
-			case "30981-17.html":
+			case "30981-14.html", "30981-17.html":
 			{
 				if ((qs.getMemoState() >= 9) && (qs.getMemoState() <= 12))
 				{
@@ -204,6 +203,10 @@ public class Q00422_RepentYourSins extends Quest
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -276,6 +279,10 @@ public class Q00422_RepentYourSins extends Quest
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -493,6 +500,10 @@ public class Q00422_RepentYourSins extends Quest
 					{
 						htmltext = "30718-04.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

@@ -59,12 +59,15 @@ public class Q00110_ToThePrimevalIsle extends Quest
 				qs.startQuest();
 				break;
 			}
-			case "32113-2.html":
-			case "32113-2a.html":
+			case "32113-2.html", "32113-2a.html":
 			{
 				giveAdena(player, 191678, true);
 				addExpAndSp(player, 251602, 25245);
 				qs.exitQuest(false, true);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -97,6 +100,10 @@ public class Q00110_ToThePrimevalIsle extends Quest
 						htmltext = getAlreadyCompletedMsg(player);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -106,6 +113,10 @@ public class Q00110_ToThePrimevalIsle extends Quest
 				{
 					htmltext = "32113-1.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

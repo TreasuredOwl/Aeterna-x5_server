@@ -95,22 +95,23 @@ public class HotSprings extends AbstractNpcAI
 		{
 			switch (npc.getId())
 			{
-				case BANDERSNATCHLING:
-				case ATROX:
+				case BANDERSNATCHLING, ATROX:
 				{
 					tryToInfect(npc, creature, RHEUMATISM);
 					break;
 				}
-				case FLAVA:
-				case NEPENTHES:
+				case FLAVA, NEPENTHES:
 				{
 					tryToInfect(npc, creature, CHOLERA);
 					break;
 				}
-				case ATROXSPAWN:
-				case BANDERSNATCH:
+				case ATROXSPAWN, BANDERSNATCH:
 				{
 					tryToInfect(npc, creature, FLU);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -120,7 +121,19 @@ public class HotSprings extends AbstractNpcAI
 	private void tryToInfect(Npc npc, Creature creature, int diseaseId)
 	{
 		final BuffInfo info = creature.getEffectList().getBuffInfoBySkillId(diseaseId);
-		final int skillLevel = (info == null) ? 1 : (info.getSkill().getLevel() < 10) ? info.getSkill().getLevel() + 1 : 10;
+		final int skillLevel;
+		if (info == null)
+		{
+			skillLevel = 1;
+		}
+		else if (info.getSkill().getLevel() < 10)
+		{
+			skillLevel = info.getSkill().getLevel() + 1;
+		}
+		else
+		{
+			skillLevel = 10;
+		}
 		final Skill skill = SkillData.getInstance().getSkill(diseaseId, skillLevel);
 		if ((skill != null) && !npc.isCastingNow() && npc.checkDoCastConditions(skill))
 		{

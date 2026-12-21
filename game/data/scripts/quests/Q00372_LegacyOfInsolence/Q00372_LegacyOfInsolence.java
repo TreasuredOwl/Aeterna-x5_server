@@ -34,6 +34,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00372_LegacyOfInsolence extends Quest
 {
+	private static final String HTML_N_30844_07E = "30844-07e.html";
+
 	// NPCs
 	private static final int TRADER_HOLLY = 30839;
 	private static final int WAREHOUSE_KEEPER_WALDERAL = 30844;
@@ -227,7 +229,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = HTML_N_30844_07E;
 				}
 				break;
 			}
@@ -291,7 +293,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = HTML_N_30844_07E;
 				}
 				break;
 			}
@@ -355,7 +357,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = HTML_N_30844_07E;
 				}
 				break;
 			}
@@ -419,7 +421,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = HTML_N_30844_07E;
 				}
 				break;
 			}
@@ -429,14 +431,13 @@ public class Q00372_LegacyOfInsolence extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30844-03.htm":
-			case "30844-05.html":
-			case "30844-05a.html":
-			case "30844-08.html":
-			case "30844-10.html":
-			case "30844-11.html":
+			case "30844-03.htm", "30844-05.html", "30844-05a.html", "30844-08.html", "30844-10.html", "30844-11.html":
 			{
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -689,6 +690,10 @@ public class Q00372_LegacyOfInsolence extends Quest
 					{
 						htmltext = "31001-01.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

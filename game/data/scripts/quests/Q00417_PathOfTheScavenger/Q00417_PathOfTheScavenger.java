@@ -32,6 +32,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00417_PathOfTheScavenger extends Quest
 {
+	private static final String HTML_N_30519_07 = "30519-07.html";
+
 	// NPCs
 	private static final int WAREHOUSE_KEEPER_RAUT = 30316;
 	private static final int TRADER_SHARI = 30517;
@@ -129,9 +131,7 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 				break;
 			}
-			case "30524-03.html":
-			case "30557-02.html":
-			case "30519-06.html":
+			case "30524-03.html", "30557-02.html", "30519-06.html":
 			{
 				htmltext = event;
 				break;
@@ -161,11 +161,15 @@ public class Q00417_PathOfTheScavenger extends Quest
 							htmltext = "30519-04.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
 			}
-			case "30519-07.html":
+			case HTML_N_30519_07:
 			{
 				qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
 				htmltext = event;
@@ -185,6 +189,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 						htmltext = "30519-11.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -193,11 +201,11 @@ public class Q00417_PathOfTheScavenger extends Quest
 				if ((qs.getMemoStateEx(1) % 10) < 2)
 				{
 					qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 1);
-					htmltext = "30519-07.html";
+					htmltext = HTML_N_30519_07;
 				}
 				else if (((qs.getMemoStateEx(1) % 10) == 2) && qs.isMemoState(0))
 				{
-					htmltext = "30519-07.html";
+					htmltext = HTML_N_30519_07;
 				}
 				else if (((qs.getMemoStateEx(1) % 10) == 2) && qs.isMemoState(1))
 				{
@@ -238,6 +246,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						giveItems(player, BRONKS_INGOT, 1);
 						htmltext = "30519-04.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -327,6 +339,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -357,12 +373,14 @@ public class Q00417_PathOfTheScavenger extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
-				case HUNTER_TARANTULA:
-				case PLUNDER_TARANTULA:
-				case HONEY_BEAR:
+				case HUNTER_TARANTULA, PLUNDER_TARANTULA, HONEY_BEAR:
 				{
 					if (npc.isScriptValue(0))
 					{
@@ -376,6 +394,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 						npc.setScriptValue(2);
 						attacker.setLastSkillCast(null); // Reset last skill cast.
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -416,13 +438,16 @@ public class Q00417_PathOfTheScavenger extends Quest
 					}
 					break;
 				}
-				case HUNTER_TARANTULA:
-				case PLUNDER_TARANTULA:
+				case HUNTER_TARANTULA, PLUNDER_TARANTULA:
 				{
 					if (npc.isScriptValue(2) && firstAttacker && npc.asAttackable().isSpoiled() && hasQuestItems(killer, TARANTULA_PICTURE) && giveItemRandomly(killer, npc, BEAD, 1, 20, 1, true))
 					{
 						qs.setCond(8);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -679,6 +704,10 @@ public class Q00417_PathOfTheScavenger extends Quest
 					{
 						htmltext = "31958-01.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

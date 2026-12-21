@@ -36,6 +36,8 @@ import quests.Q00124_MeetingTheElroki.Q00124_MeetingTheElroki;
  */
 public class Q00125_TheNameOfEvil1 extends Quest
 {
+	private static final String HTML_N_32119_18 = "32119-18.html";
+
 	// NPCs
 	private static final int MUSHIKA = 32114;
 	private static final int KARAKAWEI = 32117;
@@ -162,7 +164,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 				qs.unset("U");
 				break;
 			}
-			case "32119-18.html":
+			case HTML_N_32119_18:
 			{
 				if (qs.isCond(5))
 				{
@@ -289,6 +291,10 @@ public class Q00125_TheNameOfEvil1 extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -363,11 +369,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 								htmltext = "32114-10.html";
 								break;
 							}
-							case 3:
-							case 4:
-							case 5:
-							case 6:
-							case 7:
+							case 3, 4, 5, 6, 7:
 							{
 								htmltext = "32114-11.html";
 								break;
@@ -382,12 +384,20 @@ public class Q00125_TheNameOfEvil1 extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -429,8 +439,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 							htmltext = "32117-16.html";
 							break;
 						}
-						case 6:
-						case 7:
+						case 6, 7:
 						{
 							htmltext = "32117-17.html";
 							break;
@@ -438,6 +447,10 @@ public class Q00125_TheNameOfEvil1 extends Quest
 						case 8:
 						{
 							htmltext = "32117-18.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -450,10 +463,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
-						case 3:
-						case 4:
+						case 1, 2, 3, 4:
 						{
 							htmltext = "32119-01.html";
 							break;
@@ -477,7 +487,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 						}
 						case 6:
 						{
-							htmltext = "32119-18.html";
+							htmltext = HTML_N_32119_18;
 							break;
 						}
 						default:
@@ -495,11 +505,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
-						case 3:
-						case 4:
-						case 5:
+						case 1, 2, 3, 4, 5:
 						{
 							htmltext = "32120-01.html";
 							break;
@@ -528,7 +534,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 						}
 						default:
 						{
-							htmltext = "32119-18.html";
+							htmltext = HTML_N_32119_18;
 							break;
 						}
 					}
@@ -541,12 +547,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
-						case 3:
-						case 4:
-						case 5:
-						case 6:
+						case 1, 2, 3, 4, 5, 6:
 						{
 							htmltext = "32121-01.html";
 							break;
@@ -581,6 +582,10 @@ public class Q00125_TheNameOfEvil1 extends Quest
 										htmltext = "32121-20.html";
 										break;
 									}
+									default:
+									{
+										break;
+									}
 								}
 							}
 							break;
@@ -590,8 +595,16 @@ public class Q00125_TheNameOfEvil1 extends Quest
 							htmltext = "32121-21.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

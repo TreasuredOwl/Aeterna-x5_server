@@ -99,10 +99,7 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 				}
 				break;
 			}
-			case "31661-02.html":
-			case "31662-02.html":
-			case "31663-02.html":
-			case "31664-02.html":
+			case "31661-02.html", "31662-02.html", "31663-02.html", "31664-02.html":
 			{
 				if (MONUMENTS.contains(npc.getId()) && qs.isCond(MONUMENTS.indexOf(npc.getId()) + 3))
 				{
@@ -120,6 +117,10 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -169,12 +170,20 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 								htmltext = "31555-07.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -194,13 +203,14 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 						htmltext = "31665-03.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
-			case FORGOTTEN_MONUMENT_1:
-			case FORGOTTEN_MONUMENT_2:
-			case FORGOTTEN_MONUMENT_3:
-			case FORGOTTEN_MONUMENT_4:
+			case FORGOTTEN_MONUMENT_1, FORGOTTEN_MONUMENT_2, FORGOTTEN_MONUMENT_3, FORGOTTEN_MONUMENT_4:
 			{
 				final int loc = MONUMENTS.indexOf(npc.getId()) + 3;
 				if (qs.isCond(loc))
@@ -211,6 +221,10 @@ public class Q00031_SecretBuriedInTheSwamp extends Quest
 				{
 					htmltext = npc.getId() + "-03.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

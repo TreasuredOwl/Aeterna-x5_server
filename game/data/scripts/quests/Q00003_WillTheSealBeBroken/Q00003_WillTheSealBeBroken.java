@@ -104,17 +104,18 @@ public class Q00003_WillTheSealBeBroken extends Quest
 				giveItem(member, qs, OMEN_BEAST_EYE, getRegisteredItemIds());
 				break;
 			}
-			case STINK_ZOMBIE:
-			case TAINTED_ZOMBIE:
+			case STINK_ZOMBIE, TAINTED_ZOMBIE:
 			{
 				giveItem(member, qs, TAINT_STONE, getRegisteredItemIds());
 				break;
 			}
-			case LESSER_SUCCUBUS:
-			case LESSER_SUCCUBUS_TILFO:
-			case LESSER_SUCCUBUS_TUREN:
+			case LESSER_SUCCUBUS, LESSER_SUCCUBUS_TILFO, LESSER_SUCCUBUS_TUREN:
 			{
 				giveItem(member, qs, SUCCUBUS_BLOOD, getRegisteredItemIds());
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -129,7 +130,21 @@ public class Q00003_WillTheSealBeBroken extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() != Race.DARK_ELF) ? "30141-00.htm" : ((player.getLevel() < MIN_LEVEL) || (player.getLevel() > MAX_LEVEL)) ? "30141-02.htm" : "30141-01.html";
+				if ((player.getRace() != Race.DARK_ELF))
+				{
+					htmltext = "30141-00.htm";
+				}
+				else
+				{
+					if (((player.getLevel() < MIN_LEVEL) || (player.getLevel() > MAX_LEVEL)))
+					{
+						htmltext = "30141-02.htm";
+					}
+					else
+					{
+						htmltext = "30141-01.html";
+					}
+				}
 				break;
 			}
 			case State.STARTED:
@@ -149,6 +164,10 @@ public class Q00003_WillTheSealBeBroken extends Quest
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

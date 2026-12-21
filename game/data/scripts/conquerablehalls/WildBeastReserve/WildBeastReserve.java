@@ -71,7 +71,10 @@ import com.l2journey.gameserver.util.Broadcast;
  */
 public class WildBeastReserve extends ClanHallSiegeEngine
 {
-	private static final String SQL_LOAD_ATTACKERS = "SELECT * FROM siegable_hall_flagwar_attackers WHERE hall_id = ?";
+	private static final String HTML_N_35627_03 = "35627-03.htm";
+	private static final String HTML_N_35627_10 = "35627-10.htm";
+
+	private static final String SQL_LOAD_ATTACKERS = "SELECT clan_id, flag, npc FROM siegable_hall_flagwar_attackers WHERE hall_id = ?";
 	private static final String SQL_SAVE_ATTACKER = "INSERT INTO siegable_hall_flagwar_attackers_members VALUES (?,?,?)";
 	private static final String SQL_LOAD_MEMEBERS = "SELECT object_id FROM siegable_hall_flagwar_attackers_members WHERE clan_id = ?";
 	private static final String SQL_SAVE_CLAN = "INSERT INTO siegable_hall_flagwar_attackers VALUES(?,?,?,?)";
@@ -193,7 +196,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			}
 			else if ((clan == null) || !player.isClanLeader())
 			{
-				htmltext = "35627-03.htm";
+				htmltext = HTML_N_35627_03;
 			}
 			else if (getAttackers().size() >= 5)
 			{
@@ -247,7 +250,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			}
 			else if (!_data.containsKey(clan.getId()))
 			{
-				htmltext = "35627-10.htm";
+				htmltext = HTML_N_35627_10;
 			}
 			else
 			{
@@ -259,7 +262,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 					{
 						id = Integer.parseInt(var[1]);
 					}
-					catch (Exception e)
+					catch (Exception _)
 					{
 						LOGGER.warning(getClass().getSimpleName() + "->select_clan_npc->Wrong mahum warrior id: " + var[1]);
 					}
@@ -280,11 +283,11 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			ClanData cd = null;
 			if (clan == null)
 			{
-				htmltext = "35627-10.htm";
+				htmltext = HTML_N_35627_10;
 			}
 			else if ((cd = _data.get(clan.getId())) == null)
 			{
-				htmltext = "35627-03.htm";
+				htmltext = HTML_N_35627_03;
 			}
 			else if (cd.npc == 0)
 			{
@@ -299,7 +302,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		{
 			if (clan == null)
 			{
-				htmltext = "35627-10.htm";
+				htmltext = HTML_N_35627_10;
 			}
 			else if (!_hall.isRegistering())
 			{
@@ -307,7 +310,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			}
 			else if (!_data.containsKey(clan.getId()))
 			{
-				htmltext = "35627-03.htm";
+				htmltext = HTML_N_35627_03;
 			}
 			else if (_data.get(clan.getId()).players.size() >= 18)
 			{
@@ -437,9 +440,10 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		if (_hall.isInSiege())
 		{
 			final int npcId = npc.getId();
-			for (int keys : _data.keySet())
+			for (Map.Entry<Integer, ClanData> entry : _data.entrySet())
 			{
-				if (_data.get(keys).npc == npcId)
+				int keys = entry.getKey();
+				if (entry.getValue().npc == npcId)
 				{
 					removeParticipant(keys, true);
 				}
@@ -614,14 +618,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 		{
 			for (int clanId : _data.keySet())
 			{
-				if (_hall.getOwnerId() == clanId)
-				{
-					removeParticipant(clanId, false);
-				}
-				else
-				{
-					removeParticipant(clanId, true);
-				}
+				removeParticipant(clanId, _hall.getOwnerId() != clanId);
 			}
 		}
 		clearTables();
@@ -674,12 +671,12 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			final NpcTemplate flagTemplate = NpcData.getInstance().getTemplate(data.flag);
 			if (flagTemplate == null)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": Flag NpcTemplate[" + data.flag + "] does not exist!");
+				LOGGER.warning(() -> getClass().getSimpleName() + ": Flag NpcTemplate[" + data.flag + "] does not exist!");
 				throw new NullPointerException();
 			}
 			else if (mahumTemplate == null)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": Ally NpcTemplate[" + data.npc + "] does not exist!");
+				LOGGER.warning(() -> getClass().getSimpleName() + ": Ally NpcTemplate[" + data.npc + "] does not exist!");
 				throw new NullPointerException();
 			}
 			
@@ -834,6 +831,10 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 				result = "35627-20.htm";
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return result;
 	}
@@ -868,6 +869,10 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 				result = "35627-20a.htm";
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return result;
 	}
@@ -885,7 +890,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 				final int clanId = rset.getInt("clan_id");
 				if (ClanTable.getInstance().getClan(clanId) == null)
 				{
-					LOGGER.warning(getClass().getSimpleName() + ": Loaded an unexistent clan as attacker! Clan Id: " + clanId);
+					LOGGER.warning(() -> getClass().getSimpleName() + ": Loaded an unexistent clan as attacker! Clan Id: " + clanId);
 					continue;
 				}
 				
@@ -917,7 +922,7 @@ public class WildBeastReserve extends ClanHallSiegeEngine
 			final ArrayList<Integer> listInstance = _data.get(clanId).players;
 			if (listInstance == null)
 			{
-				LOGGER.warning(getClass().getSimpleName() + ": Tried to load unregistered clan: " + clanId + "[clan Id]");
+				LOGGER.warning(() -> getClass().getSimpleName() + ": Tried to load unregistered clan: " + clanId + "[clan Id]");
 				return;
 			}
 			

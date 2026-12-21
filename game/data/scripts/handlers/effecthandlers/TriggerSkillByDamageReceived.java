@@ -86,7 +86,7 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 		final ITargetTypeHandler targetHandler = TargetHandler.getInstance().getHandler(_targetType);
 		if (targetHandler == null)
 		{
-			LOGGER.warning("Handler for target type: " + _targetType + " does not exist.");
+			LOGGER.warning(() -> "Handler for target type: " + _targetType + " does not exist.");
 			return;
 		}
 		
@@ -125,6 +125,6 @@ public class TriggerSkillByDamageReceived extends AbstractEffect
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill)
 	{
-		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_DAMAGE_RECEIVED, (OnCreatureDamageReceived event) -> onDamageReceivedEvent(event), this));
+		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_DAMAGE_RECEIVED, this::onDamageReceivedEvent, this));
 	}
 }

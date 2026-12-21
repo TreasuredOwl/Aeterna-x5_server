@@ -57,10 +57,7 @@ public class Q00712_PathToBecomingALordOren extends Quest
 		addStartNpc(BRASSEUR, MARTY);
 		addKillId(OEL_MAHUMS);
 		addTalkId(BRASSEUR, CROOP, MARTY, VALLERIA);
-		_questItemIds = new int[]
-		{
-			NEBULITE_ORB
-		};
+		registerQuestItems(NEBULITE_ORB);
 	}
 	
 	@Override
@@ -124,6 +121,10 @@ public class Q00712_PathToBecomingALordOren extends Quest
 					npc.broadcastPacket(packet);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -248,6 +249,10 @@ public class Q00712_PathToBecomingALordOren extends Quest
 				{
 					htmltext = "30176-01.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -86,8 +86,7 @@ public class Q00101_SwordOfSolidarity extends Quest
 		{
 			switch (event)
 			{
-				case "30008-03.html":
-				case "30008-09.html":
+				case "30008-03.html", "30008-09.html":
 				{
 					htmltext = event;
 					break;
@@ -153,6 +152,10 @@ public class Q00101_SwordOfSolidarity extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return htmltext;
@@ -204,7 +207,21 @@ public class Q00101_SwordOfSolidarity extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getRace() == Race.HUMAN) ? (player.getLevel() >= MIN_LEVEL) ? "30008-02.htm" : "30008-08.htm" : "30008-01.htm";
+						if ((player.getRace() == Race.HUMAN))
+						{
+							if ((player.getLevel() >= MIN_LEVEL))
+							{
+								htmltext = "30008-02.htm";
+							}
+							else
+							{
+								htmltext = "30008-08.htm";
+							}
+						}
+						else
+						{
+							htmltext = "30008-01.htm";
+						}
 						break;
 					}
 					case State.STARTED:
@@ -258,12 +275,20 @@ public class Q00101_SwordOfSolidarity extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -320,7 +345,15 @@ public class Q00101_SwordOfSolidarity extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

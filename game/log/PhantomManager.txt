@@ -1,1 +1,7 @@
-[16:42:06] SYSTEM: Nueva sesion de logs: SERVER_START
+[23:39:09] SYSTEM: New log session: SERVER_START
+[23:42:04] SYSTEM: New log session: SERVER_START
+[23:44:17] SYSTEM: New log session: SERVER_START
+[23:49:37] SYSTEM: New log session: SERVER_START
+[23:54:24] SYSTEM: New log session: SERVER_START
+[23:58:06] SYSTEM: New log session: SERVER_START
+[00:15:03] SYSTEM: New log session: SERVER_START

@@ -71,8 +71,7 @@ public class Q00360_PlunderTheirSupplies extends Quest
 		
 		switch (event)
 		{
-			case "30873-03.htm":
-			case "30873-09.html":
+			case "30873-03.htm", "30873-09.html":
 			{
 				htmltext = event;
 				break;
@@ -87,6 +86,10 @@ public class Q00360_PlunderTheirSupplies extends Quest
 			{
 				qs.exitQuest(false, true);
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -168,6 +171,10 @@ public class Q00360_PlunderTheirSupplies extends Quest
 						htmltext = "30873-07.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -1,4 +1,4 @@
-#HexId для автентифікації на LoginServer
-#Вівторок, 17 березня 2026 р., 02:21:24 EETss
-HexID=573954650281816d1e54da42652695d3
-ServerID=16
+#The HexId to Auth into LoginServer
+#Sat Mar 28 16:51:39 GMT-03:00 2026
+HexID=13719359981a9d16b13004d1088d3d34
+ServerID=1

@@ -34,6 +34,9 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00616_MagicalPowerOfFirePart2 extends Quest
 {
+	private static final String DESPAWN_NASTRON = "despawn_nastron";
+	private static final String SPAWN_NPC = "spawn_npc";
+
 	// NPCs
 	private static final int UDAN = 31379;
 	private static final int KETRA_TOTEM = 31558;
@@ -57,7 +60,7 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 		final long remain = test != 0 ? test - System.currentTimeMillis() : 0;
 		if (remain > 0)
 		{
-			startQuestTimer("spawn_npc", remain, null, null);
+			startQuestTimer(SPAWN_NPC, remain, null, null);
 		}
 		else
 		{
@@ -69,26 +72,27 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && LocationUtil.checkIfInRange(Config.ALT_PARTY_RANGE, npc, player, false))
+		if (((qs != null) && LocationUtil.checkIfInRange(Config.ALT_PARTY_RANGE, npc, player, false)) && (npc.getId() == NASTRON))
 		{
-			if (npc.getId() == NASTRON)
+			switch (qs.getCond())
 			{
-				switch (qs.getCond())
+				case 1: // take the item and give the heart
 				{
-					case 1: // take the item and give the heart
+					takeItems(player, RED_TOTEM, 1);
+					// break; fallthrough
+				}
+				case 2:
+				{
+					if (!hasQuestItems(player, NASTRON_HEART))
 					{
-						takeItems(player, RED_TOTEM, 1);
-						// break; fallthrough
+						giveItems(player, NASTRON_HEART, 1);
 					}
-					case 2:
-					{
-						if (!hasQuestItems(player, NASTRON_HEART))
-						{
-							giveItems(player, NASTRON_HEART, 1);
-						}
-						qs.setCond(3, true);
-						break;
-					}
+					qs.setCond(3, true);
+					break;
+				}
+				default:
+				{
+					break;
 				}
 			}
 		}
@@ -133,17 +137,21 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 					htmltext = (hasQuestItems(player, RED_TOTEM)) ? spawnNastron(npc, qs) : "31558-04.html";
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		else
 		{
-			if (event.equals("despawn_nastron"))
+			if (event.equals(DESPAWN_NASTRON))
 			{
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.THE_POWER_OF_CONSTRAINT_IS_GETTING_WEAKER_YOUR_RITUAL_HAS_FAILED));
 				npc.deleteMe();
 				addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
 			}
-			else if (event.equals("spawn_npc"))
+			else if (event.equals(SPAWN_NPC))
 			{
 				addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
 			}
@@ -157,9 +165,9 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 		final int respawnMinDelay = (int) (43200000 * Config.RAID_MIN_RESPAWN_MULTIPLIER);
 		final int respawnMaxDelay = (int) (129600000 * Config.RAID_MAX_RESPAWN_MULTIPLIER);
 		final int respawnDelay = getRandom(respawnMinDelay, respawnMaxDelay);
-		cancelQuestTimer("despawn_nastron", npc, null);
+		cancelQuestTimer(DESPAWN_NASTRON, npc, null);
 		GlobalVariablesManager.getInstance().set("Q00616_respawn", String.valueOf(System.currentTimeMillis() + respawnDelay));
-		startQuestTimer("spawn_npc", respawnDelay, null, null);
+		startQuestTimer(SPAWN_NPC, respawnDelay, null, null);
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
@@ -176,12 +184,44 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? (hasQuestItems(player, RED_TOTEM)) ? "31379-01.htm" : "31379-00a.html" : "31379-00b.html";
+						if ((player.getLevel() >= MIN_LEVEL))
+						{
+							if ((hasQuestItems(player, RED_TOTEM)))
+							{
+								htmltext = "31379-01.htm";
+							}
+							else
+							{
+								htmltext = "31379-00a.html";
+							}
+						}
+						else
+						{
+							htmltext = "31379-00b.html";
+						}
 						break;
 					}
 					case State.STARTED:
 					{
-						htmltext = (qs.isCond(1)) ? "31379-03.html" : (hasQuestItems(player, NASTRON_HEART)) ? "31379-04.html" : "31379-05.html";
+						if ((qs.isCond(1)))
+						{
+							htmltext = "31379-03.html";
+						}
+						else
+						{
+							if ((hasQuestItems(player, NASTRON_HEART)))
+							{
+								htmltext = "31379-04.html";
+							}
+							else
+							{
+								htmltext = "31379-05.html";
+							}
+						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -208,8 +248,16 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 							htmltext = "31558-05.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -218,7 +266,7 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 	
 	private String spawnNastron(Npc npc, QuestState qs)
 	{
-		if (getQuestTimer("spawn_npc", null, null) != null)
+		if (getQuestTimer(SPAWN_NPC, null, null) != null)
 		{
 			return "31558-03.html";
 		}
@@ -230,7 +278,7 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 		npc.deleteMe();
 		final Npc nastron = addSpawn(NASTRON, 142528, -82528, -6496, 0, false, 0);
 		nastron.broadcastPacket(new NpcSay(nastron, ChatType.NPC_GENERAL, NpcStringId.THE_MAGICAL_POWER_OF_FIRE_IS_ALSO_THE_POWER_OF_FLAMES_AND_LAVA_IF_YOU_DARE_TO_CONFRONT_IT_ONLY_DEATH_WILL_AWAIT_YOU));
-		startQuestTimer("despawn_nastron", 1200000, nastron, null);
+		startQuestTimer(DESPAWN_NASTRON, 1200000, nastron, null);
 		return "31558-02.html";
 	}
 }

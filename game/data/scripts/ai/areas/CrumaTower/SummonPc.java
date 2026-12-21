@@ -159,29 +159,31 @@ public class SummonPc extends AbstractNpcAI
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc == null) || npc.isDead())
+		if ((npc != null) && !npc.isDead())
 		{
-			return null;
-		}
-		
-		switch (event)
-		{
-			case CHECK_TIMER:
+			switch (event)
 			{
-				handleCheckTarget(npc);
-				break;
-			}
-			
-			case PULL_TIMER:
-			{
-				handlePullTarget(npc);
-				break;
-			}
-			
-			case REATTACK_TIMER:
-			{
-				handleReattack(npc, player);
-				break;
+				case CHECK_TIMER:
+				{
+					handleCheckTarget(npc);
+					break;
+				}
+				
+				case PULL_TIMER:
+				{
+					handlePullTarget(npc);
+					break;
+				}
+				
+				case REATTACK_TIMER:
+				{
+					handleReattack(npc, player);
+					break;
+				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		
@@ -308,9 +310,8 @@ public class SummonPc extends AbstractNpcAI
 	{
 		final Creature hated = monster.getMostHated();
 		
-		if (hated instanceof Player)
+		if (hated instanceof Player player)
 		{
-			final Player player = (Player) hated;
 			
 			npc.getVariables().set(LAST_TARGET, player);
 			
@@ -323,12 +324,7 @@ public class SummonPc extends AbstractNpcAI
 	private boolean isValidSummonTarget(Player target)
 	{
 		// Evita pulls desde ciudad o zonas peace.
-		if ((target == null) || target.isDead() || !target.isOnline() || target.isInsideZone(ZoneId.PEACE))
-		{
-			return false;
-		}
-		
-		return true;
+		return !((target == null) || target.isDead() || !target.isOnline() || target.isInsideZone(ZoneId.PEACE));
 	}
 	
 	private void castSummonAndPull(Npc npc, Player target)

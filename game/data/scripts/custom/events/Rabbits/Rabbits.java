@@ -46,6 +46,8 @@ import com.l2journey.gameserver.util.Broadcast;
  */
 public class Rabbits extends Event
 {
+	private static final String END_RABBITS_EVENT = "END_RABBITS_EVENT";
+
 	// NPCs
 	private static final int NPC_MANAGER = 900101;
 	private static final int CHEST = 900102;
@@ -128,6 +130,10 @@ public class Rabbits extends Event
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				});
@@ -144,7 +150,7 @@ public class Rabbits extends Event
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
 			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+			LOGGER.info(() -> "Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 		}
 	}
 	
@@ -174,7 +180,7 @@ public class Rabbits extends Event
 		// Spawn Chests
 		for (int i = 0; i <= TOTAL_CHEST_COUNT; i++)
 		{
-			recordSpawn(_npcs, CHEST, getRandom(-60653, -58772), getRandom(-55830, -58146), -2030, 0, false, EVENT_TIME * 60000);
+			recordSpawn(_npcs, CHEST, getRandom(-60653, -58772), getRandom(-55830, -58146), -2030, 0, false, EVENT_TIME * 60000L);
 		}
 		
 		// Announce event start
@@ -183,7 +189,7 @@ public class Rabbits extends Event
 		Broadcast.toAllOnlinePlayers("Rabbits Event: You have " + EVENT_TIME + " minutes!");
 		Broadcast.toAllOnlinePlayers("Rabbits Event: After that time all chests will disappear...");
 		// Schedule event end
-		startQuestTimer("END_RABBITS_EVENT", EVENT_TIME * 60000, null, eventMaker);
+		startQuestTimer(END_RABBITS_EVENT, EVENT_TIME * 60000L, null, eventMaker);
 		return true;
 	}
 	
@@ -200,7 +206,7 @@ public class Rabbits extends Event
 		_isActive = false;
 		
 		// Cancel timer
-		cancelQuestTimers("END_RABBITS_EVENT");
+		cancelQuestTimers(END_RABBITS_EVENT);
 		
 		// Despawn NPCs
 		for (Npc npc : _npcs)
@@ -245,10 +251,14 @@ public class Rabbits extends Event
 				_players.add(player);
 				break;
 			}
-			case "END_RABBITS_EVENT":
+			case END_RABBITS_EVENT:
 			{
 				Broadcast.toAllOnlinePlayers("Rabbits Event: Time up!");
 				eventStop();
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -47,6 +47,8 @@ import ai.AbstractNpcAI;
  */
 public class FortressSiegeManager extends AbstractNpcAI
 {
+	private static final String PH_CLANNAME = "%clanName%";
+
 	// NPCs
 	private static final int[] MANAGERS =
 	{
@@ -86,13 +88,9 @@ public class FortressSiegeManager extends AbstractNpcAI
 		String htmltext = null;
 		switch (event)
 		{
-			case "FortressSiegeManager-11.html":
-			case "FortressSiegeManager-13.html":
-			case "FortressSiegeManager-14.html":
-			case "FortressSiegeManager-15.html":
-			case "FortressSiegeManager-16.html":
+			case "FortressSiegeManager-11.html", "FortressSiegeManager-13.html", "FortressSiegeManager-14.html", "FortressSiegeManager-15.html", "FortressSiegeManager-16.html":
 			{
-				return htmltext = event;
+				return event;
 			}
 			case "register":
 			{
@@ -109,7 +107,7 @@ public class FortressSiegeManager extends AbstractNpcAI
 					{
 						final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 						html.setHtml(getHtm(player, "FortressSiegeManager-12.html"));
-						html.replace("%clanName%", fortress.getOwnerClan().getName());
+						html.replace(PH_CLANNAME, fortress.getOwnerClan().getName());
 						return html.getHtml();
 					}
 					else if (!player.hasAccess(ClanAccess.CASTLE_SIEGE))
@@ -159,6 +157,10 @@ public class FortressSiegeManager extends AbstractNpcAI
 								htmltext = "FortressSiegeManager-05.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				}
@@ -178,7 +180,7 @@ public class FortressSiegeManager extends AbstractNpcAI
 					{
 						final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 						html.setHtml(getHtm(player, "FortressSiegeManager-12.html"));
-						html.replace("%clanName%", fortress.getOwnerClan().getName());
+						html.replace(PH_CLANNAME, fortress.getOwnerClan().getName());
 						return html.getHtml();
 					}
 					else if (!player.hasAccess(ClanAccess.CASTLE_SIEGE))
@@ -201,6 +203,10 @@ public class FortressSiegeManager extends AbstractNpcAI
 			{
 				htmltext = npc.getFort().getSiege().getAttackerClans().isEmpty() ? "FortressSiegeManager-20.html" : "FortressSiegeManager-21.html";
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -216,7 +222,7 @@ public class FortressSiegeManager extends AbstractNpcAI
 		}
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 		html.setHtml(getHtm(player, "FortressSiegeManager-01.html"));
-		html.replace("%clanName%", fortress.getOwnerClan().getName());
+		html.replace(PH_CLANNAME, fortress.getOwnerClan().getName());
 		html.replace("%objectId%", npc.getObjectId());
 		return html.getHtml();
 	}

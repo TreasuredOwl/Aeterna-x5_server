@@ -126,12 +126,20 @@ public class Q10271_TheEnvelopingDarkness extends Quest
 								qs.exitQuest(false, true);
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = "32560-03.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -167,6 +175,10 @@ public class Q10271_TheEnvelopingDarkness extends Quest
 							htmltext = "32556-09.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
@@ -188,14 +200,21 @@ public class Q10271_TheEnvelopingDarkness extends Quest
 							giveItems(player, MEDIBAL_DOCUMENT, 1);
 							break;
 						}
-						case 3:
-						case 4:
+						case 3, 4:
 						{
 							htmltext = "32528-03.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

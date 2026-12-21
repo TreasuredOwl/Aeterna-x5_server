@@ -136,7 +136,7 @@ public class SiegeGuards extends AbstractNpcAI
 		{
 			final int residenceId = castle.getResidenceId();
 			RESIDENCE_GUARD_MAP[residenceId] = new CopyOnWriteArrayList<>();
-			ThreadPool.scheduleAtFixedRate(new AggroCheckTask(residenceId), residenceId * 100, 3000);
+			ThreadPool.scheduleAtFixedRate(new AggroCheckTask(residenceId), residenceId * 100L, 3000);
 		}
 		
 		// Start tasks for fortresses.
@@ -144,7 +144,7 @@ public class SiegeGuards extends AbstractNpcAI
 		{
 			final int residenceId = fort.getResidenceId();
 			RESIDENCE_GUARD_MAP[residenceId] = new CopyOnWriteArrayList<>();
-			ThreadPool.scheduleAtFixedRate(new AggroCheckTask(residenceId), 900 + ((residenceId - 100) * 100), 3000);
+			ThreadPool.scheduleAtFixedRate(new AggroCheckTask(residenceId), 900L + ((residenceId - 100) * 100), 3000);
 		}
 	}
 	
@@ -248,7 +248,19 @@ public class SiegeGuards extends AbstractNpcAI
 		
 		final Castle castle = npc.getCastle();
 		final Fort fortress = npc.getFort();
-		final int residenceId = fortress != null ? fortress.getResidenceId() : (castle != null ? castle.getResidenceId() : 0);
+		final int residenceId;
+		if (fortress != null)
+		{
+			residenceId = fortress.getResidenceId();
+		}
+		else if (castle != null)
+		{
+			residenceId = castle.getResidenceId();
+		}
+		else
+		{
+			residenceId = 0;
+		}
 		npc.setScriptValue(residenceId);
 		final List<Npc> guardList = RESIDENCE_GUARD_MAP[residenceId];
 		if ((residenceId > 0) && (guardList != null))

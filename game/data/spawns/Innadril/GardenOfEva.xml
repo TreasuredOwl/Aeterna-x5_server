@@ -646,4 +646,18 @@
 		<npc id="20803" count="1" respawnDelay="94" respawnRandom="30" chaseRange="2500" /> <!-- Doll Master -->
 		<npc id="20994" count="2" respawnDelay="110" respawnRandom="30" chaseRange="2500" /> <!-- Garden Guard Leader -->
 	</spawn>
+	<spawn name="GardenEntrace">
+		<npc id="20314" x="85352" y="242036" z="-6291" heading="45703" respawnDelay="94" /> <!-- Great White Shark -->
+		<npc id="20314" x="85210" y="241612" z="-6597" heading="31857" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="85493" y="241646" z="-6755" heading="51406" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="84652" y="241554" z="-7010" heading="29572" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="84507" y="241801" z="-6899" heading="4195" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="85119" y="242261" z="-6801" heading="23932" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="84983" y="241088" z="-7017" heading="49874" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20849" x="85196" y="242086" z="-5315" heading="15721" respawnDelay="60" /> <!-- Light Worm -->
+		<npc id="20849" x="85529" y="241840" z="-5562" heading="58910" respawnDelay="60" /> <!-- Light Worm -->
+		<npc id="20849" x="84906" y="241906" z="-5546" heading="30712" respawnDelay="60" /> <!-- Light Worm -->
+		<npc id="20849" x="85200" y="241074" z="-5400" heading="52771" respawnDelay="60" /> <!-- Light Worm -->
+		<npc id="20849" x="85307" y="241354" z="-5431" heading="18501" respawnDelay="60" /> <!-- Light Worm -->
+	</spawn>
 </list>

@@ -44,14 +44,12 @@ public class Q00696_ConquerTheHallOfErosion extends Quest
 	{
 		final String htmltext = event;
 		final QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		if (qs != null)
 		{
-			return htmltext;
-		}
-		
-		if (event.equalsIgnoreCase("32603-02.html"))
-		{
-			qs.startQuest();
+			if (event.equalsIgnoreCase("32603-02.html"))
+			{
+				qs.startQuest();
+			}
 		}
 		return htmltext;
 	}
@@ -100,6 +98,10 @@ public class Q00696_ConquerTheHallOfErosion extends Quest
 				{
 					htmltext = "32603-01a.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

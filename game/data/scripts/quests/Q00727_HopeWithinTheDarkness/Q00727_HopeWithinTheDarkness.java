@@ -58,6 +58,9 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00727_HopeWithinTheDarkness extends Quest
 {
+	private static final String CHECK_FOR_FOES = "check_for_foes";
+	private static final String PH_PLAYER = "%player%";
+
 	protected class CAUWorld extends InstanceWorld
 	{
 		public boolean underAttack = false;
@@ -66,18 +69,18 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	
 	public static class CastleDungeon
 	{
-		private final int INSTANCEID;
+		private final int instanceId;
 		private final int _wardenId;
 		
 		public CastleDungeon(int iId, int wardenId)
 		{
-			INSTANCEID = iId;
+			instanceId = iId;
 			_wardenId = wardenId;
 		}
 		
 		public int getInstanceId()
 		{
-			return INSTANCEID;
+			return instanceId;
 		}
 		
 		public long getReEnterTime()
@@ -230,7 +233,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				{
 					if ((_npc != null) && ((_npc.getId() >= NPC_KNIGHT) && (_npc.getId() <= NPC_WARRIOR)))
 					{
-						cancelQuestTimer("check_for_foes", _npc, null);
+						cancelQuestTimer(CHECK_FOR_FOES, _npc, null);
 						cancelQuestTimer("buff", _npc, null);
 						if (!_npc.isDead())
 						{
@@ -259,7 +262,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			startQuestTimer("buff", 120000, npc, null);
 			return null;
 		}
-		else if (event.equalsIgnoreCase("check_for_foes"))
+		else if (event.equalsIgnoreCase(CHECK_FOR_FOES))
 		{
 			if (npc.getAI().getIntention() != Intention.ATTACK)
 			{
@@ -273,7 +276,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 				}
 			}
 			
-			startQuestTimer("check_for_foes", 5000, npc, null);
+			startQuestTimer(CHECK_FOR_FOES, 5000, npc, null);
 			return null;
 		}
 		
@@ -302,9 +305,8 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
-		if (tmpworld instanceof CAUWorld)
+		if (tmpworld instanceof CAUWorld world)
 		{
-			final CAUWorld world = (CAUWorld) tmpworld;
 			if (world.underAttack)
 			{
 				return "Victim-02.html";
@@ -435,14 +437,13 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			
 			// All other friendly NPCs do suicide - start timer
 			startQuestTimer("suicide", 1500, npc, null);
-			cancelQuestTimer("check_for_foes", npc, null);
+			cancelQuestTimer(CHECK_FOR_FOES, npc, null);
 			cancelQuestTimer("buff", npc, null);
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof CAUWorld)
+		if (tmpworld instanceof CAUWorld world)
 		{
-			final CAUWorld world = (CAUWorld) tmpworld;
 			if (ArrayUtil.contains(BOSSES, npc.getId()))
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_BOSS_DEATH));
@@ -484,7 +485,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 		if ((npc.getId() >= NPC_KNIGHT) && (npc.getId() <= NPC_WARRIOR))
 		{
 			startQuestTimer("buff", 120000, npc, null);
-			startQuestTimer("check_for_foes", 120000, npc, null);
+			startQuestTimer(CHECK_FOR_FOES, 120000, npc, null);
 			if (npc.getId() == NPC_KNIGHT)
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), STRINGID_WELCOME));
@@ -567,19 +568,19 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 			// Check if each party member has quest
 			if ((qs == null) || qs.isCreated())
 			{
-				return getHtm(player, "CastleWarden-12.html").replace("%player%", partyMember.getName());
+				return getHtm(player, "CastleWarden-12.html").replace(PH_PLAYER, partyMember.getName());
 			}
 			
 			final Clan clan = player.getClan();
 			if ((clan == null) || (clan.getCastleId() != castle.getResidenceId()))
 			{
-				return getHtm(player, "CastleWarden-11.html").replace("%player%", partyMember.getName());
+				return getHtm(player, "CastleWarden-11.html").replace(PH_PLAYER, partyMember.getName());
 			}
 			
 			// Check if each party member not very far from leader
 			if (!LocationUtil.checkIfInRange(1000, player, partyMember, true))
 			{
-				return getHtm(player, "CastleWarden-17.html").replace("%player%", partyMember.getName());
+				return getHtm(player, "CastleWarden-17.html").replace(PH_PLAYER, partyMember.getName());
 			}
 		}
 		
@@ -623,7 +624,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 		ThreadPool.schedule(new spawnNpcs((CAUWorld) world), INITIAL_SPAWN_DELAY);
 		if (DEBUG)
 		{
-			LOGGER.info("Castle HopeWithinTheDarkness started " + template + " Instance: " + instanceId + " created by player: " + player.getName());
+			LOGGER.info(() -> "Castle HopeWithinTheDarkness started " + template + " Instance: " + instanceId + " created by player: " + player.getName());
 		}
 		
 		// Teleport players
@@ -756,7 +757,7 @@ public class Q00727_HopeWithinTheDarkness extends Quest
 					{
 						if ((_npc != null) && ((_npc.getId() >= NPC_KNIGHT) && (_npc.getId() <= NPC_WARRIOR)))
 						{
-							cancelQuestTimer("check_for_foes", _npc, null);
+							cancelQuestTimer(CHECK_FOR_FOES, _npc, null);
 							cancelQuestTimer("buff", _npc, null);
 							if (_npc.getId() == NPC_KNIGHT)
 							{

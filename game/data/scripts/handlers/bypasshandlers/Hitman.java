@@ -67,8 +67,7 @@ public class Hitman implements IBypassHandler
 		
 		switch (action)
 		{
-			case "hitman":
-			case "hitman_list":
+			case "hitman", "hitman_list":
 				showTargetList(player, st.hasMoreTokens() ? Integer.parseInt(st.nextToken()) : 1);
 				break;
 			case "hitman_mycontracts":
@@ -98,6 +97,10 @@ public class Hitman implements IBypassHandler
 					cancelContract(player, st.nextToken());
 				}
 				break;
+			default:
+			{
+				break;
+			}
 		}
 		
 		return true;
@@ -123,7 +126,7 @@ public class Hitman implements IBypassHandler
 		final int maxPerPage = EventsConfig.HITMAN_MAX_PER_PAGE;
 		final int totalTargets = targets.size();
 		final int totalPages = Math.max(1, (int) Math.ceil((double) totalTargets / maxPerPage));
-		final int currentPage = Math.min(Math.max(1, page), totalPages);
+		final int currentPage = Math.clamp(page, 1, totalPages);
 		final int startIndex = (currentPage - 1) * maxPerPage;
 		
 		final StringBuilder sb = new StringBuilder();
@@ -259,7 +262,7 @@ public class Hitman implements IBypassHandler
 		{
 			currencyOptions.append(entry.getKey()).append(";");
 		}
-		if (currencyOptions.length() > 0)
+		if (!currencyOptions.isEmpty())
 		{
 			currencyOptions.setLength(currencyOptions.length() - 1); // Remove last semicolon
 		}

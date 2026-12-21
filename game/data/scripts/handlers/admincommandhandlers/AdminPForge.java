@@ -36,6 +36,9 @@ import com.l2journey.gameserver.network.serverpackets.NpcHtmlMessage;
  */
 public class AdminPForge implements IAdminCommandHandler
 {
+	private static final String PH_OPFORMAT = "%opformat%";
+	private static final String PH_FORMAT = "%format%";
+
 	private static final String[] ADMIN_COMMANDS =
 	{
 		"admin_forge",
@@ -84,7 +87,7 @@ public class AdminPForge implements IAdminCommandHandler
 			{
 				opCodeLong = Long.decode(opCode);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				return i > 0;
 			}
@@ -117,46 +120,37 @@ public class AdminPForge implements IAdminCommandHandler
 		{
 			switch (format.charAt(chIdx))
 			{
-				case 'b':
-				case 'B':
-				case 'x':
-				case 'X':
+				case 'b', 'B', 'x', 'X':
 				{
 					// array
 					break;
 				}
-				case 'c':
-				case 'C':
+				case 'c', 'C':
 				{
 					// byte
 					break;
 				}
-				case 'h':
-				case 'H':
+				case 'h', 'H':
 				{
 					// word
 					break;
 				}
-				case 'd':
-				case 'D':
+				case 'd', 'D':
 				{
 					// dword
 					break;
 				}
-				case 'q':
-				case 'Q':
+				case 'q', 'Q':
 				{
 					// qword
 					break;
 				}
-				case 'f':
-				case 'F':
+				case 'f', 'F':
 				{
 					// double
 					break;
 				}
-				case 's':
-				case 'S':
+				case 's', 'S':
 				{
 					// string
 					break;
@@ -174,11 +168,13 @@ public class AdminPForge implements IAdminCommandHandler
 	{
 		switch (method)
 		{
-			case "sc":
-			case "sb":
-			case "cs":
+			case "sc", "sb", "cs":
 			{
 				return true;
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return false;
@@ -214,17 +210,17 @@ public class AdminPForge implements IAdminCommandHandler
 		String valuesHtml = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/pforge/values.htm");
 		if (opCodes.length == 3)
 		{
-			valuesHtml = valuesHtml.replace("%opformat%", "chd");
+			valuesHtml = valuesHtml.replace(PH_OPFORMAT, "chd");
 			sendBypass = opCodes[0] + ";" + opCodes[1] + ";" + opCodes[2];
 		}
 		else if (opCodes.length == 2)
 		{
-			valuesHtml = valuesHtml.replace("%opformat%", "ch");
+			valuesHtml = valuesHtml.replace(PH_OPFORMAT, "ch");
 			sendBypass = opCodes[0] + ";" + opCodes[1];
 		}
 		else
 		{
-			valuesHtml = valuesHtml.replace("%opformat%", "c");
+			valuesHtml = valuesHtml.replace(PH_OPFORMAT, "c");
 			sendBypass = opCodes[0];
 		}
 		
@@ -232,12 +228,12 @@ public class AdminPForge implements IAdminCommandHandler
 		String editorsHtml = "";
 		if (format == null)
 		{
-			valuesHtml = valuesHtml.replace("%format%", "");
+			valuesHtml = valuesHtml.replace(PH_FORMAT, "");
 			editorsHtml = "";
 		}
 		else
 		{
-			valuesHtml = valuesHtml.replace("%format%", format);
+			valuesHtml = valuesHtml.replace(PH_FORMAT, format);
 			sendBypass += " " + format;
 			
 			final String editorTemplate = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/pforge/inc/editor.htm");
@@ -249,7 +245,7 @@ public class AdminPForge implements IAdminCommandHandler
 				{
 					final char ch = format.charAt(chIdx);
 					singleCharSequence.setCharAt(0, ch);
-					editorsHtml += editorTemplate.replace("%format%", singleCharSequence).replace("%editor_index%", String.valueOf(chIdx));
+					editorsHtml += editorTemplate.replace(PH_FORMAT, singleCharSequence).replace("%editor_index%", String.valueOf(chIdx));
 					sendBypass += " $v" + chIdx;
 				}
 			}
@@ -305,7 +301,7 @@ public class AdminPForge implements IAdminCommandHandler
 				
 				showValuesPage(activeChar, opCodes, format);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				showValuesUsage(activeChar);
 				return false;
@@ -355,19 +351,12 @@ public class AdminPForge implements IAdminCommandHandler
 				ByteBuffer bb = null;
 				for (int i = 0; i < opCodes.length; ++i)
 				{
-					char type;
-					if (i == 0)
+					final char type = switch (i)
 					{
-						type = 'c';
-					}
-					else if (i == 1)
-					{
-						type = 'h';
-					}
-					else
-					{
-						type = 'd';
-					}
+						case 0 -> 'c';
+						case 1 -> 'h';
+						default -> 'd';
+					};
 					if (method.equals("sc") || method.equals("sb"))
 					{
 						if (afp == null)
@@ -550,6 +539,10 @@ public class AdminPForge implements IAdminCommandHandler
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						
 						if (method.equals("sc") || method.equals("sb"))
@@ -577,24 +570,12 @@ public class AdminPForge implements IAdminCommandHandler
 				else if (bb != null)
 				{
 					// TODO: Implement me!
-					// @formatter:off
-					/*bb.flip();
-					GameClientPacket p = (GameClientPacket) GameServer.gameServer.getGamePacketHandler().handlePacket(bb, activeChar.getClient());
-					if (p != null)
-					{
-						p.setBuffers(bb, activeChar.getClient(), new NioNetStringBuffer(2000));
-						if (p.read())
-						{
-							ThreadPoolManager.getInstance().executePacket(p);
-						}
-					}*/
-					// @formatter:on
 					throw new UnsupportedOperationException("Not implemented yet!");
 				}
 				
 				showValuesPage(activeChar, opCodes, format);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				showSendUsage(activeChar, null, null);
 				return false;

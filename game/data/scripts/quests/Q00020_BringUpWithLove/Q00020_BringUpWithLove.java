@@ -55,16 +55,7 @@ public class Q00020_BringUpWithLove extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31537-02.htm":
-			case "31537-03.htm":
-			case "31537-04.htm":
-			case "31537-05.htm":
-			case "31537-06.htm":
-			case "31537-07.htm":
-			case "31537-08.htm":
-			case "31537-09.htm":
-			case "31537-10.htm":
-			case "31537-12.htm":
+			case "31537-02.htm", "31537-03.htm", "31537-04.htm", "31537-05.htm", "31537-06.htm", "31537-07.htm", "31537-08.htm", "31537-09.htm", "31537-10.htm", "31537-12.htm":
 			{
 				htmltext = event;
 				break;
@@ -84,6 +75,10 @@ public class Q00020_BringUpWithLove extends Quest
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -121,7 +116,15 @@ public class Q00020_BringUpWithLove extends Quest
 						htmltext = !hasQuestItems(player, INNOCENCE_JEWEL) ? "31537-14.html" : "31537-15.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

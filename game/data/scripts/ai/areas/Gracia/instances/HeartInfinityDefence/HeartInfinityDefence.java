@@ -257,8 +257,8 @@ public class HeartInfinityDefence extends AbstractNpcAI
 		addKillId(ALIVETUMOR);
 		addKillId(18711);
 		
-		tumorRespawnTime = 180 * 1000;
-		wagonRespawnTime = 60 * 1000;
+		tumorRespawnTime = 180 * 1000L;
+		wagonRespawnTime = 60 * 1000L;
 		
 		addEnterZoneId(200032);
 	}
@@ -369,8 +369,8 @@ public class HeartInfinityDefence extends AbstractNpcAI
 				}
 			}
 			((HIDWorld) world).startTime = System.currentTimeMillis();
-			((HIDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HIDWorld) world), 30 * 60000);
-			((HIDWorld) world).timerTask = ThreadPool.scheduleAtFixedRate(new TimerTask((HIDWorld) world), 298 * 1000, 5 * 60 * 1000);
+			((HIDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HIDWorld) world), 30 * 60000L);
+			((HIDWorld) world).timerTask = ThreadPool.scheduleAtFixedRate(new TimerTask((HIDWorld) world), 298 * 1000L, (5 * 60L) * 1000);
 			conquestBegins((HIDWorld) world);
 		}
 	}
@@ -466,9 +466,8 @@ public class HeartInfinityDefence extends AbstractNpcAI
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HIDWorld)
+		if (tmpworld instanceof HIDWorld world)
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
 			
 			if (event.startsWith("warpechmus"))
 			{
@@ -540,18 +539,13 @@ public class HeartInfinityDefence extends AbstractNpcAI
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIDWorld)
+		if ((tmpworld instanceof HIDWorld world) && (npc.getId() == 18668))
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
-			
-			if (npc.getId() == 18668)
+			for (int i = 0; i < getRandom(1, 4); i++)
 			{
-				for (int i = 0; i < getRandom(1, 4); i++)
-				{
-					addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
-				}
-				npc.doDie(npc);
+				addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
 			}
+			npc.doDie(npc);
 		}
 	}
 	
@@ -567,7 +561,6 @@ public class HeartInfinityDefence extends AbstractNpcAI
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
 		if ((tmpworld instanceof HIDWorld) && (npc.getId() == SOULWAGON))
 		{
-			// npc.asMonster().setPassive(true);
 			npc.asMonster().getAI().setIntention(Intention.IDLE);
 		}
 	}
@@ -576,9 +569,8 @@ public class HeartInfinityDefence extends AbstractNpcAI
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIDWorld)
+		if (tmpworld instanceof HIDWorld world)
 		{
-			final HIDWorld world = (HIDWorld) tmpworld;
 			final Location loc = npc.getLocation();
 			if (npc.getId() == ALIVETUMOR)
 			{
@@ -691,7 +683,7 @@ public class HeartInfinityDefence extends AbstractNpcAI
 					else
 					{
 						inst.setDuration(5 * 60000);
-						inst.setEmptyDestroyTime(5 * 60000);
+						inst.setEmptyDestroyTime(5 * 60000L);
 					}
 				}
 			}
@@ -729,7 +721,7 @@ public class HeartInfinityDefence extends AbstractNpcAI
 			else
 			{
 				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(5 * 60000);
+				inst.setEmptyDestroyTime(5 * 60000L);
 			}
 		}
 	}
@@ -741,14 +733,10 @@ public class HeartInfinityDefence extends AbstractNpcAI
 		{
 			final Attackable npc = creature.asAttackable();
 			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-			if (tmpworld instanceof HIDWorld)
+			if ((tmpworld instanceof HIDWorld world) && (npc.getId() == SOULWAGON))
 			{
-				final HIDWorld world = (HIDWorld) tmpworld;
-				if (npc.getId() == SOULWAGON)
-				{
-					notifyWagonArrived(npc, world);
-					npc.deleteMe();
-				}
+				notifyWagonArrived(npc, world);
+				npc.deleteMe();
 			}
 		}
 	}

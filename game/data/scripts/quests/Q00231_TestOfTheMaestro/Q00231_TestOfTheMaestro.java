@@ -119,9 +119,7 @@ public class Q00231_TestOfTheMaestro extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30556-02.html":
-			case "30556-03.html":
-			case "30556-04.html":
+			case "30556-02.html", "30556-03.html", "30556-04.html":
 			{
 				htmltext = event;
 				break;
@@ -162,6 +160,10 @@ public class Q00231_TestOfTheMaestro extends Quest
 				addAttackDesire(addSpawn(KING_BUGBEAR, 140395, -194147, -3146, 0, false, 200000, false), player);
 				addAttackDesire(addSpawn(KING_BUGBEAR, 140395, -194147, -3146, 0, false, 200000, false), player);
 				addAttackDesire(addSpawn(KING_BUGBEAR, 140395, -194147, -3146, 0, false, 200000, false), player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -231,6 +233,10 @@ public class Q00231_TestOfTheMaestro extends Quest
 						giveItems(killer, NECKLACE_OF_KAMUTU, 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -469,14 +475,15 @@ public class Q00231_TestOfTheMaestro extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == IRON_GATES_LOCKIRIN))
 		{
-			if (npc.getId() == IRON_GATES_LOCKIRIN)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

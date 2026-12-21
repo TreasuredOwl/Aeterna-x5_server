@@ -184,6 +184,10 @@ public class Q00605_AllianceWithKetraOrcs extends Quest
 				count = CAPTAIN_BADGE_COUNT[qs.getCond() - 1];
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return getQuestItemsCount(qs.getPlayer(), itemId) < count;
 	}
@@ -200,9 +204,7 @@ public class Q00605_AllianceWithKetraOrcs extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "31371-12a.html":
-			case "31371-12b.html":
-			case "31371-25.html":
+			case "31371-12a.html", "31371-12b.html", "31371-25.html":
 			{
 				break;
 			}
@@ -356,7 +358,15 @@ public class Q00605_AllianceWithKetraOrcs extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

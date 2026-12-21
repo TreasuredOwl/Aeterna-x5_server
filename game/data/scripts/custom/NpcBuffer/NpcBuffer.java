@@ -70,6 +70,24 @@ import com.l2journey.gameserver.network.serverpackets.SetupGauge;
  */
 public class NpcBuffer extends Quest
 {
+	private static final String SQL_NPCBUFFER_SCHEME_LIST = "SELECT id, scheme_name FROM npcbuffer_scheme_list WHERE player_id=?";
+	private static final String BLOCKUNTILTIME = "blockUntilTime";
+	private static final String SCHEME_NAME = "scheme_name";
+	private static final String SKILL_LEVEL = "skill_level";
+	private static final String PET_ON_OFF = "Pet-On-Off";
+	private static final String BUFFLEVEL = "buffLevel";
+	private static final String SKILL_ID = "skill_id";
+	private static final String SPECIAL = "special";
+	private static final String RETURN = "Return";
+	private static final String BUFFID = "buffId";
+	private static final String RESIST = "resist";
+	private static final String OTHERS = "others";
+	private static final String REMOVE = "remove";
+	private static final String SORRY = "Sorry";
+	private static final String DANCE = "dance";
+	private static final String CHANT = "chant";
+	private static final String CUBIC = "cubic";
+
 	private static final Logger LOGGER = Logger.getLogger(NpcBuffer.class.getName());
 	
 	private static final boolean DEBUG = false;
@@ -112,11 +130,11 @@ public class NpcBuffer extends Quest
 	/**
 	 * Cache TTL in milliseconds (10 minutes)
 	 */
-	private static final long CACHE_TTL = 10 * 60 * 1000;
+	private static final long CACHE_TTL = (10 * 60L) * 1000;
 	
 	private static void print(Exception e)
 	{
-		LOGGER.warning(">>>" + e + "<<<");
+		LOGGER.warning(() -> ">>>" + e + "<<<");
 		if (DEBUG)
 		{
 			e.printStackTrace();
@@ -148,7 +166,7 @@ public class NpcBuffer extends Quest
 		final String buttonB;
 		final String buttonC;
 		
-		if (st.getInt("Pet-On-Off") == 1)
+		if (st.getInt(PET_ON_OFF) == 1)
 		{
 			buttonA = "Auto Buff Pet";
 			buttonB = "Heal My Pet";
@@ -274,14 +292,11 @@ public class NpcBuffer extends Quest
 				td = 0;
 			}
 			message += TRS[td] + "<button value=\"" + buttonC + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " removeBuffs 0 0 0\" width=120 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">" + TRS[td + 1];
-			td += 2;
 		}
 		
 		if (!message.isEmpty())
 		{
 			html += "<BR1><table width=100% border=0 cellspacing=0 cellpadding=1 bgcolor=444444><tr><td><font color=00FFFF>Preset:</font></td><td align=right><font color=LEVEL>" + formatAdena(Config.BUFF_SET_PRICE) + "</font> adena</td></tr></table><BR1><table cellspacing=0 cellpadding=0>" + message + "</table>";
-			message = "";
-			td = 0;
 		}
 		
 		if (Config.ENABLE_SCHEME_SYSTEM)
@@ -305,12 +320,12 @@ public class NpcBuffer extends Quest
 		String html = "";
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			final PreparedStatement statement = con.prepareStatement("SELECT * FROM npcbuffer_scheme_list WHERE player_id=?");
+			final PreparedStatement statement = con.prepareStatement(SQL_NPCBUFFER_SCHEME_LIST);
 			statement.setInt(1, st.getPlayer().getObjectId());
 			final ResultSet rss = statement.executeQuery();
 			while (rss.next())
 			{
-				schemeName.add(rss.getString("scheme_name"));
+				schemeName.add(rss.getString(SCHEME_NAME));
 				schemeId.add(rss.getString("id"));
 			}
 			statement.close();
@@ -370,12 +385,12 @@ public class NpcBuffer extends Quest
 		return html;
 	}
 	
-	private String reloadPanel(QuestState st)
+	private String reloadPanel()
 	{
 		return "<html noscrollbar><head><title>" + TITLE_NAME + "</title></head><body><center><img src=\"L2UI_CH3.herotower_deco\" width=256 height=32><br><font color=303030>" + TITLE_NAME + "</font><br><img src=\"L2UI.SquareGray\" width=250 height=1><br><table width=260 border=0 bgcolor=444444><tr><td><br></td></tr><tr><td align=center><font color=FFFFFF>This option can be seen by GMs only and it<br1>allow to update any changes made in the<br1>script. You can disable this option in<br1>the settings section within the Script.<br><font color=LEVEL>Do you want to update the SCRIPT?</font></font></td></tr><tr><td></td></tr></table><br><img src=\"L2UI.SquareGray\" width=250 height=1><br><br><button value=\"Yes\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " reloadscript 1 0 0\" width=50 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"><button value=\"No\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " reloadscript 0 0 0\" width=50 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></center></body></html>";
 	}
 	
-	private String getItemNameHtml(QuestState st, int itemId)
+	private String getItemNameHtml(int itemId)
 	{
 		return "&#" + itemId + ";";
 	}
@@ -531,7 +546,7 @@ public class NpcBuffer extends Quest
 	
 	private boolean isPetBuff(QuestState st)
 	{
-		return st.getInt("Pet-On-Off") != 0;
+		return st.getInt(PET_ON_OFF) != 0;
 	}
 	
 	private String createScheme()
@@ -544,12 +559,12 @@ public class NpcBuffer extends Quest
 		String html = "<html><head><title>" + TITLE_NAME + "</title></head><body><center><img src=\"L2UI_CH3.herotower_deco\" width=256 height=32><br>Available schemes:<br><br>";
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			final PreparedStatement statement = con.prepareStatement("SELECT * FROM npcbuffer_scheme_list WHERE player_id=?");
+			final PreparedStatement statement = con.prepareStatement(SQL_NPCBUFFER_SCHEME_LIST);
 			statement.setInt(1, player.getObjectId());
 			final ResultSet rss = statement.executeQuery();
 			while (rss.next())
 			{
-				html += "<button value=\"" + rss.getString("scheme_name") + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " delete_c " + rss.getString("id") + " " + rss.getString("scheme_name") + " x\" width=118 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">";
+				html += "<button value=\"" + rss.getString(SCHEME_NAME) + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " delete_c " + rss.getString("id") + " " + rss.getString(SCHEME_NAME) + " x\" width=118 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">";
 			}
 			statement.close();
 			rss.close();
@@ -567,12 +582,12 @@ public class NpcBuffer extends Quest
 		String html = "<html><head><title>" + TITLE_NAME + "</title></head><body><center><img src=\"L2UI_CH3.herotower_deco\" width=256 height=32><br>Select a scheme that you would like to manage:<br><br>";
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			final PreparedStatement statement = con.prepareStatement("SELECT * FROM npcbuffer_scheme_list WHERE player_id=?");
+			final PreparedStatement statement = con.prepareStatement(SQL_NPCBUFFER_SCHEME_LIST);
 			statement.setInt(1, player.getObjectId());
 			final ResultSet rss = statement.executeQuery();
 			while (rss.next())
 			{
-				final String name = rss.getString("scheme_name");
+				final String name = rss.getString(SCHEME_NAME);
 				final String id = rss.getString("id");
 				html += "<button value=\"" + name + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " manage_scheme_select " + id + " x x\" width=118 height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\">";
 			}
@@ -614,8 +629,8 @@ public class NpcBuffer extends Quest
 			final ResultSet rss = statement.executeQuery();
 			while (rss.next())
 			{
-				final int buffId = rss.getInt("buffId");
-				final int buffLevel = rss.getInt("buffLevel");
+				final int buffId = rss.getInt(BUFFID);
+				final int buffLevel = rss.getInt(BUFFLEVEL);
 				String buffName = SkillData.getInstance().getSkill(buffId, buffLevel).getName();
 				buffName = buffName.replace(" ", "+");
 				availableBuffs.add(buffName + "_" + buffId + "_" + buffLevel);
@@ -646,25 +661,25 @@ public class NpcBuffer extends Quest
 					case "buff":
 						price = Config.BUFF_PRICE;
 						break;
-					case "resist":
+					case RESIST:
 						price = Config.RESIST_PRICE;
 						break;
 					case "song":
 						price = Config.SONG_PRICE;
 						break;
-					case "dance":
+					case DANCE:
 						price = Config.DANCE_PRICE;
 						break;
-					case "chant":
+					case CHANT:
 						price = Config.CHANT_PRICE;
 						break;
-					case "others":
+					case OTHERS:
 						price = Config.OTHERS_PRICE;
 						break;
-					case "special":
+					case SPECIAL:
 						price = Config.SPECIAL_PRICE;
 						break;
-					case "cubic":
+					case CUBIC:
 						price = Config.CUBIC_PRICE;
 						break;
 					default:
@@ -687,7 +702,7 @@ public class NpcBuffer extends Quest
 				final int id = Integer.parseInt(buffSplit[1]);
 				final int level = Integer.parseInt(buffSplit[2]);
 				name = name.replace("+", " ");
-				html += "<tr><td>" + getSkillIconHtml(id, level) + "</td><td><button value=\"" + name + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " giveBuffs " + id + " " + level + " " + buffType + "\" width=190 height=32 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>";
+				html += "<tr><td>" + getSkillIconHtml(id) + "</td><td><button value=\"" + name + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " giveBuffs " + id + " " + level + " " + buffType + "\" width=190 height=32 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>";
 			}
 			html += "</table>";
 		}
@@ -727,7 +742,7 @@ public class NpcBuffer extends Quest
 		{
 			query.append(",\"special\"");
 		}
-		if (query.length() > 0)
+		if (!query.isEmpty())
 		{
 			query.deleteCharAt(0);
 		}
@@ -786,25 +801,25 @@ public class NpcBuffer extends Quest
 				final ResultSet rss = statement.executeQuery();
 				while (rss.next())
 				{
-					String name = SkillData.getInstance().getSkill(rss.getInt("buffId"), rss.getInt("buffLevel")).getName();
+					String name = SkillData.getInstance().getSkill(rss.getInt(BUFFID), rss.getInt(BUFFLEVEL)).getName();
 					name = name.replace(" ", "+");
-					buffList.add(name + "_" + rss.getInt("buffId") + "_" + rss.getInt("buffLevel"));
+					buffList.add(name + "_" + rss.getInt(BUFFID) + "_" + rss.getInt(BUFFLEVEL));
 				}
 				statement.close();
 				rss.close();
 			}
-			else if ("remove".equals(addOrRemove))
+			else if (REMOVE.equals(addOrRemove))
 			{
 				html += "You have <font color=LEVEL>" + buffCount + "</font> Buffs and <font color=LEVEL>" + danceSongCount + "</font> Dances";
-				final String query = "SELECT * FROM npcbuffer_scheme_contents WHERE scheme_id=? ORDER BY Buff_Class ASC, id";
+				final String query = "SELECT skill_id, skill_level FROM npcbuffer_scheme_contents WHERE scheme_id=? ORDER BY Buff_Class ASC, id";
 				final PreparedStatement statement = con.prepareStatement(query);
 				statement.setString(1, scheme);
 				final ResultSet rss = statement.executeQuery();
 				while (rss.next())
 				{
-					String name = SkillData.getInstance().getSkill(rss.getInt("skill_id"), rss.getInt("skill_level")).getName();
+					String name = SkillData.getInstance().getSkill(rss.getInt(SKILL_ID), rss.getInt(SKILL_LEVEL)).getName();
 					name = name.replace(" ", "+");
-					buffList.add(name + "_" + rss.getInt("skill_id") + "_" + rss.getInt("skill_level"));
+					buffList.add(name + "_" + rss.getInt(SKILL_ID) + "_" + rss.getInt(SKILL_LEVEL));
 				}
 				statement.close();
 				rss.close();
@@ -847,7 +862,7 @@ public class NpcBuffer extends Quest
 			{
 				html += "<td width=" + width + "><button value=\"" + pageName + ii + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " manage_scheme_1 " + scheme + " " + ii + " x\" width=" + width + " height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>";
 			}
-			else if ("remove".equals(addOrRemove))
+			else if (REMOVE.equals(addOrRemove))
 			{
 				html += "<td width=" + width + "><button value=\"" + pageName + ii + "\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " manage_scheme_2 " + scheme + " " + ii + " x\" width=" + width + " height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>";
 			}
@@ -881,11 +896,11 @@ public class NpcBuffer extends Quest
 					{
 						html += "<BR1><table border=0 bgcolor=292929>";
 					}
-					html += "<tr><td width=35>" + getSkillIconHtml(id, level) + "</td><td fixwidth=170>" + name + "</td><td><button value=\"Add\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " add_buff " + scheme + "_" + id + "_" + level + " " + page + " " + totalBuffs + "\" width=65 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table>";
+					html += "<tr><td width=35>" + getSkillIconHtml(id) + "</td><td fixwidth=170>" + name + "</td><td><button value=\"Add\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " add_buff " + scheme + "_" + id + "_" + level + " " + page + " " + totalBuffs + "\" width=65 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table>";
 					k++;
 				}
 			}
-			else if ("remove".equals(addOrRemove))
+			else if (REMOVE.equals(addOrRemove))
 			{
 				if ((k % 2) != 0)
 				{
@@ -895,7 +910,7 @@ public class NpcBuffer extends Quest
 				{
 					html += "<BR1><table border=0 bgcolor=292929>";
 				}
-				html += "<tr><td width=35>" + getSkillIconHtml(id, level) + "</td><td fixwidth=170>" + name + "</td><td><button value=\"Remove\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " remove_buff " + scheme + "_" + id + "_" + level + " " + page + " " + totalBuffs + "\" width=65 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></table>";
+				html += "<tr><td width=35>" + getSkillIconHtml(id) + "</td><td fixwidth=170>" + name + "</td><td><button value=\"Remove\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " remove_buff " + scheme + "_" + id + "_" + level + " " + page + " " + totalBuffs + "\" width=65 height=25 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></table>";
 				k++;
 			}
 		}
@@ -963,18 +978,18 @@ public class NpcBuffer extends Quest
 			}
 			else
 			{
-				statement = con.prepareStatement("SELECT * FROM npcbuffer_buff_list WHERE buffType=?");
+				statement = con.prepareStatement("SELECT buffId, buffLevel, canUse, forClass FROM npcbuffer_buff_list WHERE buffType=?");
 				statement.setString(1, type);
 			}
 			final ResultSet rss = statement.executeQuery();
 			while (rss.next())
 			{
-				String name = SkillData.getInstance().getSkill(rss.getInt("buffId"), rss.getInt("buffLevel")).getName();
+				String name = SkillData.getInstance().getSkill(rss.getInt(BUFFID), rss.getInt(BUFFLEVEL)).getName();
 				name = name.replace(" ", "+");
 				final String usable = rss.getString("canUse");
 				final String forClass = rss.getString("forClass");
-				final String skillId = rss.getString("buffId");
-				final String skillLevel = rss.getString("buffLevel");
+				final String skillId = rss.getString(BUFFID);
+				final String skillLevel = rss.getString(BUFFLEVEL);
 				buffList.add(name + "_" + forClass + "_" + page + "_" + usable + "_" + skillId + "_" + skillLevel);
 			}
 			statement.close();
@@ -1043,27 +1058,13 @@ public class NpcBuffer extends Quest
 			
 			if ("set".equals(type))
 			{
-				final String listOrder;
-				if (forClass == 0)
+				final String listOrder = switch (forClass)
 				{
-					listOrder = "List=\"" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_ALL + ";" + SET_NONE + ";\"";
-				}
-				else if (forClass == 1)
-				{
-					listOrder = "List=\"" + SET_MAGE + ";" + SET_FIGHTER + ";" + SET_ALL + ";" + SET_NONE + ";\"";
-				}
-				else if (forClass == 2)
-				{
-					listOrder = "List=\"" + SET_ALL + ";" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_NONE + ";\"";
-				}
-				else if (forClass == 3)
-				{
-					listOrder = "List=\"" + SET_NONE + ";" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_ALL + ";\"";
-				}
-				else
-				{
-					listOrder = "List=\"" + SET_NONE + ";" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_ALL + ";\"";
-				}
+					case 0 -> "List=\"" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_ALL + ";" + SET_NONE + ";\"";
+					case 1 -> "List=\"" + SET_MAGE + ";" + SET_FIGHTER + ";" + SET_ALL + ";" + SET_NONE + ";\"";
+					case 2 -> "List=\"" + SET_ALL + ";" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_NONE + ";\"";
+					default -> "List=\"" + SET_NONE + ";" + SET_FIGHTER + ";" + SET_MAGE + ";" + SET_ALL + ";\"";
+				};
 				
 				html += "<tr><td fixwidth=145>" + name + "</td><td width=70><combobox var=\"newSet" + i + "\" width=70 " + listOrder + "></td><td width=50><button value=\"Update\" action=\"bypass -h Quest " + QUEST_LOADING_INFO + " changeBuffSet " + skillPos + " $newSet" + i + " " + page + "\" width=50 height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr>";
 			}
@@ -1130,7 +1131,7 @@ public class NpcBuffer extends Quest
 	private void addTimeout(QuestState st, int gaugeColor, int amount, int offset)
 	{
 		final int endTime = (int) ((System.currentTimeMillis() + (amount * 1000L)) / 1000);
-		st.set("blockUntilTime", String.valueOf(endTime));
+		st.set(BLOCKUNTILTIME, String.valueOf(endTime));
 		st.getPlayer().sendPacket(new SetupGauge(gaugeColor, (amount * 1000) + offset, endTime));
 	}
 	
@@ -1155,9 +1156,8 @@ public class NpcBuffer extends Quest
 			target.setCurrentHp(maxHp);
 			target.setCurrentMp(maxMp);
 			
-			if (target instanceof Servitor)
+			if (target instanceof Servitor summon)
 			{
-				final Servitor summon = (Servitor) target;
 				summon.setLifeTimeRemaining(summon.getLifeTimeRemaining() + summon.getLifeTime());
 				player.sendPacket(new SetSummonRemainTime(summon.getLifeTime(), summon.getLifeTimeRemaining()));
 			}
@@ -1216,7 +1216,7 @@ public class NpcBuffer extends Quest
 				if (player.isGM())
 				{
 					clearAllCaches();
-					return showText(st, "Cache Cleared", getCacheStats(), true, "Return", "main");
+					return showText(st, "Cache Cleared", getCacheStats(), true, RETURN, "main");
 				}
 				break;
 			}
@@ -1225,7 +1225,7 @@ public class NpcBuffer extends Quest
 			{
 				if (player.isGM())
 				{
-					return showText(st, "Cache Statistics", getCacheStats(), true, "Return", "main");
+					return showText(st, "Cache Statistics", getCacheStats(), true, RETURN, "main");
 				}
 				break;
 			}
@@ -1241,19 +1241,19 @@ public class NpcBuffer extends Quest
 					case "view_buffs":
 						return buildHtml("buff");
 					case "view_resists":
-						return buildHtml("resist");
+						return buildHtml(RESIST);
 					case "view_songs":
 						return buildHtml("song");
 					case "view_dances":
-						return buildHtml("dance");
+						return buildHtml(DANCE);
 					case "view_chants":
-						return buildHtml("chant");
+						return buildHtml(CHANT);
 					case "view_others":
-						return buildHtml("others");
+						return buildHtml(OTHERS);
 					case "view_special":
-						return buildHtml("special");
+						return buildHtml(SPECIAL);
 					case "view_cubic":
-						return buildHtml("cubic");
+						return buildHtml(CUBIC);
 					default:
 						if (DEBUG)
 						{
@@ -1266,9 +1266,9 @@ public class NpcBuffer extends Quest
 			
 			case "buffpet":
 			{
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
-					st.set("Pet-On-Off", eventParam1);
+					st.set(PET_ON_OFF, eventParam1);
 					if (Config.TIME_OUT)
 					{
 						addTimeout(st, 3, Config.TIME_OUT_TIME / 2, 600);
@@ -1280,10 +1280,10 @@ public class NpcBuffer extends Quest
 			case "create":
 			{
 				final String param = eventParam1.replaceAll("[ !\"#$%&'()*+,/:;<=>?@\\[\\\\\\]\\^`{|}~]", "");
-				if ((param.length() == 0) || "no_name".equals(param))
+				if ((param.isEmpty()) || "no_name".equals(param))
 				{
 					player.sendPacket(SystemMessageId.INCORRECT_NAME_PLEASE_TRY_AGAIN);
-					return showText(st, "Info", "Please, enter the scheme name!", true, "Return", "main");
+					return showText(st, "Info", "Please, enter the scheme name!", true, RETURN, "main");
 				}
 				try (Connection con = DatabaseFactory.getConnection())
 				{
@@ -1335,7 +1335,7 @@ public class NpcBuffer extends Quest
 			case "manage_scheme_1":
 				return viewAllSchemeBuffs(eventParam1, eventParam2, "add");
 			case "manage_scheme_2":
-				return viewAllSchemeBuffs(eventParam1, eventParam2, "remove");
+				return viewAllSchemeBuffs(eventParam1, eventParam2, REMOVE);
 			case "manage_scheme_select":
 				return getOptionList(eventParam1);
 			
@@ -1366,7 +1366,7 @@ public class NpcBuffer extends Quest
 				}
 				else
 				{
-					html = viewAllSchemeBuffs(scheme, eventParam2, "remove");
+					html = viewAllSchemeBuffs(scheme, eventParam2, REMOVE);
 				}
 				return html;
 			}
@@ -1446,25 +1446,25 @@ public class NpcBuffer extends Quest
 					case "buff":
 						typeName = "Buffs";
 						break;
-					case "resist":
+					case RESIST:
 						typeName = "Resists";
 						break;
 					case "song":
 						typeName = "Songs";
 						break;
-					case "dance":
+					case DANCE:
 						typeName = "Dances";
 						break;
-					case "chant":
+					case CHANT:
 						typeName = "Chants";
 						break;
-					case "others":
+					case OTHERS:
 						typeName = "Others_Buffs";
 						break;
-					case "special":
+					case SPECIAL:
 						typeName = "Special_Buffs";
 						break;
-					case "cubic":
+					case CUBIC:
 						typeName = "Cubics";
 						break;
 					default:
@@ -1481,16 +1481,16 @@ public class NpcBuffer extends Quest
 			
 			case "heal":
 			{
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
 					if (player.isInCombat() && !Config.ENABLE_HEAL_IN_COMBAT)
 					{
-						return showText(st, "Info", "You can't use the heal function while in combat.", false, "Return", "main");
+						return showText(st, "Info", "You can't use the heal function while in combat.", false, RETURN, "main");
 					}
 					
 					if (getQuestItemsCount(player, Config.CONSUMABLE_ID) < Config.HEAL_PRICE)
 					{
-						return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.HEAL_PRICE + " " + getItemNameHtml(st, Config.CONSUMABLE_ID) + "!", false, "0", "0");
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.HEAL_PRICE + " " + getItemNameHtml(Config.CONSUMABLE_ID) + "!", false, "0", "0");
 					}
 					
 					final boolean petBuff = isPetBuff(st);
@@ -1502,7 +1502,7 @@ public class NpcBuffer extends Quest
 						}
 						else
 						{
-							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, "Return", "main");
+							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, RETURN, "main");
 						}
 					}
 					else
@@ -1521,11 +1521,11 @@ public class NpcBuffer extends Quest
 			
 			case "removeBuffs":
 			{
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
 					if (getQuestItemsCount(player, Config.CONSUMABLE_ID) < Config.BUFF_REMOVE_PRICE)
 					{
-						return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.BUFF_REMOVE_PRICE + " " + getItemNameHtml(st, Config.CONSUMABLE_ID) + "!", false, "0", "0");
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.BUFF_REMOVE_PRICE + " " + getItemNameHtml(Config.CONSUMABLE_ID) + "!", false, "0", "0");
 					}
 					
 					final boolean petBuff = isPetBuff(st);
@@ -1537,7 +1537,7 @@ public class NpcBuffer extends Quest
 						}
 						else
 						{
-							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, "Return", "main");
+							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, RETURN, "main");
 						}
 					}
 					else
@@ -1556,19 +1556,19 @@ public class NpcBuffer extends Quest
 			
 			case "cast":
 			{
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
 					final List<Integer> buffs = new ArrayList<>();
 					final List<Integer> levels = new ArrayList<>();
 					try (Connection con = DatabaseFactory.getConnection())
 					{
-						final PreparedStatement statement = con.prepareStatement("SELECT * FROM npcbuffer_scheme_contents WHERE scheme_id=? ORDER BY id");
+						final PreparedStatement statement = con.prepareStatement("SELECT skill_id, skill_level FROM npcbuffer_scheme_contents WHERE scheme_id=? ORDER BY id");
 						statement.setString(1, eventParam1);
 						final ResultSet rss = statement.executeQuery();
 						while (rss.next())
 						{
-							final int id = Integer.parseInt(rss.getString("skill_id"));
-							final int level = Integer.parseInt(rss.getString("skill_level"));
+							final int id = Integer.parseInt(rss.getString(SKILL_ID));
+							final int level = Integer.parseInt(rss.getString(SKILL_LEVEL));
 							switch (getBuffType(id))
 							{
 								case "buff":
@@ -1578,7 +1578,7 @@ public class NpcBuffer extends Quest
 										levels.add(level);
 									}
 									break;
-								case "resist":
+								case RESIST:
 									if (Config.ENABLE_RESIST && isEnabled(id, level))
 									{
 										buffs.add(id);
@@ -1592,28 +1592,28 @@ public class NpcBuffer extends Quest
 										levels.add(level);
 									}
 									break;
-								case "dance":
+								case DANCE:
 									if (Config.ENABLE_DANCES && isEnabled(id, level))
 									{
 										buffs.add(id);
 										levels.add(level);
 									}
 									break;
-								case "chant":
+								case CHANT:
 									if (Config.ENABLE_CHANTS && isEnabled(id, level))
 									{
 										buffs.add(id);
 										levels.add(level);
 									}
 									break;
-								case "others":
+								case OTHERS:
 									if (Config.ENABLE_OTHERS && isEnabled(id, level))
 									{
 										buffs.add(id);
 										levels.add(level);
 									}
 									break;
-								case "special":
+								case SPECIAL:
 									if (Config.ENABLE_SPECIAL && isEnabled(id, level))
 									{
 										buffs.add(id);
@@ -1643,7 +1643,7 @@ public class NpcBuffer extends Quest
 					
 					if (!Config.FREE_BUFFS && (getQuestItemsCount(player, Config.CONSUMABLE_ID) < Config.SCHEME_BUFF_PRICE))
 					{
-						return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.SCHEME_BUFF_PRICE + " " + getItemNameHtml(st, Config.CONSUMABLE_ID) + "!", false, "0", "0");
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.SCHEME_BUFF_PRICE + " " + getItemNameHtml(Config.CONSUMABLE_ID) + "!", false, "0", "0");
 					}
 					
 					final boolean petBuff = isPetBuff(st);
@@ -1672,11 +1672,11 @@ public class NpcBuffer extends Quest
 					}
 					if (!petBuff)
 					{
-						applyBuffsDirect(npc, player, buffsToApply);
+						applyBuffsDirect(player, buffsToApply);
 					}
 					else if (player.getSummon() != null)
 					{
-						applyBuffsDirect(npc, player.getSummon(), buffsToApply);
+						applyBuffsDirect(player.getSummon(), buffsToApply);
 					}
 					
 					takeItems(player, Config.CONSUMABLE_ID, Config.SCHEME_BUFF_PRICE);
@@ -1696,55 +1696,52 @@ public class NpcBuffer extends Quest
 					case "buff":
 						cost = Config.BUFF_PRICE;
 						break;
-					case "resist":
+					case RESIST:
 						cost = Config.RESIST_PRICE;
 						break;
 					case "song":
 						cost = Config.SONG_PRICE;
 						break;
-					case "dance":
+					case DANCE:
 						cost = Config.DANCE_PRICE;
 						break;
-					case "chant":
+					case CHANT:
 						cost = Config.CHANT_PRICE;
 						break;
-					case "others":
+					case OTHERS:
 						cost = Config.OTHERS_PRICE;
 						break;
-					case "special":
+					case SPECIAL:
 						cost = Config.SPECIAL_PRICE;
 						break;
-					case "cubic":
+					case CUBIC:
 						cost = Config.CUBIC_PRICE;
 						break;
 					default:
 						throw new RuntimeException("Unknown buff type in giveBuffs: " + eventParam3);
 				}
 				
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
 					if (!Config.FREE_BUFFS && (getQuestItemsCount(player, Config.CONSUMABLE_ID) < cost))
 					{
-						return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + cost + " " + getItemNameHtml(st, Config.CONSUMABLE_ID) + "!", false, "0", "0");
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + cost + " " + getItemNameHtml(Config.CONSUMABLE_ID) + "!", false, "0", "0");
 					}
 					
 					final int skillId = Integer.parseInt(eventParam1);
 					final int skillLevel = Integer.parseInt(eventParam2);
 					final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
 					
-					if (skill.hasEffectType(EffectType.SUMMON))
+					if ((skill.hasEffectType(EffectType.SUMMON)) && (getQuestItemsCount(player, skill.getItemConsumeId()) < skill.getItemConsumeCount()))
 					{
-						if (getQuestItemsCount(player, skill.getItemConsumeId()) < skill.getItemConsumeCount())
-						{
-							return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + skill.getItemConsumeCount() + " " + getItemNameHtml(st, skill.getItemConsumeId()) + "!", false, "0", "0");
-						}
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + skill.getItemConsumeCount() + " " + getItemNameHtml(skill.getItemConsumeId()) + "!", false, "0", "0");
 					}
 					
 					final boolean petBuff = isPetBuff(st);
 					
 					if (!petBuff)
 					{
-						if ("cubic".equals(eventParam3))
+						if (CUBIC.equals(eventParam3))
 						{
 							final Map<Integer, Cubic> playerCubics = player.getCubics();
 							if (playerCubics != null)
@@ -1763,7 +1760,7 @@ public class NpcBuffer extends Quest
 					}
 					else
 					{
-						if ("cubic".equals(eventParam3))
+						if (CUBIC.equals(eventParam3))
 						{
 							final Map<Integer, Cubic> playerCubics = player.getCubics();
 							if (playerCubics != null)
@@ -1783,7 +1780,7 @@ public class NpcBuffer extends Quest
 							}
 							else
 							{
-								return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, "Return", "main");
+								return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, RETURN, "main");
 							}
 						}
 					}
@@ -1799,11 +1796,11 @@ public class NpcBuffer extends Quest
 			
 			case "castBuffSet":
 			{
-				if ((System.currentTimeMillis() / 1000) > st.getInt("blockUntilTime"))
+				if ((System.currentTimeMillis() / 1000) > st.getInt(BLOCKUNTILTIME))
 				{
 					if (!Config.FREE_BUFFS && (getQuestItemsCount(player, Config.CONSUMABLE_ID) < Config.BUFF_SET_PRICE))
 					{
-						return showText(st, "Sorry", "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.BUFF_SET_PRICE + " " + getItemNameHtml(st, Config.CONSUMABLE_ID) + "!", false, "0", "0");
+						return showText(st, SORRY, "You don't have the enough items:<br>You need: <font color=LEVEL>" + Config.BUFF_SET_PRICE + " " + getItemNameHtml(Config.CONSUMABLE_ID) + "!", false, "0", "0");
 					}
 					
 					final List<int[]> buffSets = new ArrayList<>();
@@ -1820,8 +1817,8 @@ public class NpcBuffer extends Quest
 							final ResultSet rss = statement.executeQuery();
 							while (rss.next())
 							{
-								final int id = rss.getInt("buffId");
-								final int lvl = rss.getInt("buffLevel");
+								final int id = rss.getInt(BUFFID);
+								final int lvl = rss.getInt(BUFFLEVEL);
 								buffSets.add(new int[]
 								{
 									id,
@@ -1839,7 +1836,7 @@ public class NpcBuffer extends Quest
 						player.setTarget(player);
 						player.broadcastPacket(new MagicSkillUse(player, SKILL_BUFF_1, 1, 1000, 0));
 						player.broadcastPacket(new MagicSkillUse(player, SKILL_BUFF_2, 1, 1000, 0));
-						applyBuffsDirect(npc, player, buffSets);
+						applyBuffsDirect(player, buffSets);
 					}
 					else
 					{
@@ -1853,8 +1850,8 @@ public class NpcBuffer extends Quest
 								final ResultSet rss = statement.executeQuery();
 								while (rss.next())
 								{
-									final int id = rss.getInt("buffId");
-									final int lvl = rss.getInt("buffLevel");
+									final int id = rss.getInt(BUFFID);
+									final int lvl = rss.getInt(BUFFLEVEL);
 									buffSets.add(new int[]
 									{
 										id,
@@ -1872,11 +1869,11 @@ public class NpcBuffer extends Quest
 							player.getSummon().setTarget(player.getSummon());
 							player.getSummon().broadcastPacket(new MagicSkillUse(player.getSummon(), SKILL_BUFF_1, 1, 1000, 0));
 							player.getSummon().broadcastPacket(new MagicSkillUse(player.getSummon(), SKILL_BUFF_2, 1, 1000, 0));
-							applyBuffsDirect(npc, player.getSummon(), buffSets);
+							applyBuffsDirect(player.getSummon(), buffSets);
 						}
 						else
 						{
-							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, "Return", "main");
+							return showText(st, "Info", "You can't use the Pet's options.<br>Summon your pet first!", false, RETURN, "main");
 						}
 					}
 					
@@ -1887,6 +1884,10 @@ public class NpcBuffer extends Quest
 					}
 				}
 				return Config.SMART_WINDOW ? null : rebuildMainHtml(st);
+			}
+			default:
+			{
+				break;
 			}
 		}
 		
@@ -1906,38 +1907,38 @@ public class NpcBuffer extends Quest
 		{
 			if (Config.SCRIPT_RELOAD)
 			{
-				return reloadPanel(st);
+				return reloadPanel();
 			}
 			return rebuildMainHtml(st);
 		}
-		else if ((System.currentTimeMillis() / 1000) < st.getInt("blockUntilTime"))
+		else if ((System.currentTimeMillis() / 1000) < st.getInt(BLOCKUNTILTIME))
 		{
-			return showText(st, "Sorry", "You have to wait a while!<br>if you wish to use my services!", false, "Return", "main");
+			return showText(st, SORRY, "You have to wait a while!<br>if you wish to use my services!", false, RETURN, "main");
 		}
 		
 		if (!Config.BUFF_WITH_KARMA && (player.getKarma() > 0))
 		{
-			return showText(st, "Info", "You have too much <font color=FF0000>karma!</font><br>Come back,<br>when you don't have any karma!", false, "Return", "main");
+			return showText(st, "Info", "You have too much <font color=FF0000>karma!</font><br>Come back,<br>when you don't have any karma!", false, RETURN, "main");
 		}
 		else if (player.isInOlympiadMode())
 		{
-			return showText(st, "Info", "You can not buff while you are registered in the Olympiad, you can buff when you are out of the Olympiad.", false, "Return", "main");
+			return showText(st, "Info", "You can not buff while you are registered in the Olympiad, you can buff when you are out of the Olympiad.", false, RETURN, "main");
 		}
 		else if (player.isOnEvent())
 		{
-			return showText(st, "Info", "You can not buff while you are in <font color=\"FF0000\">Event!</font><br>Come back,<br>when you are out of TvT!", false, "Return", "main");
+			return showText(st, "Info", "You can not buff while you are in <font color=\"FF0000\">Event!</font><br>Come back,<br>when you are out of TvT!", false, RETURN, "main");
 		}
 		else if (player.getLevel() < Config.MIN_LEVEL)
 		{
-			return showText(st, "Info", "Your level is too low!<br>You have to be at least level <font color=LEVEL>" + Config.MIN_LEVEL + "</font>,<br>to use my services!", false, "Return", "main");
+			return showText(st, "Info", "Your level is too low!<br>You have to be at least level <font color=LEVEL>" + Config.MIN_LEVEL + "</font>,<br>to use my services!", false, RETURN, "main");
 		}
 		else if (!Config.BUFF_WITH_FLAG && (player.getPvpFlag() > 0))
 		{
-			return showText(st, "Info", "You can't buff while you are <font color=800080>flagged!</font><br>Wait some time and try again!", false, "Return", "main");
+			return showText(st, "Info", "You can't buff while you are <font color=800080>flagged!</font><br>Wait some time and try again!", false, RETURN, "main");
 		}
 		else if (player.isInCombat())
 		{
-			return showText(st, "Info", "You can't buff while you are attacking!<br>Stop your fight and try again!", false, "Return", "main");
+			return showText(st, "Info", "You can't buff while you are attacking!<br>Stop your fight and try again!", false, RETURN, "main");
 		}
 		
 		return rebuildMainHtml(st);
@@ -1946,27 +1947,24 @@ public class NpcBuffer extends Quest
 	@Override
 	public boolean showResult(Player player, String res)
 	{
-		if (Config.SMART_WINDOW)
+		if ((Config.SMART_WINDOW) && ((player != null) && (res != null) && res.startsWith("<html>")))
 		{
-			if ((player != null) && (res != null) && res.startsWith("<html>"))
-			{
-				final NpcHtmlMessage npcReply = new NpcHtmlMessage();
-				npcReply.setHtml(res);
-				player.sendPacket(npcReply);
-				player.sendPacket(ActionFailed.STATIC_PACKET);
-				return false;
-			}
+			final NpcHtmlMessage npcReply = new NpcHtmlMessage();
+			npcReply.setHtml(res);
+			player.sendPacket(npcReply);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return false;
 		}
 		return super.showResult(player, res);
 	}
 	
-	private String getSkillIconHtml(int id, int level)
+	private String getSkillIconHtml(int id)
 	{
-		final String iconNumber = getSkillIconNumber(id, level);
+		final String iconNumber = getSkillIconNumber(id);
 		return "<img src=\"Icon.skill" + iconNumber + "\" width=32 height=32>";
 	}
 	
-	private String getSkillIconNumber(int id, int level)
+	private String getSkillIconNumber(int id)
 	{
 		final String formatted;
 		if (id == 4)
@@ -2021,12 +2019,6 @@ public class NpcBuffer extends Quest
 	}
 	
 	/**
-	 * Optimized buff application using direct skill effects pattern from SchemeBuffer. Eliminates ScheduledExecutorService overhead for maximum performance in mass buffing. Maintains visual animation packets but applies effects immediately.
-	 * @param npc The NPC performing the buffing (for effect source)
-	 * @param target The target creature (Player or Summon) receiving buffs
-	 * @param buffs List of buff arrays [skillId, skillLevel]
-	 */
-	/**
 	 * MAXIMA PERFORMANCE: Get skill from cache with automatic population This method provides ~80% faster skill lookups by caching skills
 	 * @param skillId The skill ID
 	 * @param skillLevel The skill level
@@ -2041,8 +2033,7 @@ public class NpcBuffer extends Quest
 		// Get from cache or load and cache
 		return SKILL_CACHE.computeIfAbsent(cacheKey, k ->
 		{
-			final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
-			return skill;
+			return SkillData.getInstance().getSkill(skillId, skillLevel);
 		});
 	}
 	
@@ -2054,7 +2045,7 @@ public class NpcBuffer extends Quest
 		SKILL_CACHE.clear();
 		if (DEBUG)
 		{
-			LOGGER.info("Skill cache cleared - size: " + SKILL_CACHE.size());
+			LOGGER.info(() -> "Skill cache cleared - size: " + SKILL_CACHE.size());
 		}
 	}
 	
@@ -2066,7 +2057,7 @@ public class NpcBuffer extends Quest
 		CATEGORY_CACHE.clear();
 		if (DEBUG)
 		{
-			LOGGER.info("Category cache cleared - size: " + CATEGORY_CACHE.size());
+			LOGGER.info(() -> "Category cache cleared - size: " + CATEGORY_CACHE.size());
 		}
 	}
 	
@@ -2091,7 +2082,7 @@ public class NpcBuffer extends Quest
 		return "NpcBuffer Cache Stats:\\n" + "  Skill Cache: " + SKILL_CACHE.size() + " entries\\n" + "  Category Cache: " + CATEGORY_CACHE.size() + " entries\\n" + "  Cache Age: " + cacheAge + " seconds\\n" + "  TTL Remaining: " + ((CACHE_TTL / 1000) - cacheAge) + " seconds";
 	}
 	
-	private void applyBuffsDirect(Npc npc, Creature target, List<int[]> buffs)
+	private void applyBuffsDirect(Creature target, List<int[]> buffs)
 	{
 		if ((buffs == null) || buffs.isEmpty() || (target == null))
 		{

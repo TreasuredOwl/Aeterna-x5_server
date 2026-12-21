@@ -316,9 +316,9 @@ public class RimKamaloka extends AbstractNpcAI
 	private class RimKamaWorld extends InstanceWorld
 	{
 		public int index;
-		public int KANABION;
-		public int DOPPLER;
-		public int VOIDER;
+		public int kanabion;
+		public int doppler;
+		public int voider;
 		
 		public int kanabionsCount = 0;
 		public int dopplersCount = 0;
@@ -362,13 +362,7 @@ public class RimKamaloka extends AbstractNpcAI
 		
 		switch (event)
 		{
-			case "npc_rim_maker001.htm":
-			case "npc_rim_maker001a.htm":
-			case "npc_rim_maker001b.htm":
-			case "npc_rim_maker001ba.htm":
-			case "npc_rim_maker007.htm":
-			case "npc_rim_maker010.htm":
-			case "npc_rim_maker011.htm":
+			case "npc_rim_maker001.htm", "npc_rim_maker001a.htm", "npc_rim_maker001b.htm", "npc_rim_maker001ba.htm", "npc_rim_maker007.htm", "npc_rim_maker010.htm", "npc_rim_maker011.htm":
 			{
 				return event;
 			}
@@ -394,9 +388,9 @@ public class RimKamaloka extends AbstractNpcAI
 				try
 				{
 					final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-					if ((world instanceof RimKamaWorld) && world.isAllowed(player))
+					if ((world instanceof RimKamaWorld rimKamaWorld) && world.isAllowed(player))
 					{
-						rewardPlayer((RimKamaWorld) world, npc);
+						rewardPlayer(rimKamaWorld, npc);
 					}
 				}
 				catch (Exception e)
@@ -417,19 +411,13 @@ public class RimKamaloka extends AbstractNpcAI
 				player.sendPacket(htmlPacket);
 				break;
 			}
-			case "0":
-			case "1":
-			case "2":
-			case "3":
-			case "4":
-			case "5":
-			case "6":
-			case "7":
-			case "8":
-			case "9":
-			case "10":
+			case "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10":
 			{
 				enterInstance(player, npc, Integer.parseInt(event));
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -440,17 +428,7 @@ public class RimKamaloka extends AbstractNpcAI
 	@Override
 	public void onFactionCall(Npc npc, Npc caller, Player attacker, boolean isPet)
 	{
-		// if ((npc == null) || (caller == null))
-		// {
-		// return;
-		// }
 		
-		// if (npc.getId() == caller.getId())
-		// {
-		// return;
-		// }
-		
-		// super.onFactionCall(npc, caller, attacker, isPet);
 	}
 	
 	@Override
@@ -503,6 +481,10 @@ public class RimKamaloka extends AbstractNpcAI
 					{
 						return "GradeS.htm";
 					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 		}
@@ -539,53 +521,46 @@ public class RimKamaloka extends AbstractNpcAI
 		}
 		
 		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-		if (tmpWorld instanceof RimKamaWorld)
+		if (tmpWorld instanceof RimKamaWorld world)
 		{
-			final RimKamaWorld world = (RimKamaWorld) tmpWorld;
 			synchronized (world.lastAttack)
 			{
 				world.lastAttack.put(npc.getObjectId(), System.currentTimeMillis());
 			}
 			
 			final int maxHp = npc.getMaxHp();
-			if (npc.getCurrentHp() == maxHp)
+			if ((npc.getCurrentHp() == maxHp) && (((damage * 100) / maxHp) > 40))
 			{
-				if (((damage * 100) / maxHp) > 40)
+				final int npcId = npc.getId();
+				final int chance = Rnd.get(100);
+				int nextId = 0;
+
+				if (npcId == world.kanabion)
 				{
-					final int npcId = npc.getId();
-					final int chance = Rnd.get(100);
-					int nextId = 0;
-					
-					if (npcId == world.KANABION)
+					if (chance < 5)
 					{
-						if (chance < 5)
-						{
-							nextId = world.DOPPLER;
-						}
+						nextId = world.doppler;
 					}
-					else if (npcId == world.DOPPLER)
+				}
+				else if (npcId == world.doppler)
+				{
+					if (chance < 5)
 					{
-						if (chance < 5)
-						{
-							nextId = world.DOPPLER;
-						}
-						else if (chance < 10)
-						{
-							nextId = world.VOIDER;
-						}
+						nextId = world.doppler;
 					}
-					else if (npcId == world.VOIDER)
+					else if (chance < 10)
 					{
-						if (chance < 5)
-						{
-							nextId = world.VOIDER;
-						}
+						nextId = world.voider;
 					}
-					
-					if (nextId > 0)
-					{
-						spawnNextMob(world, npc, nextId, attacker);
-					}
+				}
+				else if ((npcId == world.voider) && (chance < 5))
+				{
+					nextId = world.voider;
+				}
+
+				if (nextId > 0)
+				{
+					spawnNextMob(world, npc, nextId, attacker);
 				}
 			}
 		}
@@ -600,9 +575,8 @@ public class RimKamaloka extends AbstractNpcAI
 		}
 		
 		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc.getInstanceId());
-		if (tmpWorld instanceof RimKamaWorld)
+		if (tmpWorld instanceof RimKamaWorld world)
 		{
-			final RimKamaWorld world = (RimKamaWorld) tmpWorld;
 			synchronized (world.lastAttack)
 			{
 				world.lastAttack.remove(npc.getObjectId());
@@ -612,64 +586,64 @@ public class RimKamaloka extends AbstractNpcAI
 			final int chance = Rnd.get(100);
 			int nextId = 0;
 			
-			if (npcId == world.KANABION)
+			if (npcId == world.kanabion)
 			{
 				world.kanabionsCount++;
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 30)
 					{
-						nextId = world.DOPPLER;
+						nextId = world.doppler;
 					}
 					else if (chance < 40)
 					{
-						nextId = world.VOIDER;
+						nextId = world.voider;
 					}
 				}
 				else if (chance < 15)
 				{
-					nextId = world.DOPPLER;
+					nextId = world.doppler;
 				}
 			}
-			else if (npcId == world.DOPPLER)
+			else if (npcId == world.doppler)
 			{
 				world.dopplersCount++;
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 30)
 					{
-						nextId = world.DOPPLER;
+						nextId = world.doppler;
 					}
 					else if (chance < 60)
 					{
-						nextId = world.VOIDER;
+						nextId = world.voider;
 					}
 				}
 				else
 				{
 					if (chance < 10)
 					{
-						nextId = world.DOPPLER;
+						nextId = world.doppler;
 					}
 					else if (chance < 20)
 					{
-						nextId = world.VOIDER;
+						nextId = world.voider;
 					}
 				}
 			}
-			else if (npcId == world.VOIDER)
+			else if (npcId == world.voider)
 			{
 				world.voidersCount++;
 				if (((Attackable) npc).isOverhit())
 				{
 					if (chance < 50)
 					{
-						nextId = world.VOIDER;
+						nextId = world.voider;
 					}
 				}
 				else if (chance < 20)
 				{
-					nextId = world.VOIDER;
+					nextId = world.voider;
 				}
 			}
 			
@@ -718,8 +692,9 @@ public class RimKamaloka extends AbstractNpcAI
 		final Map<Integer, Long> instanceTimes = InstanceManager.getInstance().getAllInstanceTimes(player.getObjectId());
 		if (instanceTimes != null)
 		{
-			for (int id : instanceTimes.keySet())
+			for (Map.Entry<Integer, Long> entry : instanceTimes.entrySet())
 			{
+				int id = entry.getKey();
 				// Find instance with same name (Kamaloka or labyrinth).
 				if (!instanceName.equals(InstanceManager.getInstance().getInstanceIdName(id)))
 				{
@@ -727,7 +702,7 @@ public class RimKamaloka extends AbstractNpcAI
 				}
 				
 				// If found instance still can't be reentered - exit.
-				if (System.currentTimeMillis() < instanceTimes.get(id))
+				if (System.currentTimeMillis() < entry.getValue())
 				{
 					final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 					sm.addPcName(player);
@@ -768,7 +743,7 @@ public class RimKamaloka extends AbstractNpcAI
 		{
 			templateId = INSTANCE_IDS[index];
 		}
-		catch (ArrayIndexOutOfBoundsException e)
+		catch (ArrayIndexOutOfBoundsException _)
 		{
 			return;
 		}
@@ -820,9 +795,9 @@ public class RimKamaloka extends AbstractNpcAI
 			
 			// Spawn NPCs.
 			spawnKama(world);
-			world.finishTask = ThreadPool.schedule(new FinishTask(world), DURATION * 60000);
+			world.finishTask = ThreadPool.schedule(new FinishTask(world), DURATION * 60000L);
 			world.despawnTask = ThreadPool.scheduleAtFixedRate(new DespawnTask(world), 1000, 1000);
-			ThreadPool.schedule(new LockTask(world), LOCK_TIME * 60000);
+			ThreadPool.schedule(new LockTask(world), LOCK_TIME * 60000L);
 			
 			world.addAllowed(player);
 			
@@ -838,13 +813,13 @@ public class RimKamaloka extends AbstractNpcAI
 	{
 		int[][] spawnlist;
 		final int index = world.index;
-		world.KANABION = KANABIONS[index][0];
-		world.DOPPLER = KANABIONS[index][1];
-		world.VOIDER = KANABIONS[index][2];
+		world.kanabion = KANABIONS[index][0];
+		world.doppler = KANABIONS[index][1];
+		world.voider = KANABIONS[index][2];
 		
 		try
 		{
-			final NpcTemplate mob1 = NpcData.getInstance().getTemplate(world.KANABION);
+			final NpcTemplate mob1 = NpcData.getInstance().getTemplate(world.kanabion);
 			spawnlist = SPAWNLIST[index];
 			
 			Spawn spawn;
@@ -1037,7 +1012,7 @@ public class RimKamaloka extends AbstractNpcAI
 					else
 					{
 						inst.setDuration(EXIT_TIME * 60000);
-						inst.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
+						inst.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000L);
 					}
 				}
 				

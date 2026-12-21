@@ -35,11 +35,13 @@ import com.l2journey.gameserver.network.serverpackets.CreatureSay;
  */
 public class AdminGmChat implements IAdminCommandHandler
 {
+	private static final String ADMIN_GMCHAT_MENU = "admin_gmchat_menu";
+
 	private static final String[] ADMIN_COMMANDS =
 	{
 		"admin_gmchat",
 		"admin_snoop",
-		"admin_gmchat_menu"
+		ADMIN_GMCHAT_MENU
 	};
 	
 	@Override
@@ -53,7 +55,7 @@ public class AdminGmChat implements IAdminCommandHandler
 		{
 			snoop(command, activeChar);
 		}
-		if (command.startsWith("admin_gmchat_menu"))
+		if (command.startsWith(ADMIN_GMCHAT_MENU))
 		{
 			AdminHtml.showAdminHtml(activeChar, "gm_menu.htm");
 		}
@@ -103,24 +105,24 @@ public class AdminGmChat implements IAdminCommandHandler
 	 */
 	private void handleGmChat(String command, Player activeChar)
 	{
-		try
+		final int offset;
+		final String usage;
+		if (command.startsWith(ADMIN_GMCHAT_MENU))
 		{
-			int offset = 0;
-			String text;
-			if (command.startsWith("admin_gmchat_menu"))
-			{
-				offset = 18;
-			}
-			else
-			{
-				offset = 13;
-			}
-			text = command.substring(offset);
-			AdminData.getInstance().broadcastToGMs(new CreatureSay(null, ChatType.ALLIANCE, activeChar.getName(), text));
+			offset = 18;
+			usage = "Usage: //gmchat_menu <message>";
 		}
-		catch (StringIndexOutOfBoundsException e)
+		else
 		{
-			// Who cares?
+			offset = 13;
+			usage = "Usage: //gmchat <message>";
 		}
+		if (command.length() <= offset)
+		{
+			activeChar.sendSysMessage(usage);
+			return;
+		}
+		final String text = command.substring(offset);
+		AdminData.getInstance().broadcastToGMs(new CreatureSay(null, ChatType.ALLIANCE, activeChar.getName(), text));
 	}
 }

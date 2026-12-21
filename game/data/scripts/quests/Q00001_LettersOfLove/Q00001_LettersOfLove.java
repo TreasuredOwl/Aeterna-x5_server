@@ -93,9 +93,7 @@ public class Q00001_LettersOfLove extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30048-03.html":
-			case "30048-04.html":
-			case "30048-05.html":
+			case "30048-03.html", "30048-04.html", "30048-05.html":
 			{
 				htmltext = event;
 				break;
@@ -108,6 +106,10 @@ public class Q00001_LettersOfLove extends Quest
 					giveItems(player, DARINS_LETTER, 1);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -150,6 +152,10 @@ public class Q00001_LettersOfLove extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -174,6 +180,10 @@ public class Q00001_LettersOfLove extends Quest
 								{
 									htmltext = "30006-02.html";
 								}
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -212,6 +222,10 @@ public class Q00001_LettersOfLove extends Quest
 								{
 									htmltext = "30033-02.html";
 								}
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -265,7 +279,15 @@ public class Q00001_LettersOfLove extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -274,6 +296,10 @@ public class Q00001_LettersOfLove extends Quest
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

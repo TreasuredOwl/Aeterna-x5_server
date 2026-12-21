@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="OracleOfDusk">
+		<npc id="31031" x="-79884" y="86529" z="-5182" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
+		<npc id="31031" x="-76973" y="87136" z="-5182" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
+		<npc id="31137" x="-80208" y="87120" z="-5153" heading="49000" respawnDelay="60" /> <!-- Festival Guide -->
+		<npc id="31138" x="-77200" y="87728" z="-5153" heading="49000" respawnDelay="60" /> <!-- Festival Guide -->
+		<npc id="31139" x="-76096" y="87136" z="-5153" heading="32500" respawnDelay="60" /> <!-- Festival Guide -->
+		<npc id="31140" x="-76944" y="86544" z="-5153" heading="16500" respawnDelay="60" /> <!-- Festival Guide -->
+		<npc id="31141" x="-79968" y="85936" z="-5153" heading="16500" respawnDelay="60" /> <!-- Festival Guide -->
+	</spawn>
+</list>

@@ -78,8 +78,7 @@ public class Q00645_GhostsOfBatur extends Quest
 					htmltext = event;
 					break;
 				}
-				case "32017-06.html":
-				case "32017-08.html":
+				case "32017-06.html", "32017-08.html":
 				{
 					htmltext = event;
 					break;
@@ -88,6 +87,10 @@ public class Q00645_GhostsOfBatur extends Quest
 				{
 					qs.exitQuest(true, true);
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -141,6 +144,10 @@ public class Q00645_GhostsOfBatur extends Quest
 				{
 					htmltext = hasQuestItems(player, CURSED_BURIAL_ITEMS) ? "32017-04.html" : "32017-05.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

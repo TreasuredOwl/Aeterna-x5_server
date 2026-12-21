@@ -50,6 +50,8 @@ import com.l2journey.gameserver.network.serverpackets.NpcHtmlMessage;
  */
 public class AdminTeleport implements IAdminCommandHandler
 {
+	private static final String HTML_TELEPORTS = "teleports.htm";
+
 	private static final Logger LOGGER = Logger.getLogger(AdminTeleport.class.getName());
 	
 	private static final String[] ADMIN_COMMANDS =
@@ -101,7 +103,7 @@ public class AdminTeleport implements IAdminCommandHandler
 		}
 		if (command.equals("admin_show_moves"))
 		{
-			AdminHtml.showAdminHtml(activeChar, "teleports.htm");
+			AdminHtml.showAdminHtml(activeChar, HTML_TELEPORTS);
 		}
 		if (command.equals("admin_show_moves_other"))
 		{
@@ -123,16 +125,21 @@ public class AdminTeleport implements IAdminCommandHandler
 		{
 			try
 			{
-				final String val = command.substring(11);
-				final StringTokenizer st = new StringTokenizer(val);
+				final StringTokenizer st = new StringTokenizer(command);
+				if (st.countTokens() < 4)
+				{
+					activeChar.sendSysMessage("Usage: //walk <x> <y> <z>");
+					return true;
+				}
+				st.nextToken();
 				final int x = Integer.parseInt(st.nextToken());
 				final int y = Integer.parseInt(st.nextToken());
 				final int z = Integer.parseInt(st.nextToken());
 				activeChar.getAI().setIntention(Intention.MOVE_TO, new Location(x, y, z, 0));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
-				// Not important.
+				activeChar.sendSysMessage("Usage: //walk <x> <y> <z>");
 			}
 		}
 		else if (command.startsWith("admin_move_to"))
@@ -142,15 +149,15 @@ public class AdminTeleport implements IAdminCommandHandler
 				final String val = command.substring(14);
 				teleportTo(activeChar, val);
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				// Case of empty or missing coordinates
-				AdminHtml.showAdminHtml(activeChar, "teleports.htm");
+				AdminHtml.showAdminHtml(activeChar, HTML_TELEPORTS);
 			}
-			catch (NumberFormatException nfe)
+			catch (NumberFormatException _)
 			{
 				activeChar.sendSysMessage("Usage: //move_to <x> <y> <z>");
-				AdminHtml.showAdminHtml(activeChar, "teleports.htm");
+				AdminHtml.showAdminHtml(activeChar, HTML_TELEPORTS);
 			}
 		}
 		else if (command.startsWith("admin_teleport_character"))
@@ -160,7 +167,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				final String val = command.substring(25);
 				teleportCharacter(activeChar, val);
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				// Case of empty coordinates
 				activeChar.sendSysMessage("Wrong or no Coordinates given.");
@@ -175,7 +182,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				final Player player = World.getInstance().getPlayer(targetName);
 				teleportToCharacter(activeChar, player);
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				// Not important.
 			}
@@ -201,7 +208,7 @@ public class AdminTeleport implements IAdminCommandHandler
 					changeCharacterPosition(activeChar, targetName);
 				}
 			}
-			catch (StringIndexOutOfBoundsException e)
+			catch (StringIndexOutOfBoundsException _)
 			{
 				// Not important.
 			}
@@ -252,7 +259,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				activeChar.teleToLocation(new Location(x, y, z));
 				showTeleportWindow(activeChar);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //go<north|south|east|west|up|down> [offset] (default 150)");
 			}
@@ -359,7 +366,7 @@ public class AdminTeleport implements IAdminCommandHandler
 			activeChar.teleToLocation(x, y, z);
 			activeChar.sendSysMessage("You have been teleported to " + coords);
 		}
-		catch (NoSuchElementException nsee)
+		catch (NoSuchElementException _)
 		{
 			activeChar.sendSysMessage("Wrong or no Coordinates given.");
 		}
@@ -420,7 +427,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				final int z = Integer.parseInt(z1);
 				teleportCharacter(player, new Location(x, y, z), null);
 			}
-			catch (NoSuchElementException nsee)
+			catch (NoSuchElementException _)
 			{
 				// Not important.
 			}
@@ -521,7 +528,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				activeChar.sendSysMessage("Player's [" + name + "] position is now set to (" + x + "," + y + "," + z + ").");
 			}
 		}
-		catch (SQLException se)
+		catch (SQLException _)
 		{
 			activeChar.sendSysMessage("SQLException while changing offline character's position");
 		}
@@ -569,14 +576,13 @@ public class AdminTeleport implements IAdminCommandHandler
 				
 				activeChar.sendSysMessage("Created " + target.getTemplate().getName() + " on " + target.getObjectId() + ".");
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Target is not in game.");
 			}
 		}
-		else if (obj instanceof RaidBoss)
+		else if (obj instanceof RaidBoss target)
 		{
-			final RaidBoss target = (RaidBoss) obj;
 			final Spawn spawn = target.getSpawn();
 			final double curHP = target.getCurrentHp();
 			final double curMP = target.getCurrentMp();
@@ -598,7 +604,7 @@ public class AdminTeleport implements IAdminCommandHandler
 				
 				RaidBossSpawnManager.getInstance().addNewSpawn(spawnDat, 0, curHP, curMP, true);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendPacket(SystemMessageId.YOUR_TARGET_CANNOT_BE_FOUND);
 			}

@@ -132,6 +132,10 @@ public class Q00138_TempleChampionPart2 extends Quest
 				qs.unset("talk");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return event;
 	}
@@ -170,11 +174,7 @@ public class Q00138_TempleChampionPart2 extends Quest
 						htmltext = "30070-02.htm";
 						break;
 					}
-					case 2:
-					case 3:
-					case 4:
-					case 5:
-					case 6:
+					case 2, 3, 4, 5, 6:
 					{
 						htmltext = "30070-03.html";
 						break;
@@ -191,7 +191,21 @@ public class Q00138_TempleChampionPart2 extends Quest
 							return getAlreadyCompletedMsg(player);
 						}
 						final QuestState qst = player.getQuestState(Q00137_TempleChampionPart1.class.getSimpleName());
-						htmltext = (player.getLevel() >= 36) ? ((qst != null) && qst.isCompleted()) ? "30070-01.htm" : "30070-00a.htm" : "30070-00.htm";
+						if ((player.getLevel() >= 36))
+						{
+							if (((qst != null) && qst.isCompleted()))
+							{
+								htmltext = "30070-01.htm";
+							}
+							else
+							{
+								htmltext = "30070-00a.htm";
+							}
+						}
+						else
+						{
+							htmltext = "30070-00.htm";
+						}
 						break;
 					}
 				}
@@ -206,8 +220,7 @@ public class Q00138_TempleChampionPart2 extends Quest
 						htmltext = "30118-01.html";
 						break;
 					}
-					case 3:
-					case 4:
+					case 3, 4:
 					{
 						htmltext = "30118-07.html";
 						break;
@@ -224,6 +237,10 @@ public class Q00138_TempleChampionPart2 extends Quest
 					case 6:
 					{
 						htmltext = "30118-10.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -256,6 +273,10 @@ public class Q00138_TempleChampionPart2 extends Quest
 					case 5:
 					{
 						htmltext = "30474-05.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -292,7 +313,15 @@ public class Q00138_TempleChampionPart2 extends Quest
 						htmltext = "30666-09.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

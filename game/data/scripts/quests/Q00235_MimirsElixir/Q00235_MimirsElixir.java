@@ -34,6 +34,8 @@ import com.l2journey.gameserver.network.serverpackets.SocialAction;
  */
 public class Q00235_MimirsElixir extends Quest
 {
+	private static final String HTML_N_31149_03 = "31149-03.html";
+
 	// NPCs
 	private static final int JOAN = 30718;
 	private static final int LADD = 30721;
@@ -88,10 +90,7 @@ public class Q00235_MimirsElixir extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30721-02.htm":
-			case "30721-03.htm":
-			case "30721-04.htm":
-			case "30721-05.htm":
+			case "30721-02.htm", "30721-03.htm", "30721-04.htm", "30721-05.htm":
 			{
 				htmltext = event;
 				break;
@@ -176,11 +175,7 @@ public class Q00235_MimirsElixir extends Quest
 				}
 				break;
 			}
-			case "31149-02.html":
-			case "31149-05.html":
-			case "31149-07.html":
-			case "31149-09.html":
-			case "31149-10.html":
+			case "31149-02.html", "31149-05.html", "31149-07.html", "31149-09.html", "31149-10.html":
 			{
 				if (qs.isMemoState(7))
 				{
@@ -192,7 +187,7 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "31149-04.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "31149-04.html" : HTML_N_31149_03);
 				}
 				break;
 			}
@@ -200,7 +195,7 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, TRUE_GOLD)) ? "31149-06.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, TRUE_GOLD)) ? "31149-06.html" : HTML_N_31149_03);
 				}
 				break;
 			}
@@ -208,7 +203,7 @@ public class Q00235_MimirsElixir extends Quest
 			{
 				if (qs.isMemoState(7))
 				{
-					htmltext = ((hasQuestItems(player, BLOOD_FIRE)) ? "31149-08.html" : "31149-03.html");
+					htmltext = ((hasQuestItems(player, BLOOD_FIRE)) ? "31149-08.html" : HTML_N_31149_03);
 				}
 				break;
 			}
@@ -222,6 +217,10 @@ public class Q00235_MimirsElixir extends Quest
 					qs.setCond(8, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -283,9 +282,7 @@ public class Q00235_MimirsElixir extends Quest
 							htmltext = ((hasQuestItems(player, PURE_SILVER)) ? "30721-11.html" : "30721-10.html");
 							break;
 						}
-						case 2:
-						case 3:
-						case 4:
+						case 2, 3, 4:
 						{
 							htmltext = "30721-13.html";
 							break;
@@ -295,8 +292,7 @@ public class Q00235_MimirsElixir extends Quest
 							htmltext = "30721-14.html";
 							break;
 						}
-						case 6:
-						case 7:
+						case 6, 7:
 						{
 							htmltext = "30721-16.html";
 							break;
@@ -304,6 +300,10 @@ public class Q00235_MimirsElixir extends Quest
 						case 8:
 						{
 							htmltext = "30721-17.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -328,6 +328,10 @@ public class Q00235_MimirsElixir extends Quest
 							htmltext = "30718-05.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -339,14 +343,15 @@ public class Q00235_MimirsElixir extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == LADD))
 		{
-			if (npc.getId() == LADD)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

@@ -97,6 +97,10 @@ public class Q00159_ProtectTheWaterSource extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 	}
@@ -110,7 +114,21 @@ public class Q00159_ProtectTheWaterSource extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL ? "30154-03.htm" : "30154-02.htm") : "30154-01.htm";
+				if ((player.getRace() == Race.ELF))
+				{
+					if (player.getLevel() >= MIN_LEVEL)
+					{
+						htmltext = "30154-03.htm";
+					}
+					else
+					{
+						htmltext = "30154-02.htm";
+					}
+				}
+				else
+				{
+					htmltext = "30154-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -155,12 +173,20 @@ public class Q00159_ProtectTheWaterSource extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -82,40 +82,57 @@ public class AdminMenu implements IAdminCommandHandler
 		}
 		else if (command.startsWith("admin_recall_char_menu"))
 		{
-			try
+			final StringTokenizer st = new StringTokenizer(command);
+			if (st.countTokens() < 2)
 			{
-				final String targetName = command.substring(23);
-				final Player player = World.getInstance().getPlayer(targetName);
-				teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
-				activeChar.setTarget(null);
+				activeChar.sendSysMessage("Usage: //recall_char_menu <player_name>");
 			}
-			catch (StringIndexOutOfBoundsException e)
+			else
 			{
-				// Not important.
+				st.nextToken();
+				final String targetName = st.nextToken();
+				final Player player = World.getInstance().getPlayer(targetName);
+				if (player == null)
+				{
+					activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
+				}
+				else
+				{
+					teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
+					activeChar.setTarget(null);
+				}
 			}
 		}
 		else if (command.startsWith("admin_recall_party_menu"))
 		{
 			try
 			{
-				final String targetName = command.substring(24);
-				final Player player = World.getInstance().getPlayer(targetName);
-				if (player == null)
+				final StringTokenizer st = new StringTokenizer(command);
+				if (st.countTokens() < 2)
 				{
-					activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
-					return true;
+					activeChar.sendSysMessage("Usage: //recall_party_menu <player_name>");
 				}
-				
-				if (!player.isInParty())
+				else
 				{
-					activeChar.sendSysMessage("Player is not in party.");
-					teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
-					return true;
-				}
-				
-				for (Player pm : player.getParty().getMembers())
-				{
-					teleportCharacter(pm, activeChar.getLocation(), activeChar, "Your party is being teleported by an Admin.");
+					st.nextToken();
+					final String targetName = st.nextToken();
+					final Player player = World.getInstance().getPlayer(targetName);
+					if (player == null)
+					{
+						activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
+					}
+					else if (!player.isInParty())
+					{
+						activeChar.sendSysMessage("Player is not in party.");
+						teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
+					}
+					else
+					{
+						for (Player pm : player.getParty().getMembers())
+						{
+							teleportCharacter(pm, activeChar.getLocation(), activeChar, "Your party is being teleported by an Admin.");
+						}
+					}
 				}
 			}
 			catch (Exception e)
@@ -127,24 +144,36 @@ public class AdminMenu implements IAdminCommandHandler
 		{
 			try
 			{
-				final String targetName = command.substring(23);
-				final Player player = World.getInstance().getPlayer(targetName);
-				if (player == null)
+				final StringTokenizer st = new StringTokenizer(command);
+				if (st.countTokens() < 2)
 				{
-					activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
-					return true;
+					activeChar.sendSysMessage("Usage: //recall_clan_menu <player_name>");
 				}
-				final Clan clan = player.getClan();
-				if (clan == null)
+				else
 				{
-					activeChar.sendSysMessage("Player is not in a clan.");
-					teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
-					return true;
-				}
-				
-				for (Player member : clan.getOnlineMembers(0))
-				{
-					teleportCharacter(member, activeChar.getLocation(), activeChar, "Your clan is being teleported by an Admin.");
+					st.nextToken();
+					final String targetName = st.nextToken();
+					final Player player = World.getInstance().getPlayer(targetName);
+					if (player == null)
+					{
+						activeChar.sendPacket(SystemMessageId.INVALID_TARGET);
+					}
+					else
+					{
+						final Clan clan = player.getClan();
+						if (clan == null)
+						{
+							activeChar.sendSysMessage("Player is not in a clan.");
+							teleportCharacter(player, activeChar.getLocation(), activeChar, "Admin is teleporting you.");
+						}
+						else
+						{
+							for (Player member : clan.getOnlineMembers(0))
+							{
+								teleportCharacter(member, activeChar.getLocation(), activeChar, "Your clan is being teleported by an Admin.");
+							}
+						}
+					}
 				}
 			}
 			catch (Exception e)
@@ -154,22 +183,25 @@ public class AdminMenu implements IAdminCommandHandler
 		}
 		else if (command.startsWith("admin_goto_char_menu"))
 		{
-			try
+			final StringTokenizer st = new StringTokenizer(command);
+			if (st.countTokens() < 2)
 			{
-				final String targetName = command.substring(21);
+				activeChar.sendSysMessage("Usage: //goto_char_menu <player_name>");
+			}
+			else
+			{
+				st.nextToken();
+				final String targetName = st.nextToken();
 				final Player player = World.getInstance().getPlayer(targetName);
 				if (player == null)
 				{
 					activeChar.sendPacket(SystemMessageId.THAT_PLAYER_IS_NOT_CURRENTLY_ONLINE);
-					return true;
 				}
-				
-				activeChar.setInstanceId(player.getInstanceId());
-				teleportToCharacter(activeChar, player);
-			}
-			catch (StringIndexOutOfBoundsException e)
-			{
-				// Not important.
+				else
+				{
+					activeChar.setInstanceId(player.getInstanceId());
+					teleportToCharacter(activeChar, player);
+				}
 			}
 		}
 		else if (command.equals("admin_kill_menu"))
@@ -244,16 +276,16 @@ public class AdminMenu implements IAdminCommandHandler
 		{
 			if (target.isPlayer())
 			{
-				target.reduceCurrentHp(target.getMaxHp() + target.getMaxCp() + 1, activeChar, null);
+				target.reduceCurrentHp((double) (target.getMaxHp()) + target.getMaxCp() + 1, activeChar, null);
 				filename = "charmanage.htm";
 			}
 			else if (Config.CHAMPION_ENABLE && target.isChampion())
 			{
-				target.reduceCurrentHp((target.getMaxHp() * Config.CHAMPION_HP) + 1, activeChar, null);
+				target.reduceCurrentHp((target.getMaxHp() * Config.CHAMPION_HP) + 1.0, activeChar, null);
 			}
 			else
 			{
-				target.reduceCurrentHp(target.getMaxHp() + 1, activeChar, null);
+				target.reduceCurrentHp(target.getMaxHp() + 1.0, activeChar, null);
 			}
 		}
 		else

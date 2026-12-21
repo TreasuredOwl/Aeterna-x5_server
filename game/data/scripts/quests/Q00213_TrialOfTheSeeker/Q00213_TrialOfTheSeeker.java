@@ -127,20 +127,7 @@ public class Q00213_TrialOfTheSeeker extends Quest
 				}
 				break;
 			}
-			case "30106-04.htm":
-			case "30064-02.html":
-			case "30064-07.html":
-			case "30064-16.html":
-			case "30064-17.html":
-			case "30064-19.html":
-			case "30684-02.html":
-			case "30684-03.html":
-			case "30684-04.html":
-			case "30684-06.html":
-			case "30684-07.html":
-			case "30684-08.html":
-			case "30684-09.html":
-			case "30684-10.html":
+			case "30106-04.htm", "30064-02.html", "30064-07.html", "30064-16.html", "30064-17.html", "30064-19.html", "30684-02.html", "30684-03.html", "30684-04.html", "30684-06.html", "30684-07.html", "30684-08.html", "30684-09.html", "30684-10.html":
 			{
 				htmltext = event;
 				break;
@@ -239,6 +226,10 @@ public class Q00213_TrialOfTheSeeker extends Quest
 				giveItems(player, ANALYSIS_RESULT, 1);
 				qs.setCond(14, true);
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -380,6 +371,10 @@ public class Q00213_TrialOfTheSeeker extends Quest
 							qs.setCond(16);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -596,14 +591,15 @@ public class Q00213_TrialOfTheSeeker extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == MASTER_DUFNER))
 		{
-			if (npc.getId() == MASTER_DUFNER)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

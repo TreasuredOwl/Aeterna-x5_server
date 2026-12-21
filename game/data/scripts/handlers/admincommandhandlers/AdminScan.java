@@ -110,6 +110,10 @@ public class AdminScan implements IAdminCommandHandler
 				activeChar.sendMessage(npc.getName() + " has been deleted.");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return true;
 	}
@@ -184,7 +188,7 @@ public class AdminScan implements IAdminCommandHandler
 			{
 				return Integer.parseInt(matcher.group(1).trim());
 			}
-			catch (NumberFormatException e)
+			catch (NumberFormatException _)
 			{
 				// Ignore and return default.
 			}

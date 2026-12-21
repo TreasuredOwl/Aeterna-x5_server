@@ -53,8 +53,19 @@ public class AdminInventory implements IAdminCommandHandler
 		}
 		else if (command.contains(ADMIN_COMMANDS[1]))
 		{
-			String val = command.substring(ADMIN_COMMANDS[1].length() + 1);
-			player.destroyItem(ItemProcessType.DESTROY, Integer.parseInt(val), player.getInventory().getItemByObjectId(Integer.parseInt(val)).getCount(), null, true);
+			if (!st.hasMoreTokens())
+			{
+				player.sendSysMessage("Usage: //delete_item <objectId>");
+				return false;
+			}
+			final int objectId = Integer.parseInt(st.nextToken());
+			final Item item = player.getInventory().getItemByObjectId(objectId);
+			if (item == null)
+			{
+				player.sendSysMessage("Item not found.");
+				return false;
+			}
+			player.destroyItem(ItemProcessType.DESTROY, objectId, item.getCount(), null, true);
 			showItemsPage(player, 0);
 		}
 		
@@ -88,7 +99,6 @@ public class AdminInventory implements IAdminCommandHandler
 		int itemsEnd = items.size();
 		if ((itemsEnd - itemsStart) > maxItemsPerPage)
 		{
-			itemsEnd = itemsStart + maxItemsPerPage;
 		}
 		
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage(0);
@@ -104,7 +114,7 @@ public class AdminInventory implements IAdminCommandHandler
 				sbPages.append("</tr><tr>");
 			}
 			
-			sbPages.append("<td><button value=\"" + String.valueOf(pagenr) + "\" action=\"bypass -h admin_show_inventory " + String.valueOf(x) + "\" width=20 height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sbPages.append("<td><button value=\"" + pagenr + "\" action=\"bypass -h admin_show_inventory " + x + "\" width=20 height=20 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 		}
 		
 		adminReply.replace("%PAGES%", sbPages.toString());
@@ -117,7 +127,7 @@ public class AdminInventory implements IAdminCommandHandler
 			if ((cont >= itemsStart) && (cont <= (itemsStart + maxItemsPerPage)))
 			{
 				sbItems.append("<tr>");
-				sbItems.append("<td><button action=\"bypass -h admin_delete_item " + String.valueOf(item.getObjectId()) + "\" width=20 height=20 back=\"L2UI_ct1.RadarMap_DF_MinusBtn_Down\" fore=\"L2UI_ct1.RadarMap_DF_MinusBtn\">" + "</td>");
+				sbItems.append("<td><button action=\"bypass -h admin_delete_item " + item.getObjectId() + "\" width=20 height=20 back=\"L2UI_ct1.RadarMap_DF_MinusBtn_Down\" fore=\"L2UI_ct1.RadarMap_DF_MinusBtn\">" + "</td>");
 				sbItems.append("<td><img src=\"" + item.getTemplate().getIcon() + "\" width=32 height=32></td>");
 				sbItems.append("<td width=50>" + item.getName() + "</td>");
 				sbItems.append("</tr>");

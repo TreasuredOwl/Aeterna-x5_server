@@ -91,8 +91,7 @@ public class Q10505_JewelOfValakas extends Quest
 		{
 			switch (event)
 			{
-				case "31540-05.htm":
-				case "31540-06.htm":
+				case "31540-05.htm", "31540-06.htm":
 				{
 					htmltext = event;
 					break;
@@ -102,6 +101,10 @@ public class Q10505_JewelOfValakas extends Quest
 					qs.startQuest();
 					giveItems(player, EMPTY_CRYSTAL, 1);
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -163,12 +166,20 @@ public class Q10505_JewelOfValakas extends Quest
 						htmltext = "31540-10.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
 			case State.COMPLETED:
 			{
 				htmltext = "31540-03.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

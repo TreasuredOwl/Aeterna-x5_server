@@ -74,6 +74,11 @@ import quests.Q00620_FourGoblets.Q00620_FourGoblets;
  */
 public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 {
+	private static final String WAVE_DEFEATED_CHECK = "WAVE_DEFEATED_CHECK";
+	private static final String REMOVE_PETRIFY = "REMOVE_PETRIFY";
+	private static final String VICTIM_FLEE = "VICTIM_FLEE";
+	private static final String ANNOUNCE = "ANNOUNCE";
+
 	private static final Logger LOGGER = Logger.getLogger(FourSepulchers.class.getName());
 	
 	// NPCs
@@ -140,7 +145,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 		MANAGER_ZONES.put(JUDGE_MANAGER, JUDGE_ZONE);
 	}
 	// Spawns
-	private static List<int[]> ROOM_SPAWN_DATA = new ArrayList<>();
+	private static final List<int[]> ROOM_SPAWN_DATA = new ArrayList<>();
 	private static final Map<Integer, List<Npc>> STORED_MONSTER_SPAWNS = new HashMap<>();
 	static
 	{
@@ -245,7 +250,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 			calendar.add(Calendar.HOUR_OF_DAY, 1);
 		}
 		calendar.set(Calendar.MINUTE, ENTRY_TIME);
-		startQuestTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
+		startQuestTimer(ANNOUNCE, calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
 	}
 	
 	@Override
@@ -321,7 +326,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 				spawnMysteriousChest(player);
 				return null;
 			}
-			case "VICTIM_FLEE":
+			case VICTIM_FLEE:
 			{
 				if ((npc != null) && !npc.isDead())
 				{
@@ -331,18 +336,17 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 						npc.getAI().setIntention(Intention.MOVE_TO, destination);
 					}
 					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(VICTIM_MSG));
-					startQuestTimer("VICTIM_FLEE", 3000, npc, null, false);
+					startQuestTimer(VICTIM_FLEE, 3000, npc, null, false);
 				}
 				return null;
 			}
-			case "REMOVE_PETRIFY":
+			case REMOVE_PETRIFY:
 			{
 				npc.stopSkillEffects(SkillFinishType.REMOVED, PETRIFY.getSkillId());
-				// npc.setTargetable(true);
 				npc.setInvul(false);
 				return null;
 			}
-			case "WAVE_DEFEATED_CHECK":
+			case WAVE_DEFEATED_CHECK:
 			{
 				final int sepulcherId = getSepulcherId(player);
 				final int currentWave = STORED_PROGRESS.get(sepulcherId);
@@ -376,11 +380,11 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 				}
 				else if (sepulcherId > 0)
 				{
-					startQuestTimer("WAVE_DEFEATED_CHECK", 5000, null, player, false);
+					startQuestTimer(WAVE_DEFEATED_CHECK, 5000, null, player, false);
 				}
 				return null;
 			}
-			case "ANNOUNCE":
+			case ANNOUNCE:
 			{
 				for (int managerId : MANAGER_ZONES.keySet())
 				{
@@ -394,7 +398,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 					}
 					else
 					{
-						LOGGER.warning("Four Sepulcher Manager with ID " + managerId + " is missing!");
+						LOGGER.warning(() -> "Four Sepulcher Manager with ID " + managerId + " is missing!");
 					}
 				}
 				
@@ -406,7 +410,11 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 					calendar.add(Calendar.HOUR_OF_DAY, 1);
 				}
 				calendar.set(Calendar.MINUTE, ENTRY_TIME);
-				startQuestTimer("ANNOUNCE", calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
+				startQuestTimer(ANNOUNCE, calendar.getTimeInMillis() - System.currentTimeMillis(), null, null);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -451,17 +459,15 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 		{
 			npc.disableCoreAI(true);
 			npc.setRunning();
-			startQuestTimer("VICTIM_FLEE", 1000, npc, null, false);
+			startQuestTimer(VICTIM_FLEE, 1000, npc, null, false);
 		}
 		if (npc.getId() == ROOM_5_STATUE_GUARD)
 		{
 			npc.setTarget(npc);
 			npc.doCast(PETRIFY.getSkill());
 			npc.asAttackable().setCanReturnToSpawnPoint(false);
-			// npc.setTargetable(false);
-			// npc.setInvul(true);
-			cancelQuestTimer("REMOVE_PETRIFY", npc, null);
-			startQuestTimer("REMOVE_PETRIFY", 5 * 60 * 1000, npc, null, false); // 5 minutes
+			cancelQuestTimer(REMOVE_PETRIFY, npc, null);
+			startQuestTimer(REMOVE_PETRIFY, 5 * 60 * 1000, npc, null, false); // 5 minutes
 		}
 	}
 	
@@ -475,10 +481,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 				addSpawn(ROOM_3_CHEST_REWARDER, npc);
 				break;
 			}
-			case ROOM_4_CHARM_1:
-			case ROOM_4_CHARM_2:
-			case ROOM_4_CHARM_3:
-			case ROOM_4_CHARM_4:
+			case ROOM_4_CHARM_1, ROOM_4_CHARM_2, ROOM_4_CHARM_3, ROOM_4_CHARM_4:
 			{
 				for (ZoneType zone : ZoneManager.getInstance().getZones(killer))
 				{
@@ -491,10 +494,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 				npc.broadcastSay(ChatType.NPC_GENERAL, CHARM_MSG.get(npc.getId()));
 				break;
 			}
-			case CONQUEROR_BOSS:
-			case EMPEROR_BOSS:
-			case GREAT_SAGES_BOSS:
-			case JUDGE_BOSS:
+			case CONQUEROR_BOSS, EMPEROR_BOSS, GREAT_SAGES_BOSS, JUDGE_BOSS:
 			{
 				final int sepulcherId = getSepulcherId(killer);
 				final int currentWave = STORED_PROGRESS.get(sepulcherId);
@@ -654,7 +654,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 		showHtmlFile(player, npcId + "-OK.html", npc, null);
 		
 		// Kick all players when/if time is over.
-		ThreadPool.schedule(() -> ZoneManager.getInstance().getZoneById(MANAGER_ZONES.get(npcId)).oustAllPlayers(), EVENT_TIME * 60 * 1000);
+		ThreadPool.schedule(() -> ZoneManager.getInstance().getZoneById(MANAGER_ZONES.get(npcId)).oustAllPlayers(), (EVENT_TIME * 60L) * 1000);
 		
 		// Init progress.
 		STORED_PROGRESS.put(sepulcherId, 1); // Start from 1.
@@ -683,7 +683,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 		}
 		if ((currentWave == 2) || (currentWave == 5))
 		{
-			startQuestTimer("WAVE_DEFEATED_CHECK", 5000, null, player, false);
+			startQuestTimer(WAVE_DEFEATED_CHECK, 5000, null, player, false);
 		}
 		else
 		{
@@ -747,7 +747,7 @@ public class FourSepulchers extends AbstractNpcAI implements IXmlReader
 	{
 		ROOM_SPAWN_DATA.clear();
 		parseDatapackFile("data/scripts/ai/areas/ImperialTomb/FourSepulchers/FourSepulchers.xml");
-		LOGGER.info("[Four Sepulchers] Loaded " + ROOM_SPAWN_DATA.size() + " spawn zones data.");
+		LOGGER.info(() -> "[Four Sepulchers] Loaded " + ROOM_SPAWN_DATA.size() + " spawn zones data.");
 	}
 	
 	@Override

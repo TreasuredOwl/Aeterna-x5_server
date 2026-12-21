@@ -58,18 +58,20 @@ import quests.Q00176_StepsForHonor.Q00176_StepsForHonor;
  */
 public class TerritoryWarSuperClass extends Quest
 {
+	private static final String KILLS = "kills";
+
 	// "For the Sake of the Territory ..." quests variables
-	public int CATAPULT_ID;
-	public int TERRITORY_ID;
-	public int[] LEADER_IDS;
-	public int[] GUARD_IDS;
+	public int catapultId;
+	public int territoryId;
+	public int[] leaderIds;
+	public int[] guardIds;
 	public NpcStringId[] npcString = {};
 	// "Protect the ..." quests variables
-	public int[] NPC_IDS;
+	public int[] npcIds;
 	// "Kill The ..."
-	public int[] CLASS_IDS;
-	public int RANDOM_MIN;
-	public int RANDOM_MAX;
+	public int[] classIds;
+	public int randomMin;
+	public int randomMax;
 	
 	public TerritoryWarSuperClass(int questId)
 	{
@@ -103,7 +105,7 @@ public class TerritoryWarSuperClass extends Quest
 				qs.setState(State.STARTED);
 				qs.setCond(1);
 				qs.set("kill", "1");
-				max = getRandom(RANDOM_MIN, RANDOM_MAX);
+				max = getRandom(randomMin, randomMax);
 				qs.set("max", String.valueOf(max));
 			}
 			else
@@ -135,7 +137,7 @@ public class TerritoryWarSuperClass extends Quest
 			qs.setState(State.STARTED);
 			qs.setCond(1);
 			qs.set("kill", "1");
-			max = getRandom(RANDOM_MIN, RANDOM_MAX);
+			max = getRandom(randomMin, randomMax);
 			qs.set("max", String.valueOf(max));
 			
 			final ExShowScreenMessage message = new ExShowScreenMessage(npcString[0], 2, 10000);
@@ -150,7 +152,7 @@ public class TerritoryWarSuperClass extends Quest
 			qs.setState(State.STARTED);
 			qs.setCond(1);
 			qs.set("kill", "1");
-			max = getRandom(RANDOM_MIN, RANDOM_MAX);
+			max = getRandom(randomMin, randomMax);
 			qs.set("max", String.valueOf(max));
 			
 			final ExShowScreenMessage message = new ExShowScreenMessage(npcString[0], 2, 10000);
@@ -163,7 +165,7 @@ public class TerritoryWarSuperClass extends Quest
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
-		if ((npc.getCurrentHp() == npc.getMaxHp()) && ArrayUtil.contains(NPC_IDS, npc.getId()))
+		if ((npc.getCurrentHp() == npc.getMaxHp()) && ArrayUtil.contains(npcIds, npc.getId()))
 		{
 			final int territoryId = getTerritoryIdForThisNPCId(npc.getId());
 			if ((territoryId >= 81) && (territoryId <= 89))
@@ -258,7 +260,7 @@ public class TerritoryWarSuperClass extends Quest
 				}
 				else
 				{
-					LOGGER.warning("TerritoryWar: Missing Kill the quest for " + player + " whose class id: " + player.getPlayerClass().getId());
+					LOGGER.warning(() -> "TerritoryWar: Missing Kill the quest for " + player + " whose class id: " + player.getPlayerClass().getId());
 				}
 			}
 		}
@@ -268,19 +270,19 @@ public class TerritoryWarSuperClass extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final TerritoryWarManager manager = TerritoryWarManager.getInstance();
-		if (npc.getId() == CATAPULT_ID)
+		if (npc.getId() == catapultId)
 		{
-			manager.territoryCatapultDestroyed(TERRITORY_ID - 80);
-			manager.giveTWPoint(killer, TERRITORY_ID, 4);
+			manager.territoryCatapultDestroyed(territoryId - 80);
+			manager.giveTWPoint(killer, territoryId, 4);
 			manager.announceToParticipants(new ExShowScreenMessage(npcString[0], 2, 10000), 135000, 13500);
 			handleBecomeMercenaryQuest(killer, true);
 		}
-		else if (ArrayUtil.contains(LEADER_IDS, npc.getId()))
+		else if (ArrayUtil.contains(leaderIds, npc.getId()))
 		{
-			manager.giveTWPoint(killer, TERRITORY_ID, 3);
+			manager.giveTWPoint(killer, territoryId, 3);
 		}
 		
-		if ((killer.getSiegeSide() != TERRITORY_ID) && (TerritoryWarManager.getInstance().getTerritory(killer.getSiegeSide() - 80) != null))
+		if ((killer.getSiegeSide() != territoryId) && (TerritoryWarManager.getInstance().getTerritory(killer.getSiegeSide() - 80) != null))
 		{
 			manager.getTerritory(killer.getSiegeSide() - 80).getQuestDone()[0]++;
 		}
@@ -340,12 +342,12 @@ public class TerritoryWarSuperClass extends Quest
 	// Used to register NPCs "For the Sake of the Territory ..." quests
 	public void registerKillIds()
 	{
-		addKillId(CATAPULT_ID);
-		for (int mobid : LEADER_IDS)
+		addKillId(catapultId);
+		for (int mobid : leaderIds)
 		{
 			addKillId(mobid);
 		}
-		for (int mobid : GUARD_IDS)
+		for (int mobid : guardIds)
 		{
 			addKillId(mobid);
 		}
@@ -386,7 +388,7 @@ public class TerritoryWarSuperClass extends Quest
 						}
 						else
 						{
-							LOGGER.warning("TerritoryWar: Missing Kill the quest for " + player + " whose class id: " + player.getPlayerClass().getId());
+							LOGGER.warning(() -> "TerritoryWar: Missing Kill the quest for " + player + " whose class id: " + player.getPlayerClass().getId());
 						}
 					}
 				}
@@ -445,8 +447,8 @@ public class TerritoryWarSuperClass extends Quest
 			}
 			else if ((cond == 1) || (cond == 3))
 			{
-				final int kills = qs.getInt("kills") + 1;
-				qs.set("kills", Integer.toString(kills));
+				final int kills = qs.getInt(KILLS) + 1;
+				qs.set(KILLS, Integer.toString(kills));
 				if (kills >= enemyCount)
 				{
 					qs.setCond((cond == 1) ? 2 : 4);
@@ -463,27 +465,27 @@ public class TerritoryWarSuperClass extends Quest
 			final int cond = q176.getCond();
 			if ((cond == 1) || (cond == 3) || (cond == 5) || (cond == 7))
 			{
-				final int kills = q176.getInt("kills") + 1;
-				q176.set("kills", kills);
+				final int kills = q176.getInt(KILLS) + 1;
+				q176.set(KILLS, kills);
 				if ((cond == 1) && (kills >= 9))
 				{
 					q176.setCond(2);
-					q176.set("kills", "0");
+					q176.set(KILLS, "0");
 				}
 				else if ((cond == 3) && (kills >= 18))
 				{
 					q176.setCond(4);
-					q176.set("kills", "0");
+					q176.set(KILLS, "0");
 				}
 				else if ((cond == 5) && (kills >= 27))
 				{
 					q176.setCond(6);
-					q176.set("kills", "0");
+					q176.set(KILLS, "0");
 				}
 				else if ((cond == 7) && (kills >= 36))
 				{
 					q176.setCond(8);
-					q176.unset("kills");
+					q176.unset(KILLS);
 				}
 			}
 		}

@@ -55,31 +55,28 @@ public class Loto implements IBypassHandler
 	@Override
 	public boolean useBypass(String command, Player player, Creature target)
 	{
-		if (!target.isNpc())
+		if (target.isNpc())
 		{
-			return false;
-		}
-		
-		int val = 0;
-		try
-		{
-			val = Integer.parseInt(command.substring(5));
-		}
-		catch (Exception e)
-		{
-			// Handled above.
-		}
-		
-		if (val == 0)
-		{
-			// new loto ticket
-			for (int i = 0; i < 5; i++)
+			int val = 0;
+			try
 			{
-				player.setLoto(i, 0);
+				val = Integer.parseInt(command.substring(5));
 			}
+			catch (Exception _)
+			{
+				// Handled above.
+			}
+			
+			if (val == 0)
+			{
+				// new loto ticket
+				for (int i = 0; i < 5; i++)
+				{
+					player.setLoto(i, 0);
+				}
+			}
+			showLotoWindow(player, target.asNpc(), val);
 		}
-		showLotoWindow(player, target.asNpc(), val);
-		
 		return false;
 	}
 	
@@ -215,11 +212,11 @@ public class Loto implements IBypassHandler
 				
 				if (player.getLoto(i) < 17)
 				{
-					enchant += Math.pow(2, player.getLoto(i) - 1);
+					enchant += Math.pow(2, player.getLoto(i) - 1.0);
 				}
 				else
 				{
-					type2 += Math.pow(2, player.getLoto(i) - 17);
+					type2 += Math.pow(2, player.getLoto(i) - 17.0);
 				}
 			}
 			if (player.getAdena() < price)
@@ -306,6 +303,10 @@ public class Loto implements IBypassHandler
 							case 4:
 							{
 								message += "- 4th Prize";
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}

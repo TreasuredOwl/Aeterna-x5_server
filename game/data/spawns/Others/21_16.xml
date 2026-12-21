@@ -2,10 +2,6 @@
 <list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
 	<spawn name="21_16">
 		<npc id="4312" x="43319" y="-47412" z="-792" heading="7788" respawnDelay="60" /> <!-- Prophet -->
-		<npc id="31386" x="59612" y="-42775" z="-2996" heading="13152" respawnDelay="60" periodOfDay="day" /> <!-- Violet -->
-		<npc id="31387" x="58782" y="-42652" z="-3004" heading="0" respawnDelay="60" periodOfDay="day" /> <!-- Kurstin -->
-		<npc id="31388" x="59618" y="-41675" z="-3003" heading="-20280" respawnDelay="60" periodOfDay="day" /> <!-- Mina -->
-		<npc id="31389" x="60162" y="-42069" z="-3003" heading="-29168" respawnDelay="60" periodOfDay="day" /> <!-- Dorian -->
 		<npc id="18119" x="48801" y="-47523" z="-3785" heading="0" respawnDelay="60" periodOfDay="night" /> <!-- Corpse of Deadman -->
 		<npc id="18119" x="48902" y="-48413" z="-3785" heading="0" respawnDelay="60" periodOfDay="night" /> <!-- Corpse of Deadman -->
 		<npc id="18119" x="49305" y="-47345" z="-3785" heading="0" respawnDelay="60" periodOfDay="night" /> <!-- Corpse of Deadman -->
@@ -746,10 +742,6 @@
 		<npc id="31349" x="35408" y="-48368" z="899" heading="0" respawnDelay="60" /> <!-- Benedict -->
 		<npc id="31350" x="35416" y="-48076" z="899" heading="0" respawnDelay="60" /> <!-- Dominic -->
 		<npc id="31351" x="37762" y="-37946" z="-3668" heading="49000" respawnDelay="60" /> <!-- Volker -->
-		<npc id="31386" x="59618" y="-42774" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Violet -->
-		<npc id="31387" x="58790" y="-42646" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Kurstin -->
-		<npc id="31388" x="59626" y="-41684" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Mina -->
-		<npc id="31389" x="60161" y="-42086" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Dorian -->
 		<npc id="31522" x="51878" y="-54796" z="-3167" heading="22912" respawnDelay="60" /> <!-- Mysterious Wizard -->
 		<npc id="31523" x="51475" y="-54596" z="-3155" heading="11040" respawnDelay="60" /> <!-- Tombstone -->
 		<npc id="31526" x="51995" y="-51265" z="-3104" heading="-2064" respawnDelay="60" /> <!-- Broken Bookshelf -->

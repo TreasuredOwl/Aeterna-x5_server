@@ -52,7 +52,7 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 	private static final int MESSENGER = 35382;
 	private static final int BLOODY_LORD_NURKA = 35375;
 	
-	private final Location[] NURKA_COORDS =
+	private static final Location[] NURKA_COORDS =
 	{
 		new Location(45109, 112124, -1900), // 30%
 		new Location(47653, 110816, -2110), // 40%
@@ -77,19 +77,6 @@ public class FortressOfResistance extends ClanHallSiegeEngine
 			_nurka.setAmount(1);
 			_nurka.setRespawnDelay(10800);
 //			@formatter:off
-//			int chance = getRandom(100) + 1;
-//			if (chance <= 30)
-//			{
-//				coords = NURKA_COORDS[0];
-//			}
-//			else if ((chance > 30) && (chance <= 70))
-//			{
-//				coords = NURKA_COORDS[1];
-//			}
-//			else
-//			{
-//				coords = NURKA_COORDS[2];
-//			}
 //			@formatter:on
 			_nurka.setLocation(NURKA_COORDS[0]);
 		}

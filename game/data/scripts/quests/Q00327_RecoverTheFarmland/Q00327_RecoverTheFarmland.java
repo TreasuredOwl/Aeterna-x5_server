@@ -33,6 +33,9 @@ import com.l2journey.gameserver.model.quest.QuestState;
 
 public class Q00327_RecoverTheFarmland extends Quest
 {
+	private static final String HTML_N_30313_10 = "30313-10.html";
+	private static final String HTML_N_30314_07 = "30314-07.html";
+
 	// NPCs
 	private static final int IRIS = 30034;
 	private static final int ASHA = 30313;
@@ -69,8 +72,8 @@ public class Q00327_RecoverTheFarmland extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 25;
-	private static final Map<String, ItemHolder> FRAGMENTS_REWARD_DATA = new HashMap<>(4);
-	private static final Map<Integer, Integer> FRAGMENTS_DROP_PROB = new HashMap<>(7);
+	private static final Map<String, ItemHolder> FRAGMENTS_REWARD_DATA = HashMap.newHashMap(4);
+	private static final Map<Integer, Integer> FRAGMENTS_DROP_PROB = HashMap.newHashMap(7);
 	private static final ItemHolder[] FULL_REWARD_DATA =
 	{
 		new ItemHolder(ANCIENT_CLAY_URN, 2766),
@@ -116,15 +119,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 		
 		switch (event)
 		{
-			case "30034-01.html":
-			case "30313-01.html":
-			case "30314-02.html":
-			case "30314-08.html":
-			case "30314-09.html":
-			case "30382-05a.html":
-			case "30382-05b.html":
-			case "30597-03.html":
-			case "30597-07.html":
+			case "30034-01.html", "30313-01.html", "30314-02.html", "30314-08.html", "30314-09.html", "30382-05a.html", "30382-05b.html", "30597-03.html", "30597-07.html":
 			{
 				html = event;
 				break;
@@ -149,10 +144,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 				html = event;
 				break;
 			}
-			case "30034-03.html":
-			case "30034-04.html":
-			case "30034-05.html":
-			case "30034-06.html":
+			case "30034-03.html", "30034-04.html", "30034-05.html", "30034-06.html":
 			{
 				final ItemHolder item = FRAGMENTS_REWARD_DATA.get(event);
 				if (!hasQuestItems(player, item.getId()))
@@ -200,7 +192,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = HTML_N_30313_10;
 					}
 				}
 				break;
@@ -221,7 +213,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = HTML_N_30313_10;
 					}
 				}
 				break;
@@ -242,7 +234,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = HTML_N_30313_10;
 					}
 				}
 				break;
@@ -263,7 +255,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 					}
 					else
 					{
-						html = "30313-10.html";
+						html = HTML_N_30313_10;
 					}
 				}
 				break;
@@ -272,7 +264,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (!hasQuestItems(player, ANCIENT_CLAY_URN))
 				{
-					html = "30314-07.html";
+					html = HTML_N_30314_07;
 				}
 				else
 				{
@@ -286,7 +278,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (!hasQuestItems(player, ANCIENT_BRASS_TIARA))
 				{
-					html = "30314-07.html";
+					html = HTML_N_30314_07;
 				}
 				else
 				{
@@ -312,7 +304,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (!hasQuestItems(player, ANCIENT_BRONZE_MIRROR))
 				{
-					html = "30314-07.html";
+					html = HTML_N_30314_07;
 				}
 				else
 				{
@@ -326,7 +318,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 			{
 				if (!hasQuestItems(player, ANCIENT_JADE_NECKLACE))
 				{
-					html = "30314-07.html";
+					html = HTML_N_30314_07;
 				}
 				else
 				{
@@ -334,6 +326,10 @@ public class Q00327_RecoverTheFarmland extends Quest
 					takeItems(player, ANCIENT_JADE_NECKLACE, 1);
 					html = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -448,6 +444,10 @@ public class Q00327_RecoverTheFarmland extends Quest
 				{
 					html = "30314-01.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

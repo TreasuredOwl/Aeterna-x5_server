@@ -145,12 +145,20 @@ public class Q00174_SupplyCheck extends Quest
 								htmltext = "32173-07.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -189,8 +197,7 @@ public class Q00174_SupplyCheck extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
+						case 1, 2:
 						{
 							htmltext = "32167-01.html";
 							break;
@@ -207,8 +214,16 @@ public class Q00174_SupplyCheck extends Quest
 							htmltext = "32167-03.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

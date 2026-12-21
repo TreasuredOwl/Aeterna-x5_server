@@ -40,6 +40,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00211_TrialOfTheChallenger extends Quest
 {
+	private static final String N_2ND_CLASS_DIAMOND_REWARD = "2ND_CLASS_DIAMOND_REWARD";
+
 	// NPCs
 	private static final int FILAUR = 30535;
 	private static final int KASH = 30644;
@@ -97,10 +99,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30645-07.html":
-			case "30645-08.html":
-			case "30646-02.html":
-			case "30646-03.html":
+			case "30645-07.html", "30645-08.html", "30646-02.html", "30646-03.html":
 			{
 				if (qs.isStarted())
 				{
@@ -113,10 +112,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 				if (qs.isCreated())
 				{
 					final PlayerVariables vars = player.getVariables();
-					if (vars.getInt("2ND_CLASS_DIAMOND_REWARD", 0) == 0)
+					if (vars.getInt(N_2ND_CLASS_DIAMOND_REWARD, 0) == 0)
 					{
 						giveItems(player, DIMENSIONAL_DIAMONDS);
-						vars.set("2ND_CLASS_DIAMOND_REWARD", 1);
+						vars.set(N_2ND_CLASS_DIAMOND_REWARD, 1);
 						htmltext = event;
 					}
 					else
@@ -161,7 +160,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 					}
 					else
 					{
-						giveAdena(player, getRandom(1000) + 1, true);
+						giveAdena(player, getRandom(1000) + 1L, true);
 						htmltext = event;
 					}
 				}
@@ -180,8 +179,7 @@ public class Q00211_TrialOfTheChallenger extends Quest
 				}
 				break;
 			}
-			case "30646-04.html":
-			case "30646-05.html":
+			case "30646-04.html", "30646-05.html":
 			{
 				if (qs.isCond(7) && hasQuestItems(player, WATCHERS_EYE2))
 				{
@@ -189,6 +187,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 					qs.setCond(8, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -247,11 +249,13 @@ public class Q00211_TrialOfTheChallenger extends Quest
 							}
 							break;
 						}
-						case 8:
-						case 9:
-						case 10:
+						case 8, 9, 10:
 						{
 							htmltext = "30644-10.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -299,10 +303,13 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						htmltext = "30645-06.html";
 						break;
 					}
-					case 8:
-					case 9:
+					case 8, 9:
 					{
 						htmltext = "30645-09.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -341,15 +348,19 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						
 						// redundant retail check - already rewarded at beginning of quest
 						final PlayerVariables vars = talker.getVariables();
-						if (vars.getInt("2ND_CLASS_DIAMOND_REWARD", 0) == 0)
+						if (vars.getInt(N_2ND_CLASS_DIAMOND_REWARD, 0) == 0)
 						{
 							giveItems(talker, DIMENSIONAL_DIAMONDS);
-							vars.set("2ND_CLASS_DIAMOND_REWARD", 1);
+							vars.set(N_2ND_CLASS_DIAMOND_REWARD, 1);
 						}
 						
 						talker.sendPacket(new SocialAction(talker.getObjectId(), 3));
 						qs.exitQuest(false, true);
 						htmltext = "30646-07.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -376,7 +387,15 @@ public class Q00211_TrialOfTheChallenger extends Quest
 						htmltext = "30535-03.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -440,6 +459,10 @@ public class Q00211_TrialOfTheChallenger extends Quest
 					}
 					qs.setCond(10, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

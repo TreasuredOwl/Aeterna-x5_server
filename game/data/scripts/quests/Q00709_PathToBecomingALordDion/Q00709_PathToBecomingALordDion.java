@@ -37,6 +37,8 @@ import com.l2journey.gameserver.util.ArrayUtil;
  */
 public class Q00709_PathToBecomingALordDion extends Quest
 {
+	private static final String HTML_N_35142_05A = "35142-05a.html";
+
 	private static final int CROSBY = 35142;
 	private static final int ROUKE = 31418;
 	private static final int SOPHYA = 30735;
@@ -70,11 +72,7 @@ public class Q00709_PathToBecomingALordDion extends Quest
 		addKillId(OL_MAHUMS);
 		addKillId(MANDRAGORAS);
 		addTalkId(CROSBY, SOPHYA, ROUKE);
-		_questItemIds = new int[]
-		{
-			BLOODY_AXE_BLACK_EPAULETTE,
-			MANDRAGORA_ROOT
-		};
+		registerQuestItems(BLOODY_AXE_BLACK_EPAULETTE, MANDRAGORA_ROOT);
 	}
 	
 	@Override
@@ -106,7 +104,7 @@ public class Q00709_PathToBecomingALordDion extends Quest
 				}
 				else
 				{
-					htmltext = "35142-05a.html";
+					htmltext = HTML_N_35142_05A;
 				}
 				break;
 			}
@@ -118,7 +116,7 @@ public class Q00709_PathToBecomingALordDion extends Quest
 				}
 				else
 				{
-					htmltext = "35142-05a.html";
+					htmltext = HTML_N_35142_05A;
 				}
 				break;
 			}
@@ -151,6 +149,10 @@ public class Q00709_PathToBecomingALordDion extends Quest
 					npc.broadcastPacket(packet);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -219,7 +221,7 @@ public class Q00709_PathToBecomingALordDion extends Quest
 						}
 						else
 						{
-							htmltext = "35142-05a.html";
+							htmltext = HTML_N_35142_05A;
 						}
 					}
 					else
@@ -300,6 +302,10 @@ public class Q00709_PathToBecomingALordDion extends Quest
 				{
 					htmltext = "30735-06.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -110,9 +110,7 @@ public class Q10285_MeetingSirra extends Quest
 				}
 				break;
 			}
-			case "32760-09.html":
-			case "32760-10.html":
-			case "32760-11.html":
+			case "32760-09.html", "32760-10.html", "32760-11.html":
 			{
 				if (qs.isMemoState(1) && (qs.getInt("ex") == 4))
 				{
@@ -162,12 +160,7 @@ public class Q10285_MeetingSirra extends Quest
 				}
 				break;
 			}
-			case "32762-02.html":
-			case "32762-03.html":
-			case "32762-04.html":
-			case "32762-05.html":
-			case "32762-06.html":
-			case "32762-07.html":
+			case "32762-02.html", "32762-03.html", "32762-04.html", "32762-05.html", "32762-06.html", "32762-07.html":
 			{
 				if (qs.isMemoState(1) && (qs.getInt("ex") == 3))
 				{
@@ -186,8 +179,7 @@ public class Q10285_MeetingSirra extends Quest
 				}
 				break;
 			}
-			case "32781-02.html":
-			case "32781-03.html":
+			case "32781-02.html", "32781-03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -201,6 +193,10 @@ public class Q10285_MeetingSirra extends Quest
 				{
 					player.teleToLocation(FREYA_LOC, 0);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -257,6 +253,10 @@ public class Q10285_MeetingSirra extends Quest
 								htmltext = "32020-08.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -296,6 +296,10 @@ public class Q10285_MeetingSirra extends Quest
 									htmltext = "32760-15.html";
 									break;
 								}
+								default:
+								{
+									break;
+								}
 							}
 						}
 						break;
@@ -319,6 +323,10 @@ public class Q10285_MeetingSirra extends Quest
 								case 3:
 								{
 									htmltext = "32761-04.html";
+									break;
+								}
+								default:
+								{
 									break;
 								}
 							}
@@ -362,7 +370,15 @@ public class Q10285_MeetingSirra extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

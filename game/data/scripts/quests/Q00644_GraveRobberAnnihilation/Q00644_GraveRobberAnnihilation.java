@@ -97,12 +97,7 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 				}
 				break;
 			}
-			case "varnish":
-			case "animalskin":
-			case "animalbone":
-			case "charcoal":
-			case "coal":
-			case "ironore":
+			case "varnish", "animalskin", "animalbone", "charcoal", "coal", "ironore":
 			{
 				if (qs.isCond(2))
 				{
@@ -111,6 +106,10 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 					qs.exitQuest(true, true);
 					htmltext = "32017-07.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -149,6 +148,10 @@ public class Q00644_GraveRobberAnnihilation extends Quest
 				{
 					htmltext = "32017-05.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

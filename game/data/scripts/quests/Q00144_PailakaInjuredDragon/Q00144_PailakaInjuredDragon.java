@@ -41,6 +41,8 @@ import instances.PailakaInjuredDragon.PailakaInjuredDragon;
  */
 public class Q00144_PailakaInjuredDragon extends Quest
 {
+	private static final String HTML_N_32512_03 = "32512-03.html";
+
 	// NPCs
 	private static final int KETRA_ORC_SHAMAN = 32499;
 	private static final int KETRA_ORC_SUPPORTER_1 = 32502;
@@ -208,8 +210,12 @@ public class Q00144_PailakaInjuredDragon extends Quest
 						}
 						else
 						{
-							htmltext = "32512-03.html";
+							htmltext = HTML_N_32512_03;
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -264,8 +270,12 @@ public class Q00144_PailakaInjuredDragon extends Quest
 					{
 						if (qs.isCompleted())
 						{
-							htmltext = "32512-03.html";
+							htmltext = HTML_N_32512_03;
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -322,18 +332,7 @@ public class Q00144_PailakaInjuredDragon extends Quest
 				break;
 			}
 			// Please select the next spell you wish to receive!
-			case "-1":
-			case "-2":
-			case "-3":
-			case "-4":
-			case "-5":
-			case "-6":
-			case "-7":
-			case "-8":
-			case "-9":
-			case "-10":
-			case "-11":
-			case "-12":
+			case "-1", "-2", "-3", "-4", "-5", "-6", "-7", "-8", "-9", "-10", "-11", "-12":
 			{
 				final int buffCount = countBuffs(player);
 				if (buffCount < MAX_BUFFS)
@@ -362,6 +361,10 @@ public class Q00144_PailakaInjuredDragon extends Quest
 				{
 					htmltext = "32509-96.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -395,6 +398,10 @@ public class Q00144_PailakaInjuredDragon extends Quest
 						htmltext = "32499-02.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -411,6 +418,10 @@ public class Q00144_PailakaInjuredDragon extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -423,7 +434,7 @@ public class Q00144_PailakaInjuredDragon extends Quest
 			final QuestState qs = getQuestState(player, false);
 			if ((qs != null) && qs.isCompleted())
 			{
-				return "32512-03.html";
+				return HTML_N_32512_03;
 			}
 		}
 		

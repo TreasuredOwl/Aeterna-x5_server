@@ -41,6 +41,8 @@ import ai.areas.Hellbound.HellboundEngine;
  */
 public class Bernarde extends AbstractNpcAI
 {
+	private static final String HTML_N_32300_03 = "32300-03.htm";
+
 	// NPCs
 	private static final int BERNARDE = 32300;
 	// Misc
@@ -86,6 +88,10 @@ public class Bernarde extends AbstractNpcAI
 			{
 				return "32300-" + HellboundEngine.getInstance().getLevel() + "r.htm";
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return event;
 	}
@@ -95,26 +101,25 @@ public class Bernarde extends AbstractNpcAI
 	{
 		switch (HellboundEngine.getInstance().getLevel())
 		{
-			case 0:
-			case 1:
+			case 0, 1:
 			{
 				return isTransformed(player) ? "32300-01a.htm" : "32300-01.htm";
 			}
 			case 2:
 			{
-				return isTransformed(player) ? "32300-02.htm" : "32300-03.htm";
+				return isTransformed(player) ? "32300-02.htm" : HTML_N_32300_03;
 			}
 			case 3:
 			{
-				return isTransformed(player) ? "32300-01c.htm" : "32300-03.htm";
+				return isTransformed(player) ? "32300-01c.htm" : HTML_N_32300_03;
 			}
 			case 4:
 			{
-				return isTransformed(player) ? "32300-01d.htm" : "32300-03.htm";
+				return isTransformed(player) ? "32300-01d.htm" : HTML_N_32300_03;
 			}
 			default:
 			{
-				return isTransformed(player) ? "32300-01f.htm" : "32300-03.htm";
+				return isTransformed(player) ? "32300-01f.htm" : HTML_N_32300_03;
 			}
 		}
 	}

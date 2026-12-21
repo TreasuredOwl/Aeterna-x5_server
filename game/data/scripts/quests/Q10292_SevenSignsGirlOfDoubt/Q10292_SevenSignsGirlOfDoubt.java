@@ -32,6 +32,8 @@ import quests.Q00198_SevenSignsEmbryo.Q00198_SevenSignsEmbryo;
  */
 public class Q10292_SevenSignsGirlOfDoubt extends Quest
 {
+	private static final String KILLCOUNT = "killCount";
+
 	// NPCs
 	private static final int HARDIN = 30832;
 	private static final int WOOD = 32593;
@@ -79,10 +81,7 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32593-02.htm":
-			case "32593-04.htm":
-			case "32597-02.html":
-			case "32597-04.html":
+			case "32593-02.htm", "32593-04.htm", "32597-02.html", "32597-04.html":
 			{
 				htmltext = event;
 				break;
@@ -141,7 +140,7 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 			{
 				if (!npc.getVariables().getBoolean(I_QUEST1, false))
 				{
-					qs.set("killCount", 0);
+					qs.set(KILLCOUNT, 0);
 					npc.getVariables().set(I_QUEST1, true);
 					addSpawn(CREATURE_OF_THE_DUSK1, 89440, -238016, -9632, getRandom(360), false, 0, false, player.getInstanceId());
 					addSpawn(CREATURE_OF_THE_DUSK2, 89524, -238131, -9632, getRandom(360), false, 0, false, player.getInstanceId());
@@ -152,8 +151,7 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 				}
 				break;
 			}
-			case "32784-11.html":
-			case "32784-12.html":
+			case "32784-11.html", "32784-12.html":
 			{
 				if (qs.isMemoState(6))
 				{
@@ -189,6 +187,10 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -208,8 +210,8 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 			}
 			else
 			{
-				final int killCount = qs.getInt("killCount") + 1;
-				qs.set("killCount", killCount);
+				final int killCount = qs.getInt(KILLCOUNT) + 1;
+				qs.set(KILLCOUNT, killCount);
 				if (killCount == 2)
 				{
 					qs.setMemoState(6);
@@ -329,6 +331,10 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -342,6 +348,10 @@ public class Q10292_SevenSignsGirlOfDoubt extends Quest
 					{
 						htmltext = "30832-03.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

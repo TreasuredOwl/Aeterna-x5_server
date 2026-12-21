@@ -121,10 +121,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 				}
 				break;
 			}
-			case "31543-02.html":
-			case "31544-02.html":
-			case "31545-02.html":
-			case "31546-02.html":
+			case "31543-02.html", "31544-02.html", "31545-02.html", "31546-02.html":
 			{
 				if (TALKERS.contains(npc.getId()) && qs.isCond(TALKERS.indexOf(npc.getId()) + 2))
 				{
@@ -167,6 +164,10 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -214,12 +215,20 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(talker);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -244,14 +253,15 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 							htmltext = "31547-04.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
 			}
-			case KUBER:
-			case CROCUS:
-			case NAFF:
-			case PULIN:
+			case KUBER, CROCUS, NAFF, PULIN:
 			{
 				if (qs.isStarted())
 				{
@@ -273,6 +283,10 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 				{
 					htmltext = "31267-01.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

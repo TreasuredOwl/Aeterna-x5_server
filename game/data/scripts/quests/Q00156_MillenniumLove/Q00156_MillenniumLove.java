@@ -55,8 +55,7 @@ public class Q00156_MillenniumLove extends Quest
 		{
 			switch (event)
 			{
-				case "30368-02.html":
-				case "30368-03.html":
+				case "30368-02.html", "30368-03.html":
 				{
 					htmltext = event;
 					break;
@@ -94,6 +93,10 @@ public class Q00156_MillenniumLove extends Quest
 						qs.exitQuest(false, true);
 						htmltext = event;
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -137,6 +140,10 @@ public class Q00156_MillenniumLove extends Quest
 						htmltext = getAlreadyCompletedMsg(player);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -160,7 +167,15 @@ public class Q00156_MillenniumLove extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -74,8 +74,7 @@ public class Q00904_DragonTrophyAntharas extends Quest
 		{
 			switch (event)
 			{
-				case "30755-05.htm":
-				case "30755-06.htm":
+				case "30755-05.htm", "30755-06.htm":
 				{
 					htmltext = event;
 					break;
@@ -84,6 +83,10 @@ public class Q00904_DragonTrophyAntharas extends Quest
 				{
 					qs.startQuest();
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -137,6 +140,10 @@ public class Q00904_DragonTrophyAntharas extends Quest
 						htmltext = "30755-09.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -162,6 +169,10 @@ public class Q00904_DragonTrophyAntharas extends Quest
 						htmltext = "30755-01.htm";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

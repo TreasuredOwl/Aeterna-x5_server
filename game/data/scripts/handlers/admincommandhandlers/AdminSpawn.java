@@ -60,6 +60,9 @@ import com.l2journey.gameserver.util.MapUtil;
  */
 public class AdminSpawn implements IAdminCommandHandler
 {
+	private static final String ADMIN_LIST_POSITIONS = "admin_list_positions";
+	private static final String HTML_SPAWNS = "spawns.htm";
+
 	private static final Logger LOGGER = Logger.getLogger(AdminSpawn.class.getName());
 	
 	private static final String[] ADMIN_COMMANDS =
@@ -78,7 +81,7 @@ public class AdminSpawn implements IAdminCommandHandler
 		"admin_spawnday",
 		"admin_instance_spawns",
 		"admin_list_spawns",
-		"admin_list_positions",
+		ADMIN_LIST_POSITIONS,
 		"admin_spawn_debug_menu",
 		"admin_spawn_debug_print",
 		"admin_spawn_debug_print_menu",
@@ -91,7 +94,7 @@ public class AdminSpawn implements IAdminCommandHandler
 	{
 		if (command.equals("admin_show_spawns"))
 		{
-			AdminHtml.showAdminHtml(activeChar, "spawns.htm");
+			AdminHtml.showAdminHtml(activeChar, HTML_SPAWNS);
 		}
 		else if (command.equalsIgnoreCase("admin_spawn_debug_menu"))
 		{
@@ -113,7 +116,7 @@ public class AdminSpawn implements IAdminCommandHandler
 						AdminHtml.showAdminHtml(activeChar, "spawns_debug.htm");
 					}
 				}
-				catch (Exception e)
+				catch (Exception _)
 				{
 					// Not important.
 				}
@@ -135,15 +138,15 @@ public class AdminSpawn implements IAdminCommandHandler
 				{
 					from = Integer.parseInt(st.nextToken());
 				}
-				catch (NoSuchElementException nsee)
+				catch (NoSuchElementException _)
 				{
 					// Handled above.
 				}
 				showMonsters(activeChar, level, from);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
-				AdminHtml.showAdminHtml(activeChar, "spawns.htm");
+				AdminHtml.showAdminHtml(activeChar, HTML_SPAWNS);
 			}
 		}
 		else if (command.equals("admin_show_npcs"))
@@ -162,13 +165,13 @@ public class AdminSpawn implements IAdminCommandHandler
 				{
 					from = Integer.parseInt(st.nextToken());
 				}
-				catch (NoSuchElementException nsee)
+				catch (NoSuchElementException _)
 				{
 					// Handled above.
 				}
 				showNpcs(activeChar, letter, from);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				AdminHtml.showAdminHtml(activeChar, "npcs.htm");
 			}
@@ -220,7 +223,7 @@ public class AdminSpawn implements IAdminCommandHandler
 					activeChar.sendSysMessage("Invalid instance number.");
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage //instance_spawns <instance_number>");
 			}
@@ -366,13 +369,13 @@ public class AdminSpawn implements IAdminCommandHandler
 				// Call the spawnMonster method with the appropriate parameters.
 				spawnMonster(activeChar, npcId, respawnTime, mobCount, !cmd.equalsIgnoreCase("admin_spawn_once"));
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				// Case of wrong or missing monster data.
-				AdminHtml.showAdminHtml(activeChar, "spawns.htm");
+				AdminHtml.showAdminHtml(activeChar, HTML_SPAWNS);
 			}
 		}
-		else if (command.startsWith("admin_list_spawns") || command.startsWith("admin_list_positions"))
+		else if (command.startsWith("admin_list_spawns") || command.startsWith(ADMIN_LIST_POSITIONS))
 		{
 			int npcId = 0;
 			int teleportIndex = -1;
@@ -410,13 +413,13 @@ public class AdminSpawn implements IAdminCommandHandler
 					npcId = NpcData.getInstance().getTemplateByName(searchString).getId();
 				}
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Command format is //list_spawns <npcId|npc_name> [tele_index]");
 			}
 			
 			// Call the findNpcs method with the parsed NPC ID and teleport index.
-			findNpcs(activeChar, npcId, teleportIndex, command.startsWith("admin_list_positions"));
+			findNpcs(activeChar, npcId, teleportIndex, command.startsWith(ADMIN_LIST_POSITIONS));
 		}
 		else if (command.startsWith("admin_topspawncount") || command.startsWith("admin_top_spawn_count"))
 		{
@@ -541,17 +544,17 @@ public class AdminSpawn implements IAdminCommandHandler
 			default:
 			case 0:
 			{
-				LOGGER.info("('',1," + i + "," + x + "," + y + "," + z + ",0,0," + h + ",60,0,0),");
+				LOGGER.info(() -> "('',1," + i + "," + x + "," + y + "," + z + ",0,0," + h + ",60,0,0),");
 				break;
 			}
 			case 1:
 			{
-				LOGGER.info("<spawn npcId=\"" + i + "\" x=\"" + x + "\" y=\"" + y + "\" z=\"" + z + "\" heading=\"" + h + "\" respawn=\"0\" />");
+				LOGGER.info(() -> "<spawn npcId=\"" + i + "\" x=\"" + x + "\" y=\"" + y + "\" z=\"" + z + "\" heading=\"" + h + "\" respawn=\"0\" />");
 				break;
 			}
 			case 2:
 			{
-				LOGGER.info("{ " + i + ", " + x + ", " + y + ", " + z + ", " + h + " },");
+				LOGGER.info(() -> "{ " + i + ", " + x + ", " + y + ", " + z + ", " + h + " },");
 				break;
 			}
 		}
@@ -567,7 +570,7 @@ public class AdminSpawn implements IAdminCommandHandler
 		
 		NpcTemplate template;
 		String monsterId = monsterIdValue;
-		if (monsterId.matches("[0-9]*"))
+		if (monsterId.matches("\\d*"))
 		{
 			// First parameter was an ID number
 			template = NpcData.getInstance().getTemplate(Integer.parseInt(monsterId));
@@ -628,7 +631,7 @@ public class AdminSpawn implements IAdminCommandHandler
 				activeChar.sendSysMessage("Created " + template.getName() + " on " + target.getObjectId());
 			}
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			activeChar.sendPacket(SystemMessageId.YOUR_TARGET_CANNOT_BE_FOUND);
 		}

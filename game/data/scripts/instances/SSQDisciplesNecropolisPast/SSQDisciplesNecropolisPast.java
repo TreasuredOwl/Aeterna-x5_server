@@ -57,6 +57,8 @@ import quests.Q00196_SevenSignsSealOfTheEmperor.Q00196_SevenSignsSealOfTheEmpero
  */
 public class SSQDisciplesNecropolisPast extends AbstractInstance
 {
+	private static final String FIGHT = "FIGHT";
+
 	// NPCs
 	private static final int SEAL_DEVICE = 27384;
 	private static final int PROMISE_OF_MAMMON = 32585;
@@ -153,7 +155,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 		world.setParameter("anakimGroup", anakimGroup);
 	}
 	
-	private synchronized void checkDoors(Npc npc, InstanceWorld world)
+	private synchronized void checkDoors(InstanceWorld world)
 	{
 		final int countKill = world.getParameters().getInt("countKill", 0) + 1;
 		world.setParameter("countKill", countKill);
@@ -182,6 +184,10 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 			case 40:
 			{
 				world.openDoor(DOOR_5);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -230,7 +236,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 					player.teleToLocation(ENTER, player.getInstanceId(), 0);
 					break;
 				}
-				case "FIGHT":
+				case FIGHT:
 				{
 					final List<Npc> anakimGroup = world.getParameters().getList("anakimGroup", Npc.class, new ArrayList<>());
 					final List<Npc> lilithGroup = world.getParameters().getList("lilithGroup", Npc.class, new ArrayList<>());
@@ -305,7 +311,11 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 							}
 						}
 					}
-					startQuestTimer("FIGHT", 1000, null, player);
+					startQuestTimer(FIGHT, 1000, null, player);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -318,8 +328,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 	{
 		switch (npc.getId())
 		{
-			case LILIM_BUTCHER:
-			case LILIM_GUARD_KNIGHT:
+			case LILIM_BUTCHER, LILIM_GUARD_KNIGHT:
 			{
 				if (npc.isScriptValue(0))
 				{
@@ -328,8 +337,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 				}
 				break;
 			}
-			case LILIM_MAGUS:
-			case LILIM_GREAT_MAGUS:
+			case LILIM_MAGUS, LILIM_GREAT_MAGUS:
 			{
 				if (npc.isScriptValue(0))
 				{
@@ -338,8 +346,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 				}
 				break;
 			}
-			case LILIM_KNIGHT_ERRANT:
-			case LILIM_KNIGHT:
+			case LILIM_KNIGHT_ERRANT, LILIM_KNIGHT:
 			{
 				if (npc.isScriptValue(0))
 				{
@@ -357,6 +364,10 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -372,7 +383,7 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 				player.sendPacket(SystemMessageId.THE_SEALING_DEVICE_GLITTERS_AND_MOVES_ACTIVATION_COMPLETE_NORMALLY);
 				npc.setScriptValue(1);
 				startQuestTimer("FINISH", 1000, npc, player);
-				cancelQuestTimer("FIGHT", npc, player);
+				cancelQuestTimer(FIGHT, npc, player);
 			}
 			if (getRandom(100) < 50)
 			{
@@ -393,20 +404,17 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 		final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
 		if (world != null)
 		{
-			checkDoors(npc, world);
+			checkDoors(world);
 		}
 		
 		switch (npc.getId())
 		{
-			case LILIM_MAGUS:
-			case LILIM_GREAT_MAGUS:
+			case LILIM_MAGUS, LILIM_GREAT_MAGUS:
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LORD_SHILEN_SOME_DAY_YOU_WILL_ACCOMPLISH_THIS_MISSION));
 				break;
 			}
-			case LILIM_KNIGHT_ERRANT:
-			case LILIM_KNIGHT:
-			case LILIM_GUARD_KNIGHT:
+			case LILIM_KNIGHT_ERRANT, LILIM_KNIGHT, LILIM_GUARD_KNIGHT:
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.WHY_ARE_YOU_GETTING_IN_OUR_WAY));
 				break;
@@ -414,6 +422,10 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 			case LILIM_SLAYER:
 			{
 				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.FOR_SHILEN));
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -467,9 +479,13 @@ public class SSQDisciplesNecropolisPast extends AbstractInstance
 					{
 						world.openDoor(DISCIPLES_NECROPOLIS_DOOR);
 						playMovie(talker, Movie.SSQ_SEALING_EMPEROR_1ST);
-						startQuestTimer("FIGHT", 1000, null, talker);
+						startQuestTimer(FIGHT, 1000, null, talker);
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

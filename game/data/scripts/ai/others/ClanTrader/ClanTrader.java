@@ -85,10 +85,7 @@ public class ClanTrader extends AbstractNpcAI
 		String htmltext = null;
 		switch (event)
 		{
-			case "32024.html":
-			case "32024-02.html":
-			case "32025.html":
-			case "32025-02.html":
+			case "32024.html", "32024-02.html", "32025.html", "32025-02.html":
 			{
 				htmltext = event;
 				break;
@@ -111,6 +108,10 @@ public class ClanTrader extends AbstractNpcAI
 			case "exchange-ke":
 			{
 				htmltext = giveReputation(npc, player, Config.KNIGHTSEPAULETTE_POINTS, KNIGHTS_EPAULETTE, KNIGHTS_EPAULETTE_COUNT);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

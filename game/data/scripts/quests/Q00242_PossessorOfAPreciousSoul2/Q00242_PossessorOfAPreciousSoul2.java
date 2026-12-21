@@ -37,6 +37,9 @@ import quests.Q00241_PossessorOfAPreciousSoul1.Q00241_PossessorOfAPreciousSoul1;
  */
 public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 {
+	private static final String CORNERSTONES = "cornerstones";
+	private static final String AWAITSDROPS = "awaitsDrops";
+
 	// NPCs
 	private static final int VIRGIL = 31742;
 	private static final int KASSANDRA = 31743;
@@ -135,9 +138,9 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				{
 					takeItems(player, GOLDEN_HAIR, -1);
 					takeItems(player, SORCERY_INGREDIENT, -1);
-					st.set("awaitsDrops", "1");
+					st.set(AWAITSDROPS, "1");
 					st.setCond(9, true);
-					st.set("cornerstones", "0");
+					st.set(CORNERSTONES, "0");
 				}
 				break;
 			}
@@ -155,6 +158,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 				fallen.getSpawn().startRespawn();
 				return null;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return event;
 	}
@@ -162,7 +169,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final Player partyMember = getRandomPartyMember(player, "awaitsDrops", "1");
+		final Player partyMember = getRandomPartyMember(player, AWAITSDROPS, "1");
 		if (partyMember == null)
 		{
 			return;
@@ -176,7 +183,7 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 		}
 		if (getQuestItemsCount(partyMember, ORB_OF_BINDING) >= 4)
 		{
-			st.unset("awaitsDrops");
+			st.unset(AWAITSDROPS);
 		}
 	}
 	
@@ -222,12 +229,20 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 								st.exitQuest(false, true);
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -252,6 +267,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						htmltext = "31743-07.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -267,6 +286,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 					case 3:
 					{
 						htmltext = "31744-03.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -300,6 +323,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						htmltext = "31751-05.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -325,6 +352,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 					case 5:
 					{
 						htmltext = "31752-02.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -357,6 +388,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						htmltext = "30759-06.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -374,6 +409,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						htmltext = "30738-03.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -387,8 +426,8 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						takeItems(player, ORB_OF_BINDING, 1);
 						npc.doDie(npc);
 						
-						st.set("cornerstones", Integer.toString(st.getInt("cornerstones") + 1));
-						if (st.getInt("cornerstones") == 4)
+						st.set(CORNERSTONES, Integer.toString(st.getInt(CORNERSTONES) + 1));
+						if (st.getInt(CORNERSTONES) == 4)
 						{
 							st.setCond(10);
 						}
@@ -418,6 +457,10 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						startQuestTimer("PURE_UNICORN", 3000, npc, player);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -436,7 +479,15 @@ public class Q00242_PossessorOfAPreciousSoul2 extends Quest
 						htmltext = "31747-02.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

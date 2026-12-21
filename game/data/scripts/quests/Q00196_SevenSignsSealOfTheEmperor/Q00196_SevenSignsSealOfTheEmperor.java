@@ -34,6 +34,8 @@ import quests.Q00195_SevenSignsSecretRitualOfThePriests.Q00195_SevenSignsSecretR
  */
 public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 {
+	private static final String DESPAWN = "DESPAWN";
+
 	// NPCs
 	private static final int IASON_HEINE = 30969;
 	private static final int MERCHANT_OF_MAMMON = 32584;
@@ -61,7 +63,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == MERCHANT_OF_MAMMON) && "DESPAWN".equals(event))
+		if ((npc.getId() == MERCHANT_OF_MAMMON) && DESPAWN.equals(event))
 		{
 			isBusy = false;
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THE_ANCIENT_PROMISE_TO_THE_EMPEROR_HAS_BEEN_FULFILLED));
@@ -78,9 +80,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30969-02.htm":
-			case "30969-03.htm":
-			case "30969-04.htm":
+			case "30969-02.htm", "30969-03.htm", "30969-04.htm":
 			{
 				htmltext = event;
 				break;
@@ -102,7 +102,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 						final Npc merchant = addSpawn(MERCHANT_OF_MAMMON, 109743, 219975, -3512, 0, false, 0, false);
 						merchant.broadcastPacket(new NpcSay(merchant.getObjectId(), ChatType.NPC_GENERAL, merchant.getId(), NpcStringId.WHO_DARES_SUMMON_THE_MERCHANT_OF_MAMMON));
 						htmltext = "30969-06.html";
-						startQuestTimer("DESPAWN", 120000, merchant, null);
+						startQuestTimer(DESPAWN, 120000, merchant, null);
 					}
 					else
 					{
@@ -128,9 +128,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32584-02.html":
-			case "32584-03.html":
-			case "32584-04.html":
+			case "32584-02.html", "32584-03.html", "32584-04.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -144,16 +142,13 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				{
 					qs.setCond(2, true);
 					htmltext = event;
-					cancelQuestTimers("DESPAWN");
+					cancelQuestTimers(DESPAWN);
 					npc.deleteMe();
 					isBusy = false;
 				}
 				break;
 			}
-			case "32586-02.html":
-			case "32586-03.html":
-			case "32586-04.html":
-			case "32586-06.html":
+			case "32586-02.html", "32586-03.html", "32586-04.html", "32586-06.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -174,9 +169,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32586-11.html":
-			case "32586-12.html":
-			case "32586-13.html":
+			case "32586-11.html", "32586-12.html", "32586-13.html":
 			{
 				if (qs.isCond(4) && (getQuestItemsCount(player, SEAL_OF_BINDING) >= 4))
 				{
@@ -218,6 +211,10 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 					giveItems(player, COURT_MAGICIANS_MAGIC_STAFF, 1);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -271,8 +268,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 								htmltext = "30969-10.html";
 								break;
 							}
-							case 3:
-							case 4:
+							case 3, 4:
 							{
 								htmltext = "30969-11.html";
 								break;
@@ -285,6 +281,10 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 							case 6:
 							{
 								htmltext = "30969-15.html";
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -343,6 +343,10 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 								htmltext = "32586-15.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -363,7 +367,15 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

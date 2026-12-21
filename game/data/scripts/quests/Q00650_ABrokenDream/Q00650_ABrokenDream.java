@@ -82,8 +82,7 @@ public class Q00650_ABrokenDream extends Quest
 				}
 				break;
 			}
-			case "32054-07.html":
-			case "32054-08.html":
+			case "32054-07.html", "32054-08.html":
 			{
 				if (qs.isStarted())
 				{
@@ -98,6 +97,10 @@ public class Q00650_ABrokenDream extends Quest
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -127,6 +130,10 @@ public class Q00650_ABrokenDream extends Quest
 			case State.STARTED:
 			{
 				htmltext = hasQuestItems(player, REMNANTS_OF_OLD_DWARVES_DREAMS) ? "32054-05.html" : "32054-06.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

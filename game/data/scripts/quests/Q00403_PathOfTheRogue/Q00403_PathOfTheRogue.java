@@ -141,9 +141,7 @@ public class Q00403_PathOfTheRogue extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30425-02.html":
-			case "30425-03.html":
-			case "30425-04.html":
+			case "30425-02.html", "30425-03.html", "30425-04.html":
 			{
 				htmltext = event;
 				break;
@@ -164,6 +162,10 @@ public class Q00403_PathOfTheRogue extends Quest
 					qs.setCond(2, true);
 				}
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -205,6 +207,10 @@ public class Q00403_PathOfTheRogue extends Quest
 					{
 						npc.setScriptValue(2);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -357,6 +363,10 @@ public class Q00403_PathOfTheRogue extends Quest
 					{
 						htmltext = "30425-08.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

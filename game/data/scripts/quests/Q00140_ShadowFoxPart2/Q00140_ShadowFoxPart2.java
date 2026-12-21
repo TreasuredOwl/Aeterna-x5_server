@@ -79,13 +79,7 @@ public class Q00140_ShadowFoxPart2 extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "30895-05.html":
-			case "30895-06.html":
-			case "30912-03.html":
-			case "30912-04.html":
-			case "30912-05.html":
-			case "30912-08.html":
-			case "30895-10.html":
+			case "30895-05.html", "30895-06.html", "30912-03.html", "30912-04.html", "30912-05.html", "30912-08.html", "30895-10.html":
 			{
 				break;
 			}
@@ -178,7 +172,21 @@ public class Q00140_ShadowFoxPart2 extends Quest
 					case State.CREATED:
 					{
 						final QuestState qst = player.getQuestState(Q00139_ShadowFoxPart1.class.getSimpleName());
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? ((qst != null) && qst.isCompleted()) ? "30895-01.htm" : "30895-00.htm" : "30895-02.htm";
+						if ((player.getLevel() >= MIN_LEVEL))
+						{
+							if (((qst != null) && qst.isCompleted()))
+							{
+								htmltext = "30895-01.htm";
+							}
+							else
+							{
+								htmltext = "30895-00.htm";
+							}
+						}
+						else
+						{
+							htmltext = "30895-02.htm";
+						}
 						break;
 					}
 					case State.STARTED:
@@ -190,8 +198,7 @@ public class Q00140_ShadowFoxPart2 extends Quest
 								htmltext = "30895-04.html";
 								break;
 							}
-							case 2:
-							case 3:
+							case 2, 3:
 							{
 								htmltext = "30895-08.html";
 								break;
@@ -210,12 +217,20 @@ public class Q00140_ShadowFoxPart2 extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -247,8 +262,16 @@ public class Q00140_ShadowFoxPart2 extends Quest
 							htmltext = "30912-15.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -76,6 +76,10 @@ public class Q00267_WrathOfVerdure extends Quest
 					htmltext = event;
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return htmltext;
@@ -101,7 +105,21 @@ public class Q00267_WrathOfVerdure extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() == Race.ELF) ? (player.getLevel() >= MIN_LEVEL) ? "31853-03.htm" : "31853-02.htm" : "31853-01.htm";
+				if ((player.getRace() == Race.ELF))
+				{
+					if ((player.getLevel() >= MIN_LEVEL))
+					{
+						htmltext = "31853-03.htm";
+					}
+					else
+					{
+						htmltext = "31853-02.htm";
+					}
+				}
+				else
+				{
+					htmltext = "31853-01.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -121,6 +139,10 @@ public class Q00267_WrathOfVerdure extends Quest
 				{
 					htmltext = "31853-05.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

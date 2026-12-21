@@ -249,7 +249,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		addKillId(EKIMUS);
 		addKillId(18711);
 		
-		tumorRespawnTime = 180 * 1000;
+		tumorRespawnTime = 180 * 1000L;
 	}
 	
 	private void teleportPlayer(Player player, int[] coords, int instanceId)
@@ -416,16 +416,15 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		world.hounds.add(addSpawn(HOUND, -179224, 209624, -15504, 16384, false, 0, false, world.getInstanceId()));
 		world.hounds.add(addSpawn(HOUND, -179880, 209464, -15504, 16384, false, 0, false, world.getInstanceId()));
 		world.startTime = System.currentTimeMillis();
-		world.timerTask = ThreadPool.scheduleAtFixedRate(new TimerTask(world), 298 * 1000, 5 * 60 * 1000);
+		world.timerTask = ThreadPool.scheduleAtFixedRate(new TimerTask(world), 298 * 1000L, (5 * 60L) * 1000);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HIAWorld)
+		if (tmpworld instanceof HIAWorld world)
 		{
-			final HIAWorld world = (HIAWorld) tmpworld;
 			
 			if (event.startsWith("warpechmus"))
 			{
@@ -499,18 +498,13 @@ public class HeartInfinityAttack extends AbstractNpcAI
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIAWorld)
+		if ((tmpworld instanceof HIAWorld world) && (npc.getId() == 18668))
 		{
-			final HIAWorld world = (HIAWorld) tmpworld;
-			
-			if (npc.getId() == 18668)
+			for (int i = 0; i < getRandom(1, 4); i++)
 			{
-				for (int i = 0; i < getRandom(1, 4); i++)
-				{
-					addSpawn(MONSTERS[getRandom(MONSTERS.length)], npc.getLocation(), world.getInstanceId());
-				}
-				npc.doDie(npc);
+				addSpawn(MONSTERS[getRandom(MONSTERS.length)], npc.getLocation(), world.getInstanceId());
 			}
+			npc.doDie(npc);
 		}
 	}
 	
@@ -518,9 +512,8 @@ public class HeartInfinityAttack extends AbstractNpcAI
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIAWorld)
+		if (tmpworld instanceof HIAWorld world)
 		{
-			final HIAWorld world = (HIAWorld) tmpworld;
 			if (!world.isBossAttacked)
 			{
 				world.isBossAttacked = true;
@@ -571,13 +564,12 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIAWorld)
+		if (tmpworld instanceof HIAWorld world)
 		{
-			final HIAWorld world = (HIAWorld) tmpworld;
 			if (npc.getId() == ALIVETUMOR)
 			{
 				world.addTumorCount(1);
-				handleEkimusStats(world);
+				handleEkimusStats();
 			}
 			
 			if (npc.getId() == DEADTUMOR)
@@ -592,9 +584,8 @@ public class HeartInfinityAttack extends AbstractNpcAI
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HIAWorld)
+		if (tmpworld instanceof HIAWorld world)
 		{
-			final HIAWorld world = (HIAWorld) tmpworld;
 			final Location loc = npc.getLocation();
 			if (npc.getId() == ALIVETUMOR)
 			{
@@ -603,8 +594,8 @@ public class HeartInfinityAttack extends AbstractNpcAI
 				npc.deleteMe();
 				world.deadTumor = addSpawn(DEADTUMOR, loc, world.getInstanceId());
 				world.deadTumors.add(world.deadTumor);
-				ThreadPool.schedule(new TumorRevival(world.deadTumor, world), tumorRespawnTime);
-				ThreadPool.schedule(new RegenerationCoffinSpawn(world.deadTumor, world), 20000);
+				ThreadPool.schedule(new TumorRevival(world), tumorRespawnTime);
+				ThreadPool.schedule(new RegenerationCoffinSpawn(world), 20000);
 				if (world.tumorCount < 1)
 				{
 					houndBlocked = true;
@@ -618,7 +609,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 				{
 					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_THAT_HAS_PROVIDED_ENERGY_N_TO_EKIMUS_IS_DESTROYED, 2, 8000));
 				}
-				handleEkimusStats(world);
+				handleEkimusStats();
 			}
 			
 			if (npc.getId() == EKIMUS)
@@ -640,7 +631,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		private final Npc _deadTumor;
 		private final HIAWorld _world;
 		
-		public TumorRevival(Npc deadTumor, HIAWorld world)
+		public TumorRevival(HIAWorld world)
 		{
 			_deadTumor = world.deadTumor;
 			_world = world;
@@ -693,7 +684,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 						else
 						{
 							inst.setDuration(5 * 60000);
-							inst.setEmptyDestroyTime(5 * 60000);
+							inst.setEmptyDestroyTime(5 * 60000L);
 						}
 					}
 				}
@@ -726,7 +717,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		{
 			broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_BEEN_COMPLETELY_RESURRECTED_N_AND_STARTED_TO_ENERGIZE_EKIMUS_AGAIN, 2, 8000));
 		}
-		handleEkimusStats(world);
+		handleEkimusStats();
 	}
 	
 	private class RegenerationCoffinSpawn implements Runnable
@@ -734,7 +725,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		private final Npc _deadTumor;
 		private final HIAWorld _world;
 		
-		public RegenerationCoffinSpawn(Npc deadTumor, HIAWorld world)
+		public RegenerationCoffinSpawn(HIAWorld world)
 		{
 			_deadTumor = world.deadTumor;
 			_world = world;
@@ -755,16 +746,9 @@ public class HeartInfinityAttack extends AbstractNpcAI
 		}
 	}
 	
-	private void handleEkimusStats(HIAWorld world)
+	private void handleEkimusStats()
 	{
 		// TODO FIXME
-		// double[] a = getStatMultiplier(world);
-		// world.ekimus.removeStatsOwner(this);
-		// world.ekimus.addStatFunc(new FuncGet(Stats.POWER_ATTACK, 0x30, this, world.ekimus.getTemplate().getBasePAtk() * 3));
-		// world.ekimus.addStatFunc(new FuncGet(Stats.MAGIC_ATTACK, 0x30, this, world.ekimus.getTemplate().getBaseMAtk() * 10));
-		// world.ekimus.addStatFunc(new FuncGet(Stats.POWER_DEFENCE, 0x30, this, world.ekimus.getTemplate().getBasePDef() * a[1]));
-		// world.ekimus.addStatFunc(new FuncGet(Stats.MAGIC_DEFENCE, 0x30, this, world.ekimus.getTemplate().getBaseMDef() * a[0]));
-		// world.ekimus.addStatFunc(new FuncGet(Stats.REGENERATE_HP_RATE, 0x30, this, world.ekimus.getTemplate().getBaseHpReg() * a[2]));
 	}
 	
 	@SuppressWarnings("unused")
@@ -822,6 +806,10 @@ public class HeartInfinityAttack extends AbstractNpcAI
 				a[2] = 0.25;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return a;
 	}
@@ -859,7 +847,7 @@ public class HeartInfinityAttack extends AbstractNpcAI
 			else
 			{
 				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(5 * 60000);
+				inst.setEmptyDestroyTime(5 * 60000L);
 			}
 		}
 	}

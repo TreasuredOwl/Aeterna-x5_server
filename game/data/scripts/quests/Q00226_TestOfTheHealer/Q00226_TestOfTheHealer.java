@@ -245,6 +245,10 @@ public class Q00226_TestOfTheHealer extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -301,6 +305,10 @@ public class Q00226_TestOfTheHealer extends Quest
 						qs.setCond(3, true);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -485,6 +493,10 @@ public class Q00226_TestOfTheHealer extends Quest
 							htmltext = "30659-05.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -660,14 +672,15 @@ public class Q00226_TestOfTheHealer extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == PRIEST_BANDELLOS))
 		{
-			if (npc.getId() == PRIEST_BANDELLOS)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

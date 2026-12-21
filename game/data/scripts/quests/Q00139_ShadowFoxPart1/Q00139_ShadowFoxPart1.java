@@ -117,13 +117,7 @@ public class Q00139_ShadowFoxPart1 extends Quest
 				qs.exitQuest(false, true);
 				break;
 			}
-			case "30896-06.html":
-			case "30896-07.html":
-			case "30896-08.html":
-			case "30896-09.html":
-			case "30896-10.html":
-			case "30896-12.html":
-			case "30896-18.html":
+			case "30896-06.html", "30896-07.html", "30896-08.html", "30896-09.html", "30896-10.html", "30896-12.html", "30896-18.html":
 			{
 				break;
 			}
@@ -178,7 +172,25 @@ public class Q00139_ShadowFoxPart1 extends Quest
 					}
 					case 2:
 					{
-						htmltext = qs.isSet("talk") ? "30896-18.html" : ((getQuestItemsCount(player, FRAGMENT) >= 10) && (getQuestItemsCount(player, CHEST) >= 1)) ? "30896-15.html" : "30896-14.html";
+						if (qs.isSet("talk"))
+						{
+							htmltext = "30896-18.html";
+						}
+						else
+						{
+							if (((getQuestItemsCount(player, FRAGMENT) >= 10) && (getQuestItemsCount(player, CHEST) >= 1)))
+							{
+								htmltext = "30896-15.html";
+							}
+							else
+							{
+								htmltext = "30896-14.html";
+							}
+						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -187,6 +199,10 @@ public class Q00139_ShadowFoxPart1 extends Quest
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

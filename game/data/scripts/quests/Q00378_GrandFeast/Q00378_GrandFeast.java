@@ -27,6 +27,9 @@ import com.l2journey.gameserver.model.quest.QuestState;
  */
 public class Q00378_GrandFeast extends Quest
 {
+	private static final String HTML_N_30594_17 = "30594-17.html";
+	private static final String HTML_N_30594_08 = "30594-08.html";
+
 	// NPC
 	private static final int RANSPO = 30594;
 	// Items
@@ -87,7 +90,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = HTML_N_30594_08;
 				}
 				break;
 			}
@@ -103,7 +106,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = HTML_N_30594_08;
 				}
 				break;
 			}
@@ -119,12 +122,11 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = HTML_N_30594_08;
 				}
 				break;
 			}
-			case "30594-09.html":
-			case "30594-18.html":
+			case "30594-09.html", "30594-18.html":
 			{
 				htmltext = event;
 				break;
@@ -139,7 +141,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-08.html";
+					htmltext = HTML_N_30594_08;
 				}
 				break;
 			}
@@ -155,7 +157,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = HTML_N_30594_17;
 				}
 				break;
 			}
@@ -171,7 +173,7 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = HTML_N_30594_17;
 				}
 				break;
 			}
@@ -187,8 +189,12 @@ public class Q00378_GrandFeast extends Quest
 				}
 				else
 				{
-					htmltext = "30594-17.html";
+					htmltext = HTML_N_30594_17;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -294,6 +300,10 @@ public class Q00378_GrandFeast extends Quest
 								adena = 2200;
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						giveItems(player, item, quantity);
 						giveAdena(player, adena, true);
@@ -304,6 +314,10 @@ public class Q00378_GrandFeast extends Quest
 					{
 						htmltext = "30594-19.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

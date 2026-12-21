@@ -84,8 +84,7 @@ public class Q00183_RelicExploration extends Quest
 				}
 				break;
 			}
-			case "30673-02.html":
-			case "30673-03.html":
+			case "30673-02.html", "30673-03.html":
 			{
 				if (qs.isMemoState(1))
 				{
@@ -139,6 +138,10 @@ public class Q00183_RelicExploration extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -182,6 +185,10 @@ public class Q00183_RelicExploration extends Quest
 					{
 						htmltext = "30673-05.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

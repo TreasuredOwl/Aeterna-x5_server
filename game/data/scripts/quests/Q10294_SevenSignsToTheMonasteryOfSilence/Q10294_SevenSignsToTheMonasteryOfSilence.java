@@ -31,6 +31,13 @@ import quests.Q10293_SevenSignsForbiddenBookOfTheElmoreAdenKingdom.Q10293_SevenS
  */
 public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 {
+	private static final String HTML_N_32821_02 = "32821-02.html";
+	private static final String HTML_N_32821_03 = "32821-03.html";
+	private static final String GOOD1 = "good1";
+	private static final String GOOD2 = "good2";
+	private static final String GOOD3 = "good3";
+	private static final String GOOD4 = "good4";
+	
 	// NPCs
 	private static final int ELCADIA = 32784;
 	private static final int ELCADIA_INSTANCE = 32787;
@@ -103,8 +110,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32784-03.htm":
-			case "32784-04.htm":
+			case "32784-03.htm", "32784-04.htm":
 			{
 				htmltext = event;
 				break;
@@ -132,40 +138,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 				}
 				break;
 			}
-			case "32792-04.html":
-			case "32792-05.html":
-			case "32792-06.html":
-			case "32803-02.html":
-			case "32803-03.html":
-			case "32822-02.html":
-			case "32804-02.html":
-			case "32804-04.html":
-			case "32804-06.html":
-			case "32804-07.html":
-			case "32804-08.html":
-			case "32804-09.html":
-			case "32804-10.html":
-			case "32805-02.html":
-			case "32805-04.html":
-			case "32805-06.html":
-			case "32805-07.html":
-			case "32805-08.html":
-			case "32805-09.html":
-			case "32805-10.html":
-			case "32806-02.html":
-			case "32806-04.html":
-			case "32806-06.html":
-			case "32806-07.html":
-			case "32806-08.html":
-			case "32806-09.html":
-			case "32806-10.html":
-			case "32807-02.html":
-			case "32807-04.html":
-			case "32807-06.html":
-			case "32807-07.html":
-			case "32807-08.html":
-			case "32807-09.html":
-			case "32807-10.html":
+			case "32792-04.html", "32792-05.html", "32792-06.html", "32803-02.html", "32803-03.html", "32822-02.html", "32804-02.html", "32804-04.html", "32804-06.html", "32804-07.html", "32804-08.html", "32804-09.html", "32804-10.html", "32805-02.html", "32805-04.html", "32805-06.html", "32805-07.html", "32805-08.html", "32805-09.html", "32805-10.html", "32806-02.html", "32806-04.html", "32806-06.html", "32806-07.html", "32806-08.html", "32806-09.html", "32806-10.html", "32807-02.html", "32807-04.html", "32807-06.html", "32807-07.html", "32807-08.html", "32807-09.html", "32807-10.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -177,10 +150,10 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					qs.unset("good1");
-					qs.unset("good2");
-					qs.unset("good3");
-					qs.unset("good4");
+					qs.unset(GOOD1);
+					qs.unset(GOOD2);
+					qs.unset(GOOD3);
+					qs.unset(GOOD4);
 					addExpAndSp(player, 25000000, 2500000);
 					qs.exitQuest(false, true);
 					htmltext = event;
@@ -208,10 +181,10 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "RIGHT_BOOK1":
 			{
-				qs.set("good1", "1");
+				qs.set(GOOD1, "1");
 				npc.setDisplayEffect(1);
 				startQuestTimer("SPAWN_MOBS", 22000, npc, player);
-				htmltext = "32821-02.html";
+				htmltext = HTML_N_32821_02;
 				if (hasCheckedAllRightBooks(qs))
 				{
 					playMovie(player, Movie.SSQ2_HOLY_BURIAL_GROUND_CLOSING);
@@ -220,11 +193,11 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "RIGHT_BOOK2":
 			{
-				qs.set("good2", "1");
+				qs.set(GOOD2, "1");
 				npc.setDisplayEffect(1);
 				npc.setTarget(player);
 				npc.doCast(VAMPIRIC_RAGE.getSkill());
-				htmltext = "32821-02.html";
+				htmltext = HTML_N_32821_02;
 				if (hasCheckedAllRightBooks(qs))
 				{
 					playMovie(player, Movie.SSQ2_HOLY_BURIAL_GROUND_CLOSING);
@@ -233,12 +206,12 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "RIGHT_BOOK3":
 			{
-				qs.set("good3", "1");
+				qs.set(GOOD3, "1");
 				npc.setDisplayEffect(1);
 				final Npc jude = addSpawn(JUDE_VAN_ETINA, 85783, -253471, -8320, 65, false, 0, false, player.getInstanceId());
 				jude.setTarget(player);
 				jude.doCast(RESIST_HOLY.getSkill());
-				htmltext = "32821-02.html";
+				htmltext = HTML_N_32821_02;
 				if (hasCheckedAllRightBooks(qs))
 				{
 					playMovie(player, Movie.SSQ2_HOLY_BURIAL_GROUND_CLOSING);
@@ -247,12 +220,12 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "RIGHT_BOOK4":
 			{
-				qs.set("good4", "1");
+				qs.set(GOOD4, "1");
 				npc.setDisplayEffect(1);
 				final Npc solina = addSpawn(SOLINAS_EVIL_THOUGHTS, 85793, -247581, -8320, 0, false, 0, false, player.getInstanceId());
 				solina.setTarget(player);
 				solina.doCast(RESIST_HOLY.getSkill());
-				htmltext = "32821-02.html";
+				htmltext = HTML_N_32821_02;
 				if (hasCheckedAllRightBooks(qs))
 				{
 					playMovie(player, Movie.SSQ2_HOLY_BURIAL_GROUND_CLOSING);
@@ -261,22 +234,22 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case "DONE1":
 			{
-				htmltext = (qs.getInt("good1") == 1) ? "32804-05.html" : "32804-03.html";
+				htmltext = (qs.getInt(GOOD1) == 1) ? "32804-05.html" : "32804-03.html";
 				break;
 			}
 			case "DONE2":
 			{
-				htmltext = (qs.getInt("good2") == 1) ? "32805-05.html" : "32805-03.html";
+				htmltext = (qs.getInt(GOOD2) == 1) ? "32805-05.html" : "32805-03.html";
 				break;
 			}
 			case "DONE3":
 			{
-				htmltext = (qs.getInt("good3") == 1) ? "32806-05.html" : "32806-03.html";
+				htmltext = (qs.getInt(GOOD3) == 1) ? "32806-05.html" : "32806-03.html";
 				break;
 			}
 			case "DONE4":
 			{
-				htmltext = (qs.getInt("good4") == 1) ? "32807-05.html" : "32807-03.html";
+				htmltext = (qs.getInt(GOOD4) == 1) ? "32807-05.html" : "32807-03.html";
 				break;
 			}
 			case "SPAWN_MOBS":
@@ -285,6 +258,10 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 				addSpawn(GUIDE_SOLINA, 88655, -250591, -8320, 144, false, 0, false, player.getInstanceId());
 				addSpawn(SOLINA_LAY_BROTHER, 88655, -250591, -8320, 144, false, 0, false, player.getInstanceId());
 				addSpawn(SOLINA_LAY_BROTHER, 88655, -250591, -8320, 144, false, 0, false, player.getInstanceId());
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -340,6 +317,10 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 						htmltext = player.isSubClassActive() ? "32792-09.html" : "32792-07.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -365,6 +346,11 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case ODD_GLOBE:
 			{
+				if (qs.isCompleted())
+				{
+					break;
+				}
+				
 				if (qs.getCond() < 3)
 				{
 					htmltext = "32815-01.html";
@@ -383,18 +369,7 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 				}
 				break;
 			}
-			case READING_DESK2:
-			case READING_DESK3:
-			case READING_DESK4:
-			case READING_DESK6:
-			case READING_DESK7:
-			case READING_DESK8:
-			case READING_DESK10:
-			case READING_DESK11:
-			case READING_DESK12:
-			case READING_DESK14:
-			case READING_DESK15:
-			case READING_DESK16:
+			case READING_DESK2, READING_DESK3, READING_DESK4, READING_DESK6, READING_DESK7, READING_DESK8, READING_DESK10, READING_DESK11, READING_DESK12, READING_DESK14, READING_DESK15, READING_DESK16:
 			{
 				if (qs.isCond(2))
 				{
@@ -404,35 +379,34 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 			}
 			case READING_DESK1:
 			{
-				htmltext = (qs.getInt("good1") == 1) ? "32821-03.html" : "32821-01.html";
+				htmltext = (qs.getInt(GOOD1) == 1) ? HTML_N_32821_03 : "32821-01.html";
 				break;
 			}
 			case READING_DESK5:
 			{
-				htmltext = (qs.getInt("good2") == 1) ? "32821-03.html" : "32825-01.html";
+				htmltext = (qs.getInt(GOOD2) == 1) ? HTML_N_32821_03 : "32825-01.html";
 				break;
 			}
 			case READING_DESK9:
 			{
-				htmltext = (qs.getInt("good3") == 1) ? "32821-03.html" : "32829-01.html";
+				htmltext = (qs.getInt(GOOD3) == 1) ? HTML_N_32821_03 : "32829-01.html";
 				break;
 			}
 			case READING_DESK13:
 			{
-				htmltext = (qs.getInt("good4") == 1) ? "32821-03.html" : "32833-01.html";
+				htmltext = (qs.getInt(GOOD4) == 1) ? HTML_N_32821_03 : "32833-01.html";
 				break;
 			}
-			case SOLINAS_EVIL_THOUGHTS:
-			case JUDE_VAN_ETINA:
-			case RELIC_WATCHER1:
-			case RELIC_WATCHER2:
-			case RELIC_WATCHER3:
-			case RELIC_WATCHER4:
+			case SOLINAS_EVIL_THOUGHTS, JUDE_VAN_ETINA, RELIC_WATCHER1, RELIC_WATCHER2, RELIC_WATCHER3, RELIC_WATCHER4:
 			{
 				if (qs.isCond(2))
 				{
 					htmltext = npc.getId() + "-01.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -441,6 +415,6 @@ public class Q10294_SevenSignsToTheMonasteryOfSilence extends Quest
 	
 	private boolean hasCheckedAllRightBooks(QuestState qs)
 	{
-		return (qs.getInt("good1") == 1) && (qs.getInt("good2") == 1) && (qs.getInt("good3") == 1) && (qs.getInt("good4") == 1);
+		return (qs.getInt(GOOD1) == 1) && (qs.getInt(GOOD2) == 1) && (qs.getInt(GOOD3) == 1) && (qs.getInt(GOOD4) == 1);
 	}
 }

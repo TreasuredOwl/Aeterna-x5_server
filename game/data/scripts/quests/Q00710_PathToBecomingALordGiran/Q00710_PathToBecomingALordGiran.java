@@ -65,11 +65,7 @@ public class Q00710_PathToBecomingALordGiran extends Quest
 		addStartNpc(SAUL);
 		addKillId(MOBS);
 		addTalkId(SAUL, GESTO, FELTON, CARGO_BOX);
-		_questItemIds = new int[]
-		{
-			FREIGHT_CHESTS_SEAL,
-			GESTOS_BOX
-		};
+		registerQuestItems(FREIGHT_CHESTS_SEAL, GESTOS_BOX);
 	}
 	
 	@Override
@@ -108,6 +104,10 @@ public class Q00710_PathToBecomingALordGiran extends Quest
 					npc.broadcastPacket(packet);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -240,6 +240,10 @@ public class Q00710_PathToBecomingALordGiran extends Quest
 				{
 					htmltext = "32243-02.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

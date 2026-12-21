@@ -41,6 +41,9 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00227_TestOfTheReformer extends Quest
 {
+	private static final String DESPAWN = "DESPAWN";
+	private static final String SPAWNED_KEY = "SPAWNED";
+
 	// NPCs
 	private static final int PRIESTESS_PUPINA = 30118;
 	private static final int PREACHER_SLA = 30666;
@@ -116,12 +119,12 @@ public class Q00227_TestOfTheReformer extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
+		if (DESPAWN.equals(event))
 		{
-			final int SPAWNED = npc.getVariables().getInt("SPAWNED", 0);
+			final int SPAWNED = npc.getVariables().getInt(SPAWNED_KEY, 0);
 			if (SPAWNED < 60)
 			{
-				npc.getVariables().set("SPAWNED", SPAWNED + 1);
+				npc.getVariables().set(SPAWNED_KEY, SPAWNED + 1);
 			}
 			else
 			{
@@ -173,11 +176,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				}
 				break;
 			}
-			case "30666-02.html":
-			case "30666-03.html":
-			case "30669-02.html":
-			case "30669-05.html":
-			case "30670-02.html":
+			case "30666-02.html", "30666-03.html", "30669-02.html", "30669-05.html", "30670-02.html":
 			{
 				htmltext = event;
 				break;
@@ -215,6 +214,10 @@ public class Q00227_TestOfTheReformer extends Quest
 					lizard.getAI().setIntention(Intention.ATTACK, pilgrim);
 				}
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -255,6 +258,10 @@ public class Q00227_TestOfTheReformer extends Quest
 					{
 						npc.setScriptValue(attacker.getObjectId());
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -407,6 +414,10 @@ public class Q00227_TestOfTheReformer extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 	}
@@ -503,17 +514,14 @@ public class Q00227_TestOfTheReformer extends Quest
 							htmltext = "30666-06a.html";
 						}
 					}
-					else if (memoState == 18)
+					else if ((memoState == 18) && (hasQuestItems(player, KATARIS_LETTER, KAKANS_LETTER, NYAKURIS_LETTER, RAMUSS_LETTER)))
 					{
-						if (hasQuestItems(player, KATARIS_LETTER, KAKANS_LETTER, NYAKURIS_LETTER, RAMUSS_LETTER))
-						{
-							giveAdena(player, 226528, true);
-							giveItems(player, MARK_OF_REFORMER, 1);
-							addExpAndSp(player, 1252844, 85972);
-							qs.exitQuest(false, true);
-							player.sendPacket(new SocialAction(player.getObjectId(), 3));
-							htmltext = "30666-07.html";
-						}
+						giveAdena(player, 226528, true);
+						giveItems(player, MARK_OF_REFORMER, 1);
+						addExpAndSp(player, 1252844, 85972);
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "30666-07.html";
 					}
 					break;
 				}
@@ -534,21 +542,18 @@ public class Q00227_TestOfTheReformer extends Quest
 					{
 						htmltext = "30667-02.html";
 					}
-					else if (memoState == 17)
+					else if ((memoState == 17) && (hasQuestItems(player, UNDEAD_LIST)))
 					{
-						if (hasQuestItems(player, UNDEAD_LIST))
-						{
-							takeItems(player, UNDEAD_LIST, 1);
-							giveItems(player, RAMUSS_LETTER, 1);
-							takeItems(player, BONE_FRAGMENT4, 1);
-							takeItems(player, BONE_FRAGMENT5, 1);
-							takeItems(player, BONE_FRAGMENT6, 1);
-							takeItems(player, BONE_FRAGMENT7, 1);
-							takeItems(player, BONE_FRAGMENT8, 1);
-							qs.setMemoState(18);
-							qs.setCond(20, true);
-							htmltext = "30667-03.html";
-						}
+						takeItems(player, UNDEAD_LIST, 1);
+						giveItems(player, RAMUSS_LETTER, 1);
+						takeItems(player, BONE_FRAGMENT4, 1);
+						takeItems(player, BONE_FRAGMENT5, 1);
+						takeItems(player, BONE_FRAGMENT6, 1);
+						takeItems(player, BONE_FRAGMENT7, 1);
+						takeItems(player, BONE_FRAGMENT8, 1);
+						qs.setMemoState(18);
+						qs.setCond(20, true);
+						htmltext = "30667-03.html";
 					}
 					break;
 				}
@@ -607,16 +612,13 @@ public class Q00227_TestOfTheReformer extends Quest
 							htmltext = "30669-01.html";
 						}
 					}
-					else if (memoState == 12)
+					else if ((memoState == 12) && (hasQuestItems(player, GREETINGS) && !hasQuestItems(player, KAKANS_LETTER)))
 					{
-						if (hasQuestItems(player, GREETINGS) && !hasQuestItems(player, KAKANS_LETTER))
-						{
-							takeItems(player, GREETINGS, 1);
-							giveItems(player, KAKANS_LETTER, 1);
-							qs.setMemoState(13);
-							qs.setCond(14, true);
-							htmltext = "30669-04.html";
-						}
+						takeItems(player, GREETINGS, 1);
+						giveItems(player, KAKANS_LETTER, 1);
+						qs.setMemoState(13);
+						qs.setCond(14, true);
+						htmltext = "30669-04.html";
 					}
 					break;
 				}
@@ -629,16 +631,13 @@ public class Q00227_TestOfTheReformer extends Quest
 							htmltext = "30670-01.html";
 						}
 					}
-					else if (memoState == 14)
+					else if ((memoState == 14) && (hasQuestItems(player, LETTER_GREETINGS1) && !hasQuestItems(player, NYAKURIS_LETTER)))
 					{
-						if (hasQuestItems(player, LETTER_GREETINGS1) && !hasQuestItems(player, NYAKURIS_LETTER))
-						{
-							giveItems(player, NYAKURIS_LETTER, 1);
-							takeItems(player, LETTER_GREETINGS1, 1);
-							qs.setMemoState(15);
-							qs.setCond(17, true);
-							htmltext = "30670-04.html";
-						}
+						giveItems(player, NYAKURIS_LETTER, 1);
+						takeItems(player, LETTER_GREETINGS1, 1);
+						qs.setMemoState(15);
+						qs.setCond(17, true);
+						htmltext = "30670-04.html";
 					}
 					break;
 				}
@@ -652,14 +651,15 @@ public class Q00227_TestOfTheReformer extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == PRIESTESS_PUPINA))
 		{
-			if (npc.getId() == PRIESTESS_PUPINA)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}
@@ -669,21 +669,22 @@ public class Q00227_TestOfTheReformer extends Quest
 	{
 		switch (npc.getId())
 		{
-			case OL_MAHUM_INSPECTOR:
-			case CRIMSON_WEREWOLF:
-			case KRUDEL_LIZARDMAN:
-			case OL_MAHUM_PILGRIM:
+			case OL_MAHUM_INSPECTOR, CRIMSON_WEREWOLF, KRUDEL_LIZARDMAN, OL_MAHUM_PILGRIM:
 			{
-				startQuestTimer("DESPAWN", 5000, npc, null, true);
-				npc.getVariables().set("SPAWNED", 0);
+				startQuestTimer(DESPAWN, 5000, npc, null, true);
+				npc.getVariables().set(SPAWNED_KEY, 0);
 				break;
 			}
 			case OL_MAHUM_BETRAYER:
 			{
-				startQuestTimer("DESPAWN", 5000, npc, null, true);
+				startQuestTimer(DESPAWN, 5000, npc, null, true);
 				npc.setRunning();
 				npc.getAI().setIntention(Intention.MOVE_TO, MOVE_TO);
-				npc.getVariables().set("SPAWNED", 0);
+				npc.getVariables().set(SPAWNED_KEY, 0);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

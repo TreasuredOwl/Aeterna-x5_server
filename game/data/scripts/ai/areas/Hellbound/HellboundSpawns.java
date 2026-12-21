@@ -63,7 +63,7 @@ public class HellboundSpawns implements IXmlReader
 		_spawns.clear();
 		_spawnLevels.clear();
 		parseDatapackFile("data/scripts/ai/areas/Hellbound/hellboundSpawns.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _spawns.size() + " Hellbound spawns.");
+		LOGGER.info(() -> getClass().getSimpleName() + ": Loaded " + _spawns.size() + " Hellbound spawns.");
 	}
 	
 	@Override
@@ -128,6 +128,10 @@ public class HellboundSpawns implements IXmlReader
 					{
 						minLevel = parseInteger(attrs, "min", 1);
 						maxLevel = parseInteger(attrs, "max", 100);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}

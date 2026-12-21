@@ -132,11 +132,7 @@ public class Q00171_ActsOfEvil extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30207-01a.html":
-			case "30437-02.html":
-			case "30437-03.html":
-			case "30617-03.html":
-			case "30617-04.html":
+			case "30207-01a.html", "30437-02.html", "30437-03.html", "30617-03.html", "30617-04.html":
 			{
 				htmltext = event;
 				break;
@@ -151,6 +147,10 @@ public class Q00171_ActsOfEvil extends Quest
 				htmltext = event;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -163,8 +163,7 @@ public class Q00171_ActsOfEvil extends Quest
 		{
 			switch (npc.getId())
 			{
-				case TUMRAN_BUGBEAR:
-				case TUMRAN_BUGBEAR_WARRIOR:
+				case TUMRAN_BUGBEAR, TUMRAN_BUGBEAR_WARRIOR:
 				{
 					if (qs.isMemoState(5))
 					{
@@ -189,13 +188,10 @@ public class Q00171_ActsOfEvil extends Quest
 								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
-						else if (hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2, RANGERS_REPORT3) && !hasQuestItems(killer, RANGERS_REPORT4))
+						else if ((hasQuestItems(killer, RANGERS_REPORT1, RANGERS_REPORT2, RANGERS_REPORT3) && !hasQuestItems(killer, RANGERS_REPORT4)) && (getRandom(100) <= 19))
 						{
-							if (getRandom(100) <= 19)
-							{
-								giveItems(killer, RANGERS_REPORT4, 1);
-								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-							}
+							giveItems(killer, RANGERS_REPORT4, 1);
+							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
 					break;
@@ -341,6 +337,10 @@ public class Q00171_ActsOfEvil extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 	}
@@ -378,8 +378,7 @@ public class Q00171_ActsOfEvil extends Quest
 							htmltext = "30381-04.html";
 							break;
 						}
-						case 2:
-						case 3:
+						case 2, 3:
 						{
 							htmltext = "30381-05.html";
 							break;
@@ -445,6 +444,10 @@ public class Q00171_ActsOfEvil extends Quest
 							addExpAndSp(player, 159820, 9182);
 							htmltext = "30381-17.html";
 							qs.exitQuest(false, true);
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -574,14 +577,15 @@ public class Q00171_ActsOfEvil extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == GUARD_ALVAH))
 		{
-			if (npc.getId() == GUARD_ALVAH)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

@@ -84,6 +84,9 @@ import com.l2journey.gameserver.util.MapUtil;
  */
 public class Deathmatch extends Event
 {
+	private static final String KICKPLAYERWARNING = "KickPlayerWarning";
+	private static final String KICKPLAYER = "KickPlayer";
+
 	// NPC
 	private static final int MANAGER = 70011;
 	// Skills
@@ -176,6 +179,10 @@ public class Deathmatch extends Event
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				});
@@ -192,7 +199,7 @@ public class Deathmatch extends Event
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
 			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+			LOGGER.info(() -> "Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 		}
 	}
 	
@@ -265,7 +272,6 @@ public class Deathmatch extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						else
@@ -275,7 +281,6 @@ public class Deathmatch extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						
@@ -345,6 +350,10 @@ public class Deathmatch extends Event
 							participant.teleToLocation(SPAWN_3.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
 							break RANDOM;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					participant.setInvul(true);
 					participant.setImmobilized(true);
@@ -360,27 +369,21 @@ public class Deathmatch extends Event
 				}
 				
 				// Spawn managers.
-				// addSpawn(MANAGER, BLUE_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getId());
-				// addSpawn(MANAGER, RED_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getId());
 				// Initialize scores.
-				// BLUE_SCORE = 0;
-				// RED_SCORE = 0;
 				// Initialize scoreboard.
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 1000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 1000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 1000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 1000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 1000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 1000, null, null);
+				startQuestTimer("5", (WAIT_TIME * 1000) - 5000L, null, null);
+				startQuestTimer("4", (WAIT_TIME * 1000) - 4000L, null, null);
+				startQuestTimer("3", (WAIT_TIME * 1000) - 3000L, null, null);
+				startQuestTimer("2", (WAIT_TIME * 1000) - 2000L, null, null);
+				startQuestTimer("1", (WAIT_TIME * 1000) - 1000L, null, null);
+				startQuestTimer("StartFight", WAIT_TIME * 1000L, null, null);
 				break;
 			}
 			case "StartFight":
 			{
 				// Open doors.
-				// PVP_WORLD.openDoor(BLUE_DOOR_ID);
-				// PVP_WORLD.openDoor(RED_DOOR_ID);
 				// Send message.
 				broadcastScreenMessageWithEffect("The fight has began!", 5);
 				for (Player participant : PLAYER_LIST)
@@ -397,17 +400,17 @@ public class Deathmatch extends Event
 					}
 				}
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000L, null, null);
+				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000L, null, null);
+				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000L, null, null);
+				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000L, null, null);
+				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000L, null, null);
+				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000L, null, null);
+				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000L, null, null);
+				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000L, null, null);
+				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000L, null, null);
+				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000L, null, null);
+				startQuestTimer("EndFight", FIGHT_TIME * 60000L, null, null);
 				break;
 			}
 			case "EndFight":
@@ -511,21 +514,16 @@ public class Deathmatch extends Event
 							player.teleToLocation(SPAWN_3.getRandomPoint(), PVP_WORLD.getInstanceId(), 50);
 							break RANDOM;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					resetActivityTimers(player);
 				}
 				break;
 			}
-			case "10":
-			case "9":
-			case "8":
-			case "7":
-			case "6":
-			case "5":
-			case "4":
-			case "3":
-			case "2":
-			case "1":
+			case "10", "9", "8", "7", "6", "5", "4", "3", "2", "1":
 			{
 				broadcastScreenMessage(event, 4);
 				break;
@@ -546,9 +544,13 @@ public class Deathmatch extends Event
 				player.sendPacket(html);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		// Activity timer.
-		if (event.startsWith("KickPlayer") && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
+		if (event.startsWith(KICKPLAYER) && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
 		{
 			if (event.contains("Warning"))
 			{
@@ -605,8 +607,8 @@ public class Deathmatch extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING.getSkillId()))
@@ -716,12 +718,12 @@ public class Deathmatch extends Event
 	
 	private void addLogoutListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, this::onPlayerLogout, this));
 	}
 	
 	private void addDeathListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, this::onPlayerDeath, this));
 	}
 	
 	private void removeListeners(Player player)
@@ -744,10 +746,10 @@ public class Deathmatch extends Event
 	
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 1000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 1000), null, player);
+		cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+		cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
+		startQuestTimer(KICKPLAYER + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 1000), null, player);
+		startQuestTimer(KICKPLAYERWARNING + player.getObjectId(), PVP_WORLD.getDoor(BLUE_DOOR_ID).isOpen() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 1000), null, player);
 	}
 	
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
@@ -801,10 +803,10 @@ public class Deathmatch extends Event
 		PLAYER_LIST.clear();
 		PLAYER_SCORES.clear();
 		// Spawn event manager.
-		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
+		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000L);
 		MANAGER_NPC_INSTANCE.setTitle("Deathmatch Event");
 		MANAGER_NPC_INSTANCE.broadcastStatusUpdate();
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000L, null, null);
 		// Send message to players.
 		Broadcast.toAllOnlinePlayers("Deathmatch Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
 		Broadcast.toAllOnlinePlayers("Deathmatch Event: You can register at Giran Event Manager.");

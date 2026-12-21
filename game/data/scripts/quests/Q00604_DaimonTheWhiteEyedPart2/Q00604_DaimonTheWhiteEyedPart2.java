@@ -36,6 +36,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 {
+	private static final String HTML_N_31541_04 = "31541-04.html";
+
 	// NPCs
 	private static final int DAIMONS_ALTAR = 31541;
 	private static final int EYE_OF_ARGOS = 31683;
@@ -160,8 +162,12 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 				}
 				else
 				{
-					htmltext = "31541-04.html";
+					htmltext = HTML_N_31541_04;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -219,7 +225,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 					}
 					else
 					{
-						htmltext = "31541-04.html";
+						htmltext = HTML_N_31541_04;
 					}
 				}
 				else if (qs.isMemoState(21))
@@ -234,7 +240,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 						}
 						else
 						{
-							htmltext = "31541-04.html";
+							htmltext = HTML_N_31541_04;
 						}
 					}
 					else
@@ -275,11 +281,8 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if ((qs != null) && (qs.getMemoState() >= 11) && (qs.getMemoState() <= 21) && LocationUtil.checkIfInRange(Config.ALT_PARTY_RANGE, npc, player, false))
 		{
-			// if (hasQuestItems(player, ESSENCE_OF_DAIMON))
-			// {
 			qs.setCond(3, true);
 			qs.setMemoState(22);
-			// }
 			
 			giveItems(player, ESSENCE_OF_DAIMON, 1);
 			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);

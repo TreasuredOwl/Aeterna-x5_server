@@ -232,7 +232,7 @@ public class HallOfErosionDefence extends AbstractNpcAI
 		addKillId(SEED);
 		addKillId(18711);
 		
-		tumorRespawnTime = 180 * 1000;
+		tumorRespawnTime = 180 * 1000L;
 	}
 	
 	private void teleportPlayer(Player player, int[] coords, int instanceId)
@@ -354,7 +354,7 @@ public class HallOfErosionDefence extends AbstractNpcAI
 				world.addAllowed(player);
 			}
 			
-			((HEDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HEDWorld) world), 20 * 60000);
+			((HEDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HEDWorld) world), 20 * 60000L);
 			runTumors((HEDWorld) world);
 		}
 	}
@@ -414,7 +414,7 @@ public class HallOfErosionDefence extends AbstractNpcAI
 				}
 				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_COMPLETELY_REVIVED_NRECOVERED_NEARBY_UNDEAD_ARE_SWARMING_TOWARD_SEED_OF_LIFE, 2, 8000));
 			}
-		}, 180 * 1000);
+		}, 180 * 1000L);
 		broadCastPacket(world, new ExShowScreenMessage(NpcStringId.YOU_CAN_HEAR_THE_UNDEAD_OF_EKIMUS_RUSHING_TOWARD_YOU_S1_S2_IT_HAS_NOW_BEGUN, 2, 8000));
 	}
 	
@@ -437,29 +437,25 @@ public class HallOfErosionDefence extends AbstractNpcAI
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HEDWorld)
+		if ((tmpworld instanceof HEDWorld world) && (event.startsWith("warp")))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
-			if (event.startsWith("warp"))
+			Npc victim = null;
+			victim = world.deadTumor;
+			if (victim != null)
 			{
-				Npc victim = null;
-				victim = world.deadTumor;
-				if (victim != null)
+				world.deadTumors.add(victim);
+			}
+
+			player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
+			final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
+			if (loc != null)
+			{
+				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.S1_S_PARTY_HAS_MOVED_TO_A_DIFFERENT_LOCATION_THROUGH_THE_CRACK_IN_THE_TUMOR, 2, 8000));
+				for (Player partyMember : player.getParty().getMembers())
 				{
-					world.deadTumors.add(victim);
-				}
-				
-				player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
-				final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
-				if (loc != null)
-				{
-					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.S1_S_PARTY_HAS_MOVED_TO_A_DIFFERENT_LOCATION_THROUGH_THE_CRACK_IN_THE_TUMOR, 2, 8000));
-					for (Player partyMember : player.getParty().getMembers())
+					if (partyMember.isInsideRadius3D(player, 500))
 					{
-						if (partyMember.isInsideRadius3D(player, 500))
-						{
-							partyMember.teleToLocation(loc, true);
-						}
+						partyMember.teleToLocation(loc, true);
 					}
 				}
 			}
@@ -482,17 +478,13 @@ public class HallOfErosionDefence extends AbstractNpcAI
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		if ((tmpworld instanceof HEDWorld world) && (npc.getId() == 18668))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
-			if (npc.getId() == 18668)
+			for (int i = 0; i < getRandom(1, 4); i++)
 			{
-				for (int i = 0; i < getRandom(1, 4); i++)
-				{
-					addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
-				}
-				npc.deleteMe();
+				addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
 			}
+			npc.deleteMe();
 		}
 	}
 	
@@ -511,14 +503,10 @@ public class HallOfErosionDefence extends AbstractNpcAI
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		if ((tmpworld instanceof HEDWorld world) && (npc.getId() == TUMOR_DEAD))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
-			if (npc.getId() == TUMOR_DEAD)
-			{
-				final int tag = world.getParameters().getInt("tag", -1);
-				world.setParameter("tag", tag + 1);
-			}
+			final int tag = world.getParameters().getInt("tag", -1);
+			world.setParameter("tag", tag + 1);
 		}
 	}
 	
@@ -526,9 +514,8 @@ public class HallOfErosionDefence extends AbstractNpcAI
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		if (tmpworld instanceof HEDWorld world)
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
 			if (npc.getId() == TUMOR_ALIVE)
 			{
 				npc.dropItem(player, 13797, getRandom(2, 5));
@@ -556,9 +543,8 @@ public class HallOfErosionDefence extends AbstractNpcAI
 	public void onKillByMob(Npc npc, Npc killer)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		if (tmpworld instanceof HEDWorld world)
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
 			seedKills++;
 			if (seedKills >= 1)
 			{
@@ -642,7 +628,7 @@ public class HallOfErosionDefence extends AbstractNpcAI
 					else
 					{
 						inst.setDuration(5 * 60000);
-						inst.setEmptyDestroyTime(5 * 60000);
+						inst.setEmptyDestroyTime(5 * 60000L);
 					}
 				}
 			}
@@ -669,7 +655,7 @@ public class HallOfErosionDefence extends AbstractNpcAI
 			else
 			{
 				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(5 * 60000);
+				inst.setEmptyDestroyTime(5 * 60000L);
 			}
 		}
 	}

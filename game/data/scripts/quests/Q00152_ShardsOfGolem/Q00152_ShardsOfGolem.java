@@ -79,6 +79,10 @@ public class Q00152_ShardsOfGolem extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return htmltext;
@@ -130,8 +134,7 @@ public class Q00152_ShardsOfGolem extends Quest
 								}
 								break;
 							}
-							case 2:
-							case 3:
+							case 2, 3:
 							{
 								if (hasQuestItems(player, HARRYS_2ND_RECIEPT))
 								{
@@ -150,12 +153,20 @@ public class Q00152_ShardsOfGolem extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -200,7 +211,15 @@ public class Q00152_ShardsOfGolem extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

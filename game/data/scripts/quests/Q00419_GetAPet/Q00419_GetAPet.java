@@ -34,6 +34,10 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00419_GetAPet extends Quest
 {
+	private static final String HTML_N_30731_09 = "30731-09.html";
+	private static final String HTML_N_30731_10 = "30731-10.html";
+	private static final String HTML_N_30731_11 = "30731-11.html";
+
 	// NPCs
 	private static final int GUARD_METTY = 30072;
 	private static final int ACCESSORY_MERCHANT_ELICE = 30091;
@@ -208,11 +212,7 @@ public class Q00419_GetAPet extends Quest
 				}
 				break;
 			}
-			case "30731-03.htm":
-			case "30072-02.html":
-			case "30091-02.html":
-			case "30256-02.html":
-			case "30256-03.html":
+			case "30731-03.htm", "30072-02.html", "30091-02.html", "30256-02.html", "30256-03.html":
 			{
 				htmltext = event;
 				break;
@@ -264,14 +264,11 @@ public class Q00419_GetAPet extends Quest
 						giveItems(player, ANIMAL_LOVERS_LIST, 1);
 					}
 				}
-				else if (player.getRace() == Race.KAMAEL)
+				else if ((player.getRace() == Race.KAMAEL) && (hasQuestItems(player, ANIMAL_SLAYERS_LIST) && (getQuestItemsCount(player, BLOODY_RED_CLAW) >= 50)))
 				{
-					if (hasQuestItems(player, ANIMAL_SLAYERS_LIST) && (getQuestItemsCount(player, BLOODY_RED_CLAW) >= 50))
-					{
-						takeItems(player, ANIMAL_SLAYERS_LIST, -1);
-						takeItems(player, BLOODY_RED_CLAW, -1);
-						giveItems(player, ANIMAL_LOVERS_LIST, 1);
-					}
+					takeItems(player, ANIMAL_SLAYERS_LIST, -1);
+					takeItems(player, BLOODY_RED_CLAW, -1);
+					giveItems(player, ANIMAL_LOVERS_LIST, 1);
 				}
 				qs.setMemoState(0);
 				htmltext = event;
@@ -360,6 +357,10 @@ public class Q00419_GetAPet extends Quest
 			{
 				qs.setMemoState(0);
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -614,6 +615,10 @@ public class Q00419_GetAPet extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 	}
@@ -649,16 +654,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_RED_CLAW))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_SLAYERS_1ST_LIST))
@@ -667,16 +672,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_FANG))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_SLAYERS_2ND_LIST))
@@ -685,16 +690,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_CLAW))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_SLAYERS_3RD_LIST))
@@ -703,16 +708,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_NAIL))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_SLAYERS_4TH_LIST))
@@ -721,16 +726,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_KASHA_FANG))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_SLAYERS_5TH_LIST))
@@ -739,16 +744,16 @@ public class Q00419_GetAPet extends Quest
 						{
 							if (!hasQuestItems(player, BLOODY_TARANTULA_NAIL))
 							{
-								htmltext = "30731-09.html";
+								htmltext = HTML_N_30731_09;
 							}
 							else
 							{
-								htmltext = "30731-10.html";
+								htmltext = HTML_N_30731_10;
 							}
 						}
 						else
 						{
-							htmltext = "30731-11.html";
+							htmltext = HTML_N_30731_11;
 						}
 					}
 					else if (hasQuestItems(player, ANIMAL_LOVERS_LIST))
@@ -790,6 +795,10 @@ public class Q00419_GetAPet extends Quest
 						qs.setMemoState(qs.getMemoState() | 2);
 						htmltext = "30256-01.html";
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

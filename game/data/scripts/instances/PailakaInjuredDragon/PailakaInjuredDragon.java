@@ -60,6 +60,16 @@ import quests.Q00144_PailakaInjuredDragon.Q00144_PailakaInjuredDragon;
  */
 public class PailakaInjuredDragon extends AbstractInstance
 {
+	private static final String INJURED_DRAGON_CAMERA_9999 = "INJURED_DRAGON_CAMERA_9999";
+	private static final String SCE_RATANA_CAMERA_START = "SCE_RATANA_CAMERA_START";
+	private static final String LATANA_STANCE = "LATANA_STANCE";
+	private static final String LATANA_2000 = "LATANA_2000";
+	private static final String LATANA_9000 = "LATANA_9000";
+	private static final String CINEMATIC = "cinematic";
+	private static final String PARAM1 = "param1";
+	private static final String I_AI0 = "i_ai0";
+	private static final String I_AI2 = "i_ai2";
+
 	// NPCs
 	private static final int KETRA_ORC_SUPPORTER_2 = 32512;
 	
@@ -180,14 +190,14 @@ public class PailakaInjuredDragon extends AbstractInstance
 				startQuestTimer("LATANA_501", 3000, npc, player);
 				break;
 			}
-			case "LATANA_STANCE":
+			case LATANA_STANCE:
 			{
 				// The client drops the standing pose whenever it redraws the npc,
 				// and the cinematic camera makes it redraw, so the pose has to be reasserted until the cinematic is over.
 				keepUpright(npc);
-				if (npc.getVariables().getBoolean("cinematic", false))
+				if (npc.getVariables().getBoolean(CINEMATIC, false))
 				{
-					startQuestTimer("LATANA_STANCE", 1500, npc, player);
+					startQuestTimer(LATANA_STANCE, 1500, npc, player);
 				}
 				break;
 			}
@@ -222,7 +232,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 			case "LATANA_505":
 			{
 				keepUpright(npc);
-				startQuestTimer("LATANA_2000", 1000, npc, player);
+				startQuestTimer(LATANA_2000, 1000, npc, player);
 				break;
 			}
 			case "LATANA_600":
@@ -248,10 +258,10 @@ public class PailakaInjuredDragon extends AbstractInstance
 			}
 			case "LATANA_604":
 			{
-				startQuestTimer("LATANA_2000", 6000, npc, player);
+				startQuestTimer(LATANA_2000, 6000, npc, player);
 				break;
 			}
-			case "LATANA_2000":
+			case LATANA_2000:
 			{
 				// Both cinematic paths hand the fight back before this runs, but this loop is the one thing that always reaches her,
 				// so it repeats the handover rather than trust a chain of timers.
@@ -260,7 +270,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 				
 				if (player == null)
 				{
-					startQuestTimer("LATANA_2000", 3000, npc, null);
+					startQuestTimer(LATANA_2000, 3000, npc, null);
 				}
 				else
 				{
@@ -279,11 +289,9 @@ public class PailakaInjuredDragon extends AbstractInstance
 					else if (getRandom(100) < 50)
 					{
 						// TODO: Implement check.
-						// if (npc.inMyTerritory(player)) {
 						final Npc latanSkillUse = addSpawn(LATANA_SKILL_USE, player, false, 0, false, player.getInstanceId());
-						latanSkillUse.getVariables().set("param1", npc);
+						latanSkillUse.getVariables().set(PARAM1, npc);
 						latanSkillUse.getVariables().set("param2", player);
-						// }
 					}
 					else
 					{
@@ -291,16 +299,16 @@ public class PailakaInjuredDragon extends AbstractInstance
 						npc.doCast(FIRE_BREATH.getSkill());
 					}
 					
-					startQuestTimer("LATANA_2000", 6000, npc, player);
+					startQuestTimer(LATANA_2000, 6000, npc, player);
 				}
 				break;
 			}
 			case "LATANA_4000":
 			{
-				npc.getVariables().set("i_ai0", false);
+				npc.getVariables().set(I_AI0, false);
 				break;
 			}
-			case "LATANA_9000":
+			case LATANA_9000:
 			{
 				addSpawn(KETRA_ORC_SUPPORTER_2, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 0, false, npc.getInstanceId());
 				npc.decayMe();
@@ -364,7 +372,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 			{
 				player.sendPacket(new SpecialCamera(npc, 300, -3, 5, 3500, 15000, 6000, 0, 6, 1, 0, 0));
 				endCinematic(npc);
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc, null);
+				startQuestTimer(INJURED_DRAGON_CAMERA_9999, 10000, npc, null);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_2000":
@@ -389,10 +397,10 @@ public class PailakaInjuredDragon extends AbstractInstance
 			{
 				player.sendPacket(new SpecialCamera(npc, 300, 180, 5, 1500, 15000, 3000, 0, 6, 1, 1, 0));
 				endCinematic(npc);
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 3000, npc, null);
+				startQuestTimer(INJURED_DRAGON_CAMERA_9999, 3000, npc, null);
 				break;
 			}
-			case "INJURED_DRAGON_CAMERA_9999":
+			case INJURED_DRAGON_CAMERA_9999:
 			{
 				npc.deleteMe();
 				break;
@@ -417,14 +425,14 @@ public class PailakaInjuredDragon extends AbstractInstance
 			case "INJURED_DRAGON_CAMERA_2_1002":
 			{
 				player.sendPacket(new SpecialCamera(npc, 360, 200, 5, 1000, 15000, 2000, -15, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc, null);
+				startQuestTimer(INJURED_DRAGON_CAMERA_9999, 10000, npc, null);
 				break;
 			}
 			case "SCE_BOSS_2ND_SKILL":
 			{
 				// Latana is the one casting. Retail aims at the marker, but the marker is a non attackable Folk, so the fan would resolve to nothing.
 				// It stands on the player, so aim there instead.
-				final Npc latana = npc.getVariables().getObject("param1", Npc.class);
+				final Npc latana = npc.getVariables().getObject(PARAM1, Npc.class);
 				final Player victim = npc.getVariables().getObject("param2", Player.class);
 				if ((latana != null) && (victim != null) && (latana.calculateDistance2D(npc) <= 900))
 				{
@@ -433,7 +441,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 				}
 				break;
 			}
-			case "SCE_RATANA_CAMERA_START":
+			case SCE_RATANA_CAMERA_START:
 			{
 				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
 				if (world == null)
@@ -459,7 +467,15 @@ public class PailakaInjuredDragon extends AbstractInstance
 					{
 						startQuestTimer("INJURED_DRAGON_CAMERA_1_2000", 10, camera, player);
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -474,7 +490,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 		{
 			case LATANA:
 			{
-				if (!npc.getVariables().getBoolean("i_ai2", false) && creature.isPlayer())
+				if (!npc.getVariables().getBoolean(I_AI2, false) && creature.isPlayer())
 				{
 					final Player player = creature.asPlayer();
 					final QuestState qs = player.getQuestState(Q00144_PailakaInjuredDragon.class.getSimpleName());
@@ -485,26 +501,30 @@ public class PailakaInjuredDragon extends AbstractInstance
 					
 					if (qs.isCond(4))
 					{
-						startQuestTimer("LATANA_9000", 1000, npc, player);
-						npc.getVariables().set("i_ai0", true);
+						startQuestTimer(LATANA_9000, 1000, npc, player);
+						npc.getVariables().set(I_AI0, true);
 					}
 					else
 					{
 						playSound(player, QuestSound.BS08_A);
 						npc.setScriptValue(1);
-						startQuestTimer("SCE_RATANA_CAMERA_START", 2000, npc, player);
+						startQuestTimer(SCE_RATANA_CAMERA_START, 2000, npc, player);
 						startQuestTimer("LATANA_500", 1000, npc, player);
-						npc.getVariables().set("i_ai2", true);
+						npc.getVariables().set(I_AI2, true);
 					}
 				}
 				break;
 			}
 			case INJURED_DRAGON_CAMERA_1:
 			{
-				if (creature.isPlayer() && !npc.getVariables().getBoolean("i_ai0", false))
+				if (creature.isPlayer() && !npc.getVariables().getBoolean(I_AI0, false))
 				{
-					npc.getVariables().set("i_ai0", true);
+					npc.getVariables().set(I_AI0, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -513,7 +533,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
-		if (!npc.getVariables().getBoolean("i_ai2", false))
+		if (!npc.getVariables().getBoolean(I_AI2, false))
 		{
 			final QuestState qs = player.getQuestState(Q00144_PailakaInjuredDragon.class.getSimpleName());
 			if (qs == null)
@@ -523,24 +543,24 @@ public class PailakaInjuredDragon extends AbstractInstance
 			
 			if (qs.isCond(4))
 			{
-				startQuestTimer("LATANA_9000", 1000, npc, player);
-				npc.getVariables().set("i_ai0", true);
+				startQuestTimer(LATANA_9000, 1000, npc, player);
+				npc.getVariables().set(I_AI0, true);
 			}
 			else
 			{
 				playSound(player, QuestSound.BS08_A);
 				npc.setScriptValue(2);
-				startQuestTimer("SCE_RATANA_CAMERA_START", 4000, npc, player);
+				startQuestTimer(SCE_RATANA_CAMERA_START, 4000, npc, player);
 				startQuestTimer("LATANA_600", 1000, npc, player);
-				npc.getVariables().set("i_ai2", true);
+				npc.getVariables().set(I_AI2, true);
 			}
 		}
 		
-		if ((npc.getCurrentHp() < (npc.getMaxHp() * HP_ANGER_ACTIVATION)) && !npc.getVariables().getBoolean("i_ai0", false))
+		if ((npc.getCurrentHp() < (npc.getMaxHp() * HP_ANGER_ACTIVATION)) && !npc.getVariables().getBoolean(I_AI0, false))
 		{
 			npc.setTarget(player);
 			npc.doCast(ANGER.getSkill());
-			npc.getVariables().set("i_ai0", true);
+			npc.getVariables().set(I_AI0, true);
 			startQuestTimer("LATANA_4000", 120000, npc, player);
 		}
 	}
@@ -592,7 +612,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 			case LATANA_SKILL_USE:
 			{
 				startQuestTimer("LATANA_SKILL_USE_1002", 10, npc, null);
-				final Npc latana = npc.getVariables().getObject("param1", Npc.class);
+				final Npc latana = npc.getVariables().getObject(PARAM1, Npc.class);
 				if (latana != null)
 				{
 					addAttackDesire(latana, (Creature) latana.getTarget(), 10000000);
@@ -601,12 +621,15 @@ public class PailakaInjuredDragon extends AbstractInstance
 			}
 			case INJURED_DRAGON_CAMERA_1:
 			{
-				// startQuestTimer("INJURED_DRAGON_CAMERA_1_3000", 10, npc, null);
 				break;
 			}
 			case INJURED_DRAGON_CAMERA_2:
 			{
 				startQuestTimer("INJURED_DRAGON_CAMERA_2_1000", 1, npc, null);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -623,16 +646,12 @@ public class PailakaInjuredDragon extends AbstractInstance
 				addSpawn(KETRA_ORC_SUPPORTER_2, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 0, false, npc.getInstanceId());
 				break;
 			}
-			case GRAZING_ANTELOPE:
-			case GRAZING_BANDERSNATCH:
-			case GRAZING_FLAVA:
-			case GRAZING_ELDER_ANTELOPE:
+			case GRAZING_ANTELOPE, GRAZING_BANDERSNATCH, GRAZING_FLAVA, GRAZING_ELDER_ANTELOPE:
 			{
 				npc.dropItem(killer, getRandomBoolean() ? PAILAKA_INSTANT_SHIELD : QUICK_HEALING_POTION, getRandom(1, 10));
 				break;
 			}
-			case VARKA_SILENOS_FOOTMAN:
-			case VARKA_SILENOS_RECRUIT:
+			case VARKA_SILENOS_FOOTMAN, VARKA_SILENOS_RECRUIT:
 			{
 				if (hasQuestItems(killer, SPEAR_OF_SILENOS) && !hasQuestItems(killer, WEAPON_UPGRADE_STAGE_1) && (getRandom(100) < 25))
 				{
@@ -677,8 +696,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 				checkIfLastInWall(npc);
 				break;
 			}
-			case VARKA_COMMANDER:
-			case VARKA_SILENOS_OFFICER:
+			case VARKA_COMMANDER, VARKA_SILENOS_OFFICER:
 			{
 				if (hasQuestItems(killer, SPEAR_OF_SILENOS) && !hasQuestItems(killer, WEAPON_UPGRADE_STAGE_1) && (getRandom(100) < 25))
 				{
@@ -693,8 +711,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 				checkIfLastInWall(npc);
 				break;
 			}
-			case VARKA_SILENOS_GREAT_MAGUS:
-			case VARKA_SILENOS_GENERAL:
+			case VARKA_SILENOS_GREAT_MAGUS, VARKA_SILENOS_GENERAL:
 			{
 				if (hasQuestItems(killer, ENHANCED_SPEAR_OF_SILENOS) && !hasQuestItems(killer, WEAPON_UPGRADE_STAGE_2) && (getRandom(100) < 25))
 				{
@@ -754,6 +771,10 @@ public class PailakaInjuredDragon extends AbstractInstance
 				checkIfLastInWall(npc);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -789,9 +810,9 @@ public class PailakaInjuredDragon extends AbstractInstance
 	
 	private void startStanceLoop(Npc latana, Player player)
 	{
-		latana.getVariables().set("cinematic", true);
+		latana.getVariables().set(CINEMATIC, true);
 		keepUpright(latana);
-		startQuestTimer("LATANA_STANCE", 1500, latana, player);
+		startQuestTimer(LATANA_STANCE, 1500, latana, player);
 	}
 	
 	// The last camera shot is where the cinematic really ends, so that is where Latana takes over.
@@ -806,7 +827,7 @@ public class PailakaInjuredDragon extends AbstractInstance
 		final Npc latana = world.getNpc(LATANA);
 		if (latana != null)
 		{
-			latana.getVariables().set("cinematic", false);
+			latana.getVariables().set(CINEMATIC, false);
 			latana.disableCoreAI(false);
 			keepUpright(latana);
 		}
@@ -835,62 +856,68 @@ public class PailakaInjuredDragon extends AbstractInstance
 			
 			switch (npc.getId())
 			{
-				case VARKA_SILENOS_FOOTMAN:
-				case VARKA_SILENOS_RECRUIT:
-				case VARKA_SILENOS_WARRIOR:
+				case VARKA_SILENOS_FOOTMAN, VARKA_SILENOS_RECRUIT, VARKA_SILENOS_WARRIOR:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_SILENOS_FOOTMAN:
-						case VARKA_SILENOS_RECRUIT:
-						case VARKA_SILENOS_WARRIOR:
+						case VARKA_SILENOS_FOOTMAN, VARKA_SILENOS_RECRUIT, VARKA_SILENOS_WARRIOR:
 						{
 							return;
+						}
+						default:
+						{
+							break;
 						}
 					}
 					break;
 				}
-				case VARKA_ELITE_GUARD:
-				case VARKA_COMMANDER:
-				case VARKA_SILENOS_OFFICER:
+				case VARKA_ELITE_GUARD, VARKA_COMMANDER, VARKA_SILENOS_OFFICER:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_ELITE_GUARD:
-						case VARKA_COMMANDER:
-						case VARKA_SILENOS_OFFICER:
+						case VARKA_ELITE_GUARD, VARKA_COMMANDER, VARKA_SILENOS_OFFICER:
 						{
 							return;
+						}
+						default:
+						{
+							break;
 						}
 					}
 					break;
 				}
-				case VARKA_SILENOS_GREAT_MAGUS:
-				case VARKA_SILENOS_GENERAL:
-				case VARKA_PROPHET:
+				case VARKA_SILENOS_GREAT_MAGUS, VARKA_SILENOS_GENERAL, VARKA_PROPHET:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_SILENOS_GREAT_MAGUS:
-						case VARKA_SILENOS_GENERAL:
-						case VARKA_PROPHET:
+						case VARKA_SILENOS_GREAT_MAGUS, VARKA_SILENOS_GENERAL, VARKA_PROPHET:
 						{
 							return;
+						}
+						default:
+						{
+							break;
 						}
 					}
 					break;
 				}
-				case VARKA_HEAD_GUARD:
-				case PROPHET_GUARD:
+				case VARKA_HEAD_GUARD, PROPHET_GUARD:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_HEAD_GUARD:
-						case PROPHET_GUARD:
+						case VARKA_HEAD_GUARD, PROPHET_GUARD:
 						{
 							return;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -906,67 +933,76 @@ public class PailakaInjuredDragon extends AbstractInstance
 			
 			switch (npc.getId())
 			{
-				case VARKA_SILENOS_FOOTMAN:
-				case VARKA_SILENOS_RECRUIT:
-				case VARKA_SILENOS_WARRIOR:
+				case VARKA_SILENOS_FOOTMAN, VARKA_SILENOS_RECRUIT, VARKA_SILENOS_WARRIOR:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_SILENOS_MEDIUM:
-						case VARKA_SILENOS_PRIEST:
+						case VARKA_SILENOS_MEDIUM, VARKA_SILENOS_PRIEST:
 						{
 							npcs.abortCast();
 							npcs.deleteMe();
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
 					break;
 				}
-				case VARKA_ELITE_GUARD:
-				case VARKA_COMMANDER:
-				case VARKA_SILENOS_OFFICER:
+				case VARKA_ELITE_GUARD, VARKA_COMMANDER, VARKA_SILENOS_OFFICER:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_SILENOS_SHAMAN:
-						case VARKA_SILENOS_SEER:
+						case VARKA_SILENOS_SHAMAN, VARKA_SILENOS_SEER:
 						{
 							npcs.abortCast();
 							npcs.deleteMe();
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
 					break;
 				}
-				case VARKA_SILENOS_GREAT_MAGUS:
-				case VARKA_SILENOS_GENERAL:
-				case VARKA_PROPHET:
+				case VARKA_SILENOS_GREAT_MAGUS, VARKA_SILENOS_GENERAL, VARKA_PROPHET:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_SILENOS_MAGUS:
-						case DISCIPLE_OF_PROPHET:
+						case VARKA_SILENOS_MAGUS, DISCIPLE_OF_PROPHET:
 						{
 							npcs.abortCast();
 							npcs.deleteMe();
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
 					break;
 				}
-				case VARKA_HEAD_GUARD:
-				case PROPHET_GUARD:
+				case VARKA_HEAD_GUARD, PROPHET_GUARD:
 				{
 					switch (npcs.getId())
 					{
-						case VARKA_HEAD_MAGUS:
-						case VARKA_SILENOS_GREAT_SEER:
+						case VARKA_HEAD_MAGUS, VARKA_SILENOS_GREAT_SEER:
 						{
 							npcs.abortCast();
 							npcs.deleteMe();
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

@@ -86,7 +86,21 @@ public class Q00168_DeliverSupplies extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getRace() == Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30349-02.htm" : "30349-01.htm" : "30349-00.htm";
+						if ((player.getRace() == Race.DARK_ELF))
+						{
+							if ((player.getLevel() >= MIN_LEVEL))
+							{
+								htmltext = "30349-02.htm";
+							}
+							else
+							{
+								htmltext = "30349-01.htm";
+							}
+						}
+						else
+						{
+							htmltext = "30349-00.htm";
+						}
 						break;
 					}
 					case State.STARTED:
@@ -129,12 +143,20 @@ public class Q00168_DeliverSupplies extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -157,8 +179,7 @@ public class Q00168_DeliverSupplies extends Quest
 				}
 				break;
 			}
-			case ROSELYN:
-			case KRISTIN:
+			case ROSELYN, KRISTIN:
 			{
 				if (qs.isCond(3) && hasQuestItems(player, SENTRIES.get(npc.getId())))
 				{
@@ -174,6 +195,10 @@ public class Q00168_DeliverSupplies extends Quest
 				{
 					htmltext = npc.getId() + "-02.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

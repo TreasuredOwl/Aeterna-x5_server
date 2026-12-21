@@ -1,0 +1,4 @@
+#The HexId to Auth into LoginServer
+#Mon Dec 21 23:50:54 EET 2026
+HexID=1829a199405d775f32d489bfb14bee2d
+ServerID=16

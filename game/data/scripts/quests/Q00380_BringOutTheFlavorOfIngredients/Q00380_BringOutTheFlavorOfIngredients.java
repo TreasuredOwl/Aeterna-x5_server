@@ -76,9 +76,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 		{
 			switch (event)
 			{
-				case "30069-03.htm":
-				case "30069-04.htm":
-				case "30069-06.html":
+				case "30069-03.htm", "30069-04.htm", "30069-06.html":
 				{
 					htmltext = event;
 					break;
@@ -102,6 +100,10 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return htmltext;
@@ -123,10 +125,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 			{
 				switch (qs.getCond())
 				{
-					case 1:
-					case 2:
-					case 3:
-					case 4:
+					case 1, 2, 3, 4:
 					{
 						if ((getQuestItemsCount(talker, ANTIDOTE) >= 2) && (getQuestItemsCount(talker, RITRON_FRUIT) >= 4) && (getQuestItemsCount(talker, MOON_FLOWER) >= 20) && (getQuestItemsCount(talker, LEECH_FLUIDS) >= 10))
 						{
@@ -179,12 +178,20 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 						htmltext = "30069-12.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(talker);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

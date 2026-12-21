@@ -65,9 +65,7 @@ public class Q00379_FantasyWine extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30074-02.htm":
-			case "30074-03.htm":
-			case "30074-05.html":
+			case "30074-02.htm", "30074-03.htm", "30074-05.html":
 			{
 				htmltext = event;
 				break;
@@ -104,6 +102,10 @@ public class Q00379_FantasyWine extends Quest
 					takeAllItems(player, LEAF_OF_EUCALYPTUS, STONE_OF_CHILL);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

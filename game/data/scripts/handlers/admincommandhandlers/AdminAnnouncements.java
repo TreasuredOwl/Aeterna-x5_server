@@ -41,11 +41,14 @@ import com.l2journey.gameserver.util.HtmlUtil;
  */
 public class AdminAnnouncements implements IAdminCommandHandler
 {
+	private static final String ADMIN_ANNOUNCE_SCREEN = "admin_announce_screen";
+	private static final String ADMIN_ANNOUNCE_CRIT = "admin_announce_crit";
+
 	private static final String[] ADMIN_COMMANDS =
 	{
 		"admin_announce",
-		"admin_announce_crit",
-		"admin_announce_screen",
+		ADMIN_ANNOUNCE_CRIT,
+		ADMIN_ANNOUNCE_SCREEN,
 		"admin_announces",
 	};
 	
@@ -56,9 +59,7 @@ public class AdminAnnouncements implements IAdminCommandHandler
 		final String cmd = st.hasMoreTokens() ? st.nextToken() : "";
 		switch (cmd)
 		{
-			case "admin_announce":
-			case "admin_announce_crit":
-			case "admin_announce_screen":
+			case "admin_announce", ADMIN_ANNOUNCE_CRIT, ADMIN_ANNOUNCE_SCREEN:
 			{
 				if (!st.hasMoreTokens())
 				{
@@ -70,7 +71,7 @@ public class AdminAnnouncements implements IAdminCommandHandler
 				{
 					announce += " " + st.nextToken();
 				}
-				if (cmd.equals("admin_announce_screen"))
+				if (cmd.equals(ADMIN_ANNOUNCE_SCREEN))
 				{
 					Broadcast.toAllOnlinePlayersOnScreen(announce);
 				}
@@ -80,7 +81,7 @@ public class AdminAnnouncements implements IAdminCommandHandler
 					{
 						announce = announce + " [" + activeChar.getName() + "]";
 					}
-					Broadcast.toAllOnlinePlayers(announce, cmd.equals("admin_announce_crit"));
+					Broadcast.toAllOnlinePlayers(announce, cmd.equals(ADMIN_ANNOUNCE_CRIT));
 				}
 				AdminHtml.showAdminHtml(activeChar, "gm_menu.htm");
 				break;
@@ -203,9 +204,8 @@ public class AdminAnnouncements implements IAdminCommandHandler
 							String announcementRepeat = "0";
 							final String announcementAuthor = announce.getAuthor();
 							final String announcementContent = announce.getContent();
-							if (announce instanceof AutoAnnouncement)
+							if (announce instanceof AutoAnnouncement autoAnnounce)
 							{
-								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
 								announcementInital = Long.toString(autoAnnounce.getInitial() / 1000);
 								announcementDelay = Long.toString(autoAnnounce.getDelay() / 1000);
 								announcementRepeat = Integer.toString(autoAnnounce.getRepeat());
@@ -224,13 +224,11 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						final AnnouncementType type = AnnouncementType.findByName(annType);
 						switch (announce.getType())
 						{
-							case AUTO_CRITICAL:
-							case AUTO_NORMAL:
+							case AUTO_CRITICAL, AUTO_NORMAL:
 							{
 								switch (type)
 								{
-									case AUTO_CRITICAL:
-									case AUTO_NORMAL:
+									case AUTO_CRITICAL, AUTO_NORMAL:
 									{
 										break;
 									}
@@ -242,13 +240,11 @@ public class AdminAnnouncements implements IAdminCommandHandler
 								}
 								break;
 							}
-							case NORMAL:
-							case CRITICAL:
+							case NORMAL, CRITICAL:
 							{
 								switch (type)
 								{
-									case NORMAL:
-									case CRITICAL:
+									case NORMAL, CRITICAL:
 									{
 										break;
 									}
@@ -258,6 +254,10 @@ public class AdminAnnouncements implements IAdminCommandHandler
 										return false;
 									}
 								}
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -327,11 +327,10 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						announce.setType(type);
 						announce.setContent(content);
 						announce.setAuthor(activeChar.getName());
-						if (announce instanceof AutoAnnouncement)
+						if (announce instanceof AutoAnnouncement autoAnnounce)
 						{
-							final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
-							autoAnnounce.setInitial(initDelay * 1000);
-							autoAnnounce.setDelay(delay * 1000);
+							autoAnnounce.setInitial(initDelay * 1000L);
+							autoAnnounce.setDelay(delay * 1000L);
 							autoAnnounce.setRepeat(repeat);
 						}
 						announce.updateMe();
@@ -368,9 +367,8 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						{
 							for (IAnnouncement announce : AnnouncementsTable.getInstance().getAllAnnouncements())
 							{
-								if (announce instanceof AutoAnnouncement)
+								if (announce instanceof AutoAnnouncement autoAnnounce)
 								{
-									final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
 									autoAnnounce.restartMe();
 								}
 							}
@@ -429,9 +427,8 @@ public class AdminAnnouncements implements IAdminCommandHandler
 							String announcementRepeat = "0";
 							final String announcementAuthor = announce.getAuthor();
 							final String announcementContent = announce.getContent();
-							if (announce instanceof AutoAnnouncement)
+							if (announce instanceof AutoAnnouncement autoAnnounce)
 							{
-								final AutoAnnouncement autoAnnounce = (AutoAnnouncement) announce;
 								announcementInital = Long.toString(autoAnnounce.getInitial() / 1000);
 								announcementDelay = Long.toString(autoAnnounce.getDelay() / 1000);
 								announcementRepeat = Integer.toString(autoAnnounce.getRepeat());
@@ -497,7 +494,15 @@ public class AdminAnnouncements implements IAdminCommandHandler
 						HtmlUtil.sendCBHtml(activeChar, content);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return false;

@@ -114,10 +114,13 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 	{
 		switch (command)
 		{
-			case "sellbuff":
-			case "sellbuffs":
+			case "sellbuff", "sellbuffs":
 			{
 				SellBuffsManager.getInstance().sendSellMenu(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -214,7 +217,7 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 						{
 							price = Integer.parseInt(st.nextToken());
 						}
-						catch (NumberFormatException e)
+						catch (NumberFormatException _)
 						{
 							player.sendMessage("Too big price! Maximum price is " + Config.SELLBUFF_MAX_PRICE);
 							SellBuffsManager.getInstance().sendBuffEditMenu(player);
@@ -295,7 +298,7 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 						{
 							price = Integer.parseInt(st.nextToken());
 						}
-						catch (NumberFormatException e)
+						catch (NumberFormatException _)
 						{
 							player.sendMessage("Too big price! Maximum price is " + Config.SELLBUFF_MIN_PRICE);
 							SellBuffsManager.getInstance().sendBuffEditMenu(player);
@@ -444,7 +447,7 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 						{
 							Quest.takeItems(player, Config.SELLBUFF_PAYMENT_ID, holder.getPrice());
 							Quest.giveItems(seller, Config.SELLBUFF_PAYMENT_ID, holder.getPrice());
-							seller.reduceCurrentMp(skillToBuy.getMpConsume() * Config.SELLBUFF_MP_MULTIPLER);
+							seller.reduceCurrentMp((double) (skillToBuy.getMpConsume()) * Config.SELLBUFF_MP_MULTIPLER);
 							
 							// Consume item(s) required by the buff.
 							if ((itemConsumeId > 0) && (itemConsumeCount > 0))
@@ -555,7 +558,7 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 							{
 								Quest.takeItems(player, Config.SELLBUFF_PAYMENT_ID, holder.getPrice());
 								Quest.giveItems(seller, Config.SELLBUFF_PAYMENT_ID, holder.getPrice());
-								seller.reduceCurrentMp(skillToBuy.getMpConsume() * Config.SELLBUFF_MP_MULTIPLER);
+								seller.reduceCurrentMp((double) (skillToBuy.getMpConsume()) * Config.SELLBUFF_MP_MULTIPLER);
 								
 								// Consume item(s) required by the buff.
 								if ((itemConsumeId > 0) && (itemConsumeCount > 0))
@@ -582,6 +585,10 @@ public class SellBuff implements IVoicedCommandHandler, IBypassHandler
 					}
 					SellBuffsManager.getInstance().sendBuffMenu(player, seller, index);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

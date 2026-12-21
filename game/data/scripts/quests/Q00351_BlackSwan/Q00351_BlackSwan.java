@@ -80,8 +80,7 @@ public class Q00351_BlackSwan extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30916-02.htm":
-			case "30969-03.html":
+			case "30916-02.htm", "30969-03.html":
 			{
 				htmltext = event;
 				break;
@@ -135,6 +134,10 @@ public class Q00351_BlackSwan extends Quest
 			{
 				htmltext = event;
 				qs.exitQuest(true, true);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -207,6 +210,10 @@ public class Q00351_BlackSwan extends Quest
 				{
 					htmltext = (hasQuestItems(player, BILL_OF_IASON_HEINE)) ? "30897-01.html" : "30897-02.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -67,8 +67,7 @@ public class Q00362_BardsMandolin extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30957-07.html":
-			case "30957-08.html":
+			case "30957-07.html", "30957-08.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -77,6 +76,10 @@ public class Q00362_BardsMandolin extends Quest
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -106,8 +109,7 @@ public class Q00362_BardsMandolin extends Quest
 					{
 						switch (qs.getMemoState())
 						{
-							case 1:
-							case 2:
+							case 1, 2:
 							{
 								htmltext = "30957-04.html";
 								break;
@@ -128,6 +130,10 @@ public class Q00362_BardsMandolin extends Quest
 							case 5:
 							{
 								htmltext = "30957-06.html";
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -182,7 +188,15 @@ public class Q00362_BardsMandolin extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

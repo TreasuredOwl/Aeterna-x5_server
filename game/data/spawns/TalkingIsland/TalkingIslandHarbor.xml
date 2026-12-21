@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="EinhovantsSchoolOfMagic">
+		<npc id="30733" x="-97211" y="258230" z="-3544" heading="57343" respawnDelay="60" /> <!-- Guard -->	
+		<npc id="30047" x="-97131" y="258946" z="-3616" heading="0" respawnDelay="60" /> <!-- Firon -->
+	</spawn>
+</list>

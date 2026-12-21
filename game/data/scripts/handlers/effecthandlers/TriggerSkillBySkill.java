@@ -74,7 +74,7 @@ public class TriggerSkillBySkill extends AbstractEffect
 		final ITargetTypeHandler targetHandler = TargetHandler.getInstance().getHandler(_targetType);
 		if (targetHandler == null)
 		{
-			LOGGER.warning("Handler for target type: " + _targetType + " does not exist.");
+			LOGGER.warning(() -> "Handler for target type: " + _targetType + " does not exist.");
 			return;
 		}
 		
@@ -108,6 +108,6 @@ public class TriggerSkillBySkill extends AbstractEffect
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill)
 	{
-		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_USE, (OnCreatureSkillUse event) -> onSkillUseEvent(event), this));
+		effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_USE, this::onSkillUseEvent, this));
 	}
 }

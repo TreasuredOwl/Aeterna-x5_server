@@ -40,6 +40,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00625_TheFinestIngredientsPart2 extends Quest
 {
+	private static final String HTML_N_31542_03 = "31542-03.html";
+
 	// NPCs
 	private static final int JEREMY = 31521;
 	private static final int YETIS_TABLE = 31542;
@@ -161,7 +163,7 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 						}
 						else
 						{
-							htmltext = "31542-03.html";
+							htmltext = HTML_N_31542_03;
 						}
 					}
 					else
@@ -169,22 +171,23 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 						htmltext = "31542-04.html";
 					}
 				}
-				else if (qs.isCond(2))
+				else if ((qs.isCond(2)) && (hasItem(player, FOOD_FOR_BUMBALUMP)))
 				{
-					if (hasItem(player, FOOD_FOR_BUMBALUMP))
+					if (!isBumbalumpSpawned())
 					{
-						if (!isBumbalumpSpawned())
-						{
-							takeItem(player, FOOD_FOR_BUMBALUMP);
-							addSpawn(ICICLE_EMPEROR_BUMBALUMP, ICICLE_EMPEROR_BUMBALUMP_LOC);
-							htmltext = event;
-						}
-						else
-						{
-							htmltext = "31542-03.html";
-						}
+						takeItem(player, FOOD_FOR_BUMBALUMP);
+						addSpawn(ICICLE_EMPEROR_BUMBALUMP, ICICLE_EMPEROR_BUMBALUMP_LOC);
+						htmltext = event;
+					}
+					else
+					{
+						htmltext = HTML_N_31542_03;
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -230,6 +233,10 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 							htmltext = "31521-07.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				else if (qs.isCompleted())
@@ -271,7 +278,7 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 						}
 						else
 						{
-							htmltext = "31542-03.html";
+							htmltext = HTML_N_31542_03;
 						}
 						break;
 					}
@@ -280,7 +287,15 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 						htmltext = "31542-05.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -290,7 +305,7 @@ public class Q00625_TheFinestIngredientsPart2 extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("NPC_TALK", 1000 * 1200, npc, null);
+		startQuestTimer("NPC_TALK", 1000 * 1200L, npc, null);
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), NpcStringId.I_SMELL_SOMETHING_DELICIOUS));
 	}
 	

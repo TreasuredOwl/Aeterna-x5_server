@@ -100,13 +100,7 @@ public class Q00660_AidingTheFloranVillage extends Quest
 				}
 				break;
 			}
-			case "30608-02.htm":
-			case "30608-03.html":
-			case "30291-07.html":
-			case "30291-09.html":
-			case "30291-10.html":
-			case "30291-14.html":
-			case "30291-18.html":
+			case "30608-02.htm", "30608-03.html", "30291-07.html", "30291-09.html", "30291-10.html", "30291-14.html", "30291-18.html":
 			{
 				htmltext = event;
 				break;
@@ -256,6 +250,10 @@ public class Q00660_AidingTheFloranVillage extends Quest
 				qs.exitQuest(true, true);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -305,6 +303,10 @@ public class Q00660_AidingTheFloranVillage extends Quest
 					htmltext = player.getLevel() >= MIN_LEVEL ? "30291-01.htm" : "30291-02.htm";
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		else if (qs.isStarted())
@@ -332,7 +334,15 @@ public class Q00660_AidingTheFloranVillage extends Quest
 							htmltext = "30291-05.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

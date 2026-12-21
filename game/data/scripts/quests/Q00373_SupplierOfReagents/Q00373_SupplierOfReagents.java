@@ -33,6 +33,9 @@ import quests.Q00235_MimirsElixir.Q00235_MimirsElixir;
  */
 public class Q00373_SupplierOfReagents extends Quest
 {
+	private static final String HTML_N_31149_19 = "31149-19.html";
+	private static final String HTML_N_31149_44 = "31149-44.html";
+
 	// NPCs
 	private static final int WESLEY = 30166;
 	private static final int ALCHEMIST_MIXING_URN = 31149;
@@ -78,9 +81,9 @@ public class Q00373_SupplierOfReagents extends Quest
 	private static final int WESLEYS_MIXING_STONE = 5904;
 	// Misc
 	private static final int MIN_LEVEL = 57;
-	private static final HashMap<String, Integer> HTML_TO_MEMO_STATE = new HashMap<>(20);
-	private static final HashMap<Integer, ItemHolder> MEMO_STATE_TO_ITEM = new HashMap<>(20);
-	private static final HashMap<Integer, Entry> MEMO_STATE_TO_REWARD = new HashMap<>(15);
+	private static final HashMap<String, Integer> HTML_TO_MEMO_STATE = HashMap.newHashMap(20);
+	private static final HashMap<Integer, ItemHolder> MEMO_STATE_TO_ITEM = HashMap.newHashMap(20);
+	private static final HashMap<Integer, Entry> MEMO_STATE_TO_REWARD = HashMap.newHashMap(15);
 	static
 	{
 		// List of ingredients to mix
@@ -114,7 +117,7 @@ public class Q00373_SupplierOfReagents extends Quest
 		MEMO_STATE_TO_ITEM.put(24, new ItemHolder(LUNARGENT, 1));
 		
 		// List of catalysts to mix
-		HTML_TO_MEMO_STATE.put("31149-19.html", 1100);
+		HTML_TO_MEMO_STATE.put(HTML_N_31149_19, 1100);
 		HTML_TO_MEMO_STATE.put("31149-20.html", 1200);
 		HTML_TO_MEMO_STATE.put("31149-21.html", 1300);
 		HTML_TO_MEMO_STATE.put("31149-22.html", 1400);
@@ -165,13 +168,7 @@ public class Q00373_SupplierOfReagents extends Quest
 		}
 		switch (event)
 		{
-			case "30166-03.htm":
-			case "30166-06.html":
-			case "30166-04a.html":
-			case "30166-04b.html":
-			case "30166-04c.html":
-			case "30166-04d.html":
-			case "31149-18.html":
+			case "30166-03.htm", "30166-06.html", "30166-04a.html", "30166-04b.html", "30166-04c.html", "30166-04d.html", "31149-18.html":
 			{
 				htmltext = event;
 				break;
@@ -200,26 +197,7 @@ public class Q00373_SupplierOfReagents extends Quest
 				htmltext = event;
 				break;
 			}
-			case "31149-03.html":
-			case "31149-04.html":
-			case "31149-05.html":
-			case "31149-06.html":
-			case "31149-07.html":
-			case "31149-08.html":
-			case "31149-09.html":
-			case "31149-10.html":
-			case "31149-11.html":
-			case "31149-12.html":
-			case "31149-13.html":
-			case "31149-14.html":
-			case "31149-15.html":
-			case "31149-16.html":
-			case "31149-19.html":
-			case "31149-20.html":
-			case "31149-21.html":
-			case "31149-22.html":
-			case "31149-23.html":
-			case "31149-24.html":
+			case "31149-03.html", "31149-04.html", "31149-05.html", "31149-06.html", "31149-07.html", "31149-08.html", "31149-09.html", "31149-10.html", "31149-11.html", "31149-12.html", "31149-13.html", "31149-14.html", "31149-15.html", "31149-16.html", HTML_N_31149_19, "31149-20.html", "31149-21.html", "31149-22.html", "31149-23.html", "31149-24.html":
 			{
 				final int memoState = HTML_TO_MEMO_STATE.get(event);
 				if (hasItem(player, MEMO_STATE_TO_ITEM.get(memoState)))
@@ -233,7 +211,7 @@ public class Q00373_SupplierOfReagents extends Quest
 				{
 					// If the player has not the chosen catalyst, we take the ingredient previously saved (if not null)
 					takeItem(player, MEMO_STATE_TO_ITEM.get(qs.getMemoState()));
-					if (event.equals("31149-19.html"))
+					if (event.equals(HTML_N_31149_19))
 					{
 						htmltext = "31149-25.html";
 					}
@@ -299,7 +277,7 @@ public class Q00373_SupplierOfReagents extends Quest
 				{
 					takeItem(player, item1);
 					takeItem(player, item2);
-					htmltext = (reward == null) ? "31149-44.html" : "31149-45.html";
+					htmltext = (reward == null) ? HTML_N_31149_44 : "31149-45.html";
 					playSound(player, QuestSound.SKILLSOUND_LIQUID_FAIL);
 				}
 				else if ((memoState != 1324) || ((memoState == 1324) && (q235 != null) && q235.isStarted() && !hasQuestItems(player, reward.getItem())))
@@ -316,14 +294,18 @@ public class Q00373_SupplierOfReagents extends Quest
 					}
 					else
 					{
-						htmltext = "31149-44.html";
+						htmltext = HTML_N_31149_44;
 						playSound(player, QuestSound.SKILLSOUND_LIQUID_FAIL);
 					}
 				}
 				else
 				{
-					htmltext = "31149-44.html";
+					htmltext = HTML_N_31149_44;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -415,6 +397,10 @@ public class Q00373_SupplierOfReagents extends Quest
 					{
 						giveItemRandomly(qs.getPlayer(), npc, QUICKSILVER, 2, 0, 1, true);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

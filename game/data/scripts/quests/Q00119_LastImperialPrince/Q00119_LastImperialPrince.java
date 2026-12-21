@@ -55,9 +55,7 @@ public class Q00119_LastImperialPrince extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31453-02.htm":
-			case "31453-03.htm":
-			case "31453-10.html":
+			case "31453-02.htm", "31453-03.htm", "31453-10.html":
 			{
 				htmltext = event;
 				break;
@@ -91,6 +89,10 @@ public class Q00119_LastImperialPrince extends Quest
 					qs.setCond(2, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -149,6 +151,10 @@ public class Q00119_LastImperialPrince extends Quest
 						htmltext = "32009-05.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

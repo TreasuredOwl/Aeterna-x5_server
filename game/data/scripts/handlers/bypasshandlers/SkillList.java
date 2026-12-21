@@ -61,7 +61,7 @@ public class SkillList implements IBypassHandler
 			try
 			{
 				final String id = command.substring(9).trim();
-				if (id.length() != 0)
+				if (!id.isEmpty())
 				{
 					Folk.showSkillList(player, target.asNpc(), PlayerClass.getPlayerClass(Integer.parseInt(id)));
 				}
@@ -106,7 +106,6 @@ public class SkillList implements IBypassHandler
 							}
 							classCheck = classCheck.getParent();
 						}
-						classCheck = null;
 					}
 					else
 					{
@@ -124,7 +123,7 @@ public class SkillList implements IBypassHandler
 			}
 			catch (Exception e)
 			{
-				LOGGER.log(Level.WARNING, "Exception in " + getClass().getSimpleName(), e);
+				LOGGER.log(Level.WARNING, e, () -> "Exception in " + getClass().getSimpleName());
 			}
 		}
 		else

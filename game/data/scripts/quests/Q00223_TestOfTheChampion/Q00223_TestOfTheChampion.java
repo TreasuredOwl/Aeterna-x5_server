@@ -32,6 +32,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00223_TestOfTheChampion extends Quest
 {
+	private static final String LASTATTACKER = "lastAttacker";
+
 	// NPCs
 	private static final int TRADER_GROOT = 30093;
 	private static final int CAPTAIN_MOUEN = 30196;
@@ -124,9 +126,7 @@ public class Q00223_TestOfTheChampion extends Quest
 				}
 				break;
 			}
-			case "30624-05.htm":
-			case "30196-02.html":
-			case "30625-02.html":
+			case "30624-05.htm", "30196-02.html", "30625-02.html":
 			{
 				htmltext = event;
 				break;
@@ -198,6 +198,10 @@ public class Q00223_TestOfTheChampion extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -216,7 +220,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						case 0:
 						{
-							npc.getVariables().set("lastAttacker", attacker.getObjectId());
+							npc.getVariables().set(LASTATTACKER, attacker.getObjectId());
 							if (hasQuestItems(attacker, WHITE_ROSE_INSIGNIA) && (getQuestItemsCount(attacker, HARPYS_EGG) < 30) && getRandomBoolean())
 							{
 								if (getRandom(10) < 7)
@@ -237,6 +241,10 @@ public class Q00223_TestOfTheChampion extends Quest
 							npc.setScriptValue(2);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -246,7 +254,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						case 0:
 						{
-							npc.getVariables().set("lastAttacker", attacker.getObjectId());
+							npc.getVariables().set(LASTATTACKER, attacker.getObjectId());
 							if (hasQuestItems(attacker, MOUENS_1ST_ORDER) && (getQuestItemsCount(attacker, ROAD_RATMAN_HEAD) < 10) && getRandomBoolean())
 							{
 								if (getRandom(10) < 7)
@@ -267,6 +275,10 @@ public class Q00223_TestOfTheChampion extends Quest
 							npc.setScriptValue(2);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -276,7 +288,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					{
 						case 0:
 						{
-							npc.getVariables().set("lastAttacker", attacker.getObjectId());
+							npc.getVariables().set(LASTATTACKER, attacker.getObjectId());
 							if (hasQuestItems(attacker, IRON_ROSE_RING) && (getQuestItemsCount(attacker, BLOODY_AXE_HEAD) < 10) && getRandomBoolean())
 							{
 								addAttackDesire(addSpawn(BLOODY_AXE_ELITE, npc, true, 0, false), attacker);
@@ -289,7 +301,15 @@ public class Q00223_TestOfTheChampion extends Quest
 							npc.setScriptValue(2);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -304,8 +324,7 @@ public class Q00223_TestOfTheChampion extends Quest
 		{
 			switch (npc.getId())
 			{
-				case HARPY:
-				case HARPY_MATRIARCH:
+				case HARPY, HARPY_MATRIARCH:
 				{
 					if (hasQuestItems(killer, WHITE_ROSE_INSIGNIA) && (getQuestItemsCount(killer, HARPYS_EGG) < 30))
 					{
@@ -368,8 +387,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					}
 					break;
 				}
-				case ROAD_SCAVENGER:
-				case ROAD_COLLECTOR:
+				case ROAD_SCAVENGER, ROAD_COLLECTOR:
 				{
 					if (hasQuestItems(killer, MOUENS_1ST_ORDER) && (getQuestItemsCount(killer, ROAD_RATMAN_HEAD) < 10))
 					{
@@ -386,12 +404,7 @@ public class Q00223_TestOfTheChampion extends Quest
 					}
 					break;
 				}
-				case LETO_LIZARDMAN:
-				case LETO_LIZARDMAN_ARCHER:
-				case LETO_LIZARDMAN_SOLDIER:
-				case LETO_LIZARDMAN_WARRIOR:
-				case LETO_LIZARDMAN_SHAMAN:
-				case LETO_LIZARDMAN_OCERLORD:
+				case LETO_LIZARDMAN, LETO_LIZARDMAN_ARCHER, LETO_LIZARDMAN_SOLDIER, LETO_LIZARDMAN_WARRIOR, LETO_LIZARDMAN_SHAMAN, LETO_LIZARDMAN_OCERLORD:
 				{
 					if (hasQuestItems(killer, MOUENS_2ND_ORDER) && (getQuestItemsCount(killer, LETO_LIZARDMAN_FANG) < 10))
 					{
@@ -423,6 +436,10 @@ public class Q00223_TestOfTheChampion extends Quest
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -613,14 +630,15 @@ public class Q00223_TestOfTheChampion extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == VETERAN_ASCALON))
 		{
-			if (npc.getId() == VETERAN_ASCALON)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

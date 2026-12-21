@@ -33,6 +33,8 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00503_PursuitOfClanAmbition extends Quest
 {
+	private static final String DESPAWN = "DESPAWN";
+
 	// NPCs
 	private static final int HEAD_BLACKSMITH_KUSTO = 30512;
 	private static final int MARTIEN = 30645;
@@ -180,7 +182,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					addAttackDesire(wyrm1, player);
 					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
 					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					startQuestTimer(DESPAWN, 10000, npc, player);
 					htmltext = event;
 				}
 				else if (qs.isMemoState(2100) || qs.isMemoState(2111) || qs.isMemoState(2110) || qs.isMemoState(2101))
@@ -189,7 +191,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					addAttackDesire(wyrm1, player);
 					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
 					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					startQuestTimer(DESPAWN, 10000, npc, player);
 					htmltext = "30761-03.html";
 				}
 				break;
@@ -205,7 +207,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					addAttackDesire(wyrm1, player);
 					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
 					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					startQuestTimer(DESPAWN, 10000, npc, player);
 					htmltext = event;
 				}
 				else if (qs.isMemoState(2100) || qs.isMemoState(2111) || qs.isMemoState(2011) || qs.isMemoState(2110))
@@ -214,7 +216,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					addAttackDesire(wyrm1, player);
 					final Npc wyrm2 = addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
 					addAttackDesire(wyrm2, player);
-					startQuestTimer("DESPAWN", 10000, npc, player);
+					startQuestTimer(DESPAWN, 10000, npc, player);
 					htmltext = "30762-03.html";
 				}
 				break;
@@ -292,17 +294,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30645-06.html":
-			case "30760-05.html":
-			case "30760-06.html":
-			case "30760-07.html":
-			case "30760-21.html":
-			case "30764-05.html":
-			case "30765-02.html":
-			case "30765-05a.html":
-			case "30766-03.html":
-			case "30868-03.html":
-			case "30868-06a.html":
+			case "30645-06.html", "30760-05.html", "30760-06.html", "30760-07.html", "30760-21.html", "30764-05.html", "30765-02.html", "30765-05a.html", "30766-03.html", "30868-03.html", "30868-06a.html":
 			{
 				htmltext = event;
 				break;
@@ -315,9 +307,13 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				kalis.broadcastPacket(new NpcSay(kalis, ChatType.NPC_GENERAL, NpcStringId.AMBITION_AND_POWER));
 				break;
 			}
-			case "DESPAWN":
+			case DESPAWN:
 			{
 				npc.deleteMe();
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -353,8 +349,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 		
 		switch (npc.getId())
 		{
-			case DRAKE:
-			case DRAKE2:
+			case DRAKE, DRAKE2:
 			{
 				if ((leaderQS.getMemoState() >= 2000) || (leaderQS.getMemoState() < 3000))
 				{
@@ -363,8 +358,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 				}
 				break;
 			}
-			case THUNDER_WYRM:
-			case THUNDER_WYRM2:
+			case THUNDER_WYRM, THUNDER_WYRM2:
 			{
 				if ((leaderQS.getMemoState() >= 2000) || (leaderQS.getMemoState() < 3000))
 				{
@@ -429,6 +423,10 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					final Npc coffer = addSpawn(IMPERIAL_COFFER, npc.getX(), npc.getY(), npc.getZ(), 0, true, 180000);
 					coffer.broadcastPacket(new NpcSay(coffer, ChatType.NPC_GENERAL, NpcStringId.CURSE_OF_THE_GODS_ON_THE_ONE_THAT_DEFILES_THE_PROPERTY_OF_THE_EMPIRE));
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -794,6 +792,10 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 						}
 						break;
 					}
+				}
+				default:
+				{
+					break;
 				}
 			}
 		}

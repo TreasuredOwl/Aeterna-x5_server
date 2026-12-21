@@ -57,13 +57,16 @@ import quests.Q00179_IntoTheLargeCavern.Q00179_IntoTheLargeCavern;
  */
 public class NornilsGarden extends AbstractInstance
 {
+	private static final String HTML_N_32330_08 = "32330-08.html";
+	private static final String CORRECT = "correct";
+
 	protected class NornilsWorld extends InstanceWorld
 	{
-		protected Npc first_npc = null;
-		protected boolean spawned_1 = false;
-		protected boolean spawned_2 = false;
-		protected boolean spawned_3 = false;
-		protected boolean spawned_4 = false;
+		protected Npc firstNpc = null;
+		protected boolean spawned1 = false;
+		protected boolean spawned2 = false;
+		protected boolean spawned3 = false;
+		protected boolean spawned4 = false;
 	}
 	
 	// NPCs
@@ -286,10 +289,10 @@ public class NornilsGarden extends AbstractInstance
 		instance.setExitLoc(new Location(player));
 		instance.setAllowSummon(false);
 		instance.setDuration(DURATION_TIME * 60000);
-		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
+		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000L);
 		final int instanceId = newWorld.getInstanceId();
 		LOGGER.info("Nornils Garden: started, Instance: " + instanceId + " created by player: " + player.getName());
-		newWorld.first_npc = addSpawn(18362, -109702, 74696, -12528, 49568, false, 0, false, newWorld.getInstanceId());
+		newWorld.firstNpc = addSpawn(18362, -109702, 74696, -12528, 49568, false, 0, false, newWorld.getInstanceId());
 		final Door door = instance.getDoor(16200010);
 		if (door != null)
 		{
@@ -313,16 +316,12 @@ public class NornilsGarden extends AbstractInstance
 	private void spawn1(Npc npc)
 	{
 		final InstanceWorld inst = InstanceManager.getInstance().getWorld(npc);
-		if (inst instanceof NornilsWorld)
+		if ((inst instanceof NornilsWorld world) && (npc.equals(world.firstNpc) && !world.spawned1))
 		{
-			final NornilsWorld world = ((NornilsWorld) inst);
-			if (npc.equals(world.first_npc) && !world.spawned_1)
+			world.spawned1 = true;
+			for (int[] mob : GROUP_1)
 			{
-				world.spawned_1 = true;
-				for (int[] mob : GROUP_1)
-				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
-				}
+				addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
 			}
 		}
 	}
@@ -330,16 +329,12 @@ public class NornilsGarden extends AbstractInstance
 	private void spawn2(Npc npc)
 	{
 		final InstanceWorld inst = InstanceManager.getInstance().getWorld(npc);
-		if (inst instanceof NornilsWorld)
+		if ((inst instanceof NornilsWorld world) && (!world.spawned2))
 		{
-			final NornilsWorld world = ((NornilsWorld) inst);
-			if (!world.spawned_2)
+			world.spawned2 = true;
+			for (int[] mob : GROUP_2)
 			{
-				world.spawned_2 = true;
-				for (int[] mob : GROUP_2)
-				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
-				}
+				addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
 			}
 		}
 	}
@@ -347,16 +342,12 @@ public class NornilsGarden extends AbstractInstance
 	private void spawn3(Creature creature)
 	{
 		final InstanceWorld inst = InstanceManager.getInstance().getWorld(creature);
-		if (inst instanceof NornilsWorld)
+		if ((inst instanceof NornilsWorld world) && (!world.spawned3))
 		{
-			final NornilsWorld world = ((NornilsWorld) inst);
-			if (!world.spawned_3)
+			world.spawned3 = true;
+			for (int[] mob : GROUP_3)
 			{
-				world.spawned_3 = true;
-				for (int[] mob : GROUP_3)
-				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
-				}
+				addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
 			}
 		}
 	}
@@ -364,23 +355,19 @@ public class NornilsGarden extends AbstractInstance
 	private void spawn4(Creature creature)
 	{
 		final InstanceWorld inst = InstanceManager.getInstance().getWorld(creature);
-		if (inst instanceof NornilsWorld)
+		if ((inst instanceof NornilsWorld world) && (!world.spawned4))
 		{
-			final NornilsWorld world = ((NornilsWorld) inst);
-			if (!world.spawned_4)
+			world.spawned4 = true;
+			for (int[] mob : GROUP_4)
 			{
-				world.spawned_4 = true;
-				for (int[] mob : GROUP_4)
-				{
-					addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
-				}
+				addSpawn(mob[0], mob[1], mob[2], mob[3], mob[4], false, 0, false, world.getInstanceId());
 			}
 		}
 	}
 	
 	public void openDoor(QuestState st, Player player, int doorId)
 	{
-		st.unset("correct");
+		st.unset(CORRECT);
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(player);
 		if (tmpworld instanceof NornilsWorld)
 		{
@@ -401,7 +388,7 @@ public class NornilsGarden extends AbstractInstance
 		if (party.getLeader() != player)
 		{
 			player.sendPacket(SystemMessageId.ONLY_A_PARTY_LEADER_CAN_MAKE_THE_REQUEST_TO_ENTER);
-			return "32330-08.html";
+			return HTML_N_32330_08;
 		}
 		boolean kamael = false;
 		// for each party member
@@ -435,7 +422,7 @@ public class NornilsGarden extends AbstractInstance
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_IN_A_LOCATION_WHICH_CANNOT_BE_ENTERED_THEREFORE_IT_CANNOT_BE_PROCESSED);
 				sm.addPcName(partyMember);
 				player.sendPacket(sm);
-				return "32330-08.html";
+				return HTML_N_32330_08;
 			}
 			if (partyMember.getRace().ordinal() == 5)
 			{
@@ -449,13 +436,13 @@ public class NornilsGarden extends AbstractInstance
 					final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_QUEST_REQUIREMENT_IS_NOT_SUFFICIENT_AND_CANNOT_BE_ENTERED);
 					sm.addPcName(partyMember);
 					player.sendPacket(sm);
-					return "32330-08.html";
+					return HTML_N_32330_08;
 				}
 			}
 		}
 		if (!kamael)
 		{
-			return "32330-08.html";
+			return HTML_N_32330_08;
 		}
 		return "ok";
 	}
@@ -517,7 +504,7 @@ public class NornilsGarden extends AbstractInstance
 			{
 				htmltext = enterInstance(npc, player);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				// Not Important.
 			}
@@ -526,18 +513,18 @@ public class NornilsGarden extends AbstractInstance
 		{
 			if (event.equalsIgnoreCase("32260-02.html") || event.equalsIgnoreCase("32261-02.html") || event.equalsIgnoreCase("32262-02.html"))
 			{
-				st.unset("correct");
+				st.unset(CORRECT);
 			}
 			else if (StringUtil.isNumeric(event))
 			{
-				int correct = st.getInt("correct");
+				int correct = st.getInt(CORRECT);
 				correct++;
-				st.set("correct", String.valueOf(correct));
+				st.set(CORRECT, String.valueOf(correct));
 				htmltext = npc.getId() + "-0" + Integer.sum(correct, 2) + ".html";
 			}
 			else if (event.equalsIgnoreCase("check"))
 			{
-				final int correct = st.getInt("correct");
+				final int correct = st.getInt(CORRECT);
 				if ((npc.getId() == 32260) && (correct == 3))
 				{
 					openDoor(st, player, 16200014);

@@ -44,14 +44,12 @@ public class Q00698_BlockTheLordsEscape extends Quest
 	{
 		final String htmltext = event;
 		final QuestState qs = player.getQuestState(getName());
-		if (qs == null)
+		if (qs != null)
 		{
-			return htmltext;
-		}
-		
-		if (event.equalsIgnoreCase("32603-03.html"))
-		{
-			qs.startQuest();
+			if (event.equalsIgnoreCase("32603-03.html"))
+			{
+				qs.startQuest();
+			}
 		}
 		return htmltext;
 	}
@@ -92,6 +90,10 @@ public class Q00698_BlockTheLordsEscape extends Quest
 				{
 					htmltext = "32603-04.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

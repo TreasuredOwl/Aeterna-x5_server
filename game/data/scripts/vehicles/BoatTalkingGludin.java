@@ -57,9 +57,7 @@ public class BoatTalkingGludin implements Runnable
 		new VehiclePathPoint(-109663, 135704, -3610, 180, 800),
 		new VehiclePathPoint(-102151, 135704, -3610, 180, 800),
 		new VehiclePathPoint(-96686, 140595, -3610, 180, 800),
-		new VehiclePathPoint(-95686, 147718, -3610, 180, 800),
-		new VehiclePathPoint(-95686, 148718, -3610, 180, 800),
-		new VehiclePathPoint(-95686, 149718, -3610, 150, 800)
+		new VehiclePathPoint(-95686, 147718, -3610, 180, 1800)
 	};
 	
 	private static final VehiclePathPoint[] GLUDIN_DOCK =
@@ -78,7 +76,7 @@ public class BoatTalkingGludin implements Runnable
 		new VehiclePathPoint(-83344, 261560, -3610, 180, 1800),
 		new VehiclePathPoint(-88344, 261660, -3610, 180, 1800),
 		new VehiclePathPoint(-92344, 261660, -3610, 150, 1800),
-		new VehiclePathPoint(-94242, 261659, -3610, 150, 1800)
+		new VehiclePathPoint(-94242, 261660, -3610, 150, 1800)
 	};
 	
 	private static final VehiclePathPoint[] TALKING_DOCK =
@@ -90,62 +88,62 @@ public class BoatTalkingGludin implements Runnable
 	private int _cycle = 0;
 	private int _shoutCount = 0;
 	
-	private final CreatureSay ARRIVED_AT_TALKING;
-	private final CreatureSay ARRIVED_AT_TALKING_2;
-	private final CreatureSay LEAVE_TALKING5;
-	private final CreatureSay LEAVE_TALKING1;
-	private final CreatureSay LEAVE_TALKING1_2;
-	private final CreatureSay LEAVE_TALKING0;
-	private final CreatureSay LEAVING_TALKING;
-	private final CreatureSay ARRIVED_AT_GLUDIN;
-	private final CreatureSay ARRIVED_AT_GLUDIN_2;
-	private final CreatureSay LEAVE_GLUDIN5;
-	private final CreatureSay LEAVE_GLUDIN1;
-	private final CreatureSay LEAVE_GLUDIN0;
-	private final CreatureSay LEAVING_GLUDIN;
-	private final CreatureSay BUSY_TALKING;
-	private final CreatureSay BUSY_GLUDIN;
+	private final CreatureSay arrivedAtTalking;
+	private final CreatureSay arrivedAtTalking2;
+	private final CreatureSay leaveTalking5;
+	private final CreatureSay leaveTalking1;
+	private final CreatureSay leaveTalking12;
+	private final CreatureSay leaveTalking0;
+	private final CreatureSay leavingTalking;
+	private final CreatureSay arrivedAtGludin;
+	private final CreatureSay arrivedAtGludin2;
+	private final CreatureSay leaveGludin5;
+	private final CreatureSay leaveGludin1;
+	private final CreatureSay leaveGludin0;
+	private final CreatureSay leavingGludin;
+	private final CreatureSay busyTalking;
+	private final CreatureSay busyGludin;
 	
-	private final CreatureSay ARRIVAL_GLUDIN10;
-	private final CreatureSay ARRIVAL_GLUDIN5;
-	private final CreatureSay ARRIVAL_GLUDIN1;
-	private final CreatureSay ARRIVAL_TALKING10;
-	private final CreatureSay ARRIVAL_TALKING5;
-	private final CreatureSay ARRIVAL_TALKING1;
+	private final CreatureSay arrivalGludin10;
+	private final CreatureSay arrivalGludin5;
+	private final CreatureSay arrivalGludin1;
+	private final CreatureSay arrivalTalking10;
+	private final CreatureSay arrivalTalking5;
+	private final CreatureSay arrivalTalking1;
 	
-	private final PlaySound TALKING_SOUND;
-	private final PlaySound GLUDIN_SOUND;
+	private final PlaySound talkingSound;
+	private final PlaySound gludinSound;
 	
 	public BoatTalkingGludin(Boat boat)
 	{
 		_boat = boat;
 		_cycle = 0;
 		
-		ARRIVED_AT_TALKING = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_HAS_ARRIVED_AT_TALKING_ISLAND_HARBOR);
-		ARRIVED_AT_TALKING_2 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_AFTER_ANCHORING_FOR_TEN_MINUTES);
-		LEAVE_TALKING5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_IN_FIVE_MINUTES);
-		LEAVE_TALKING1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_IN_ONE_MINUTE);
-		LEAVE_TALKING1_2 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THOSE_WISHING_TO_RIDE_THE_FERRY_SHOULD_MAKE_HASTE_TO_GET_ON);
-		LEAVE_TALKING0 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_BE_LEAVING_SOON_FOR_GLUDIN_HARBOR);
-		LEAVING_TALKING = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_IS_LEAVING_FOR_GLUDIN_HARBOR);
-		ARRIVED_AT_GLUDIN = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_HAS_ARRIVED_AT_GLUDIN_HARBOR);
-		ARRIVED_AT_GLUDIN_2 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_AFTER_ANCHORING_FOR_TEN_MINUTES);
-		LEAVE_GLUDIN5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_IN_FIVE_MINUTES);
-		LEAVE_GLUDIN1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_IN_ONE_MINUTE);
-		LEAVE_GLUDIN0 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_BE_LEAVING_SOON_FOR_TALKING_ISLAND_HARBOR);
-		LEAVING_GLUDIN = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_IS_LEAVING_FOR_TALKING_ISLAND_HARBOR);
-		BUSY_TALKING = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_TO_TALKING_ISLAND_HAS_BEEN_DELAYED);
-		BUSY_GLUDIN = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_TO_GLUDIN_HARBOR_HAS_BEEN_DELAYED);
+		arrivedAtTalking = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_HAS_ARRIVED_AT_TALKING_ISLAND_HARBOR);
+		arrivedAtTalking2 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_AFTER_ANCHORING_FOR_TEN_MINUTES);
+		leaveTalking5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_IN_FIVE_MINUTES);
+		leaveTalking1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_GLUDIN_HARBOR_IN_ONE_MINUTE);
+		leaveTalking12 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THOSE_WISHING_TO_RIDE_THE_FERRY_SHOULD_MAKE_HASTE_TO_GET_ON);
+		leaveTalking0 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_BE_LEAVING_SOON_FOR_GLUDIN_HARBOR);
+		leavingTalking = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_IS_LEAVING_FOR_GLUDIN_HARBOR);
+		arrivedAtGludin = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_HAS_ARRIVED_AT_GLUDIN_HARBOR);
+		arrivedAtGludin2 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_AFTER_ANCHORING_FOR_TEN_MINUTES);
+		leaveGludin5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_IN_FIVE_MINUTES);
+		leaveGludin1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_LEAVE_FOR_TALKING_ISLAND_HARBOR_IN_ONE_MINUTE);
+		leaveGludin0 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_WILL_BE_LEAVING_SOON_FOR_TALKING_ISLAND_HARBOR);
+		leavingGludin = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_IS_LEAVING_FOR_TALKING_ISLAND_HARBOR);
+		busyTalking = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_TO_TALKING_ISLAND_HAS_BEEN_DELAYED);
+		busyGludin = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_TO_GLUDIN_HARBOR_HAS_BEEN_DELAYED);
 		
-		ARRIVAL_GLUDIN10 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_ARRIVE_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_10_MINUTES);
-		ARRIVAL_GLUDIN5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_BE_ARRIVING_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_5_MINUTES);
-		ARRIVAL_GLUDIN1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_BE_ARRIVING_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_1_MINUTE);
-		ARRIVAL_TALKING10 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_10_MINUTES);
-		ARRIVAL_TALKING5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_5_MINUTES);
-		ARRIVAL_TALKING1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_1_MINUTE);
+		arrivalGludin10 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_ARRIVE_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_10_MINUTES);
+		arrivalGludin5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_BE_ARRIVING_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_5_MINUTES);
+		arrivalGludin1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_TALKING_ISLAND_WILL_BE_ARRIVING_AT_GLUDIN_HARBOR_IN_APPROXIMATELY_1_MINUTE);
+		arrivalTalking10 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_10_MINUTES);
+		arrivalTalking5 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_5_MINUTES);
+		arrivalTalking1 = new CreatureSay(ChatType.BOAT, 801, SystemMessageId.THE_FERRY_FROM_GLUDIN_HARBOR_WILL_BE_ARRIVING_AT_TALKING_ISLAND_IN_APPROXIMATELY_1_MINUTE);
 		
-		TALKING_SOUND = new PlaySound(0, "itemsound.ship_arrival_departure", 1, _boat.getObjectId(), TALKING_DOCK[0].getX(), TALKING_DOCK[0].getY(), TALKING_DOCK[0].getZ());
-		GLUDIN_SOUND = new PlaySound(0, "itemsound.ship_arrival_departure", 1, _boat.getObjectId(), GLUDIN_DOCK[0].getX(), GLUDIN_DOCK[0].getY(), GLUDIN_DOCK[0].getZ());
+		talkingSound = new PlaySound(0, "itemsound.ship_arrival_departure", 1, _boat.getObjectId(), TALKING_DOCK[0].getX(), TALKING_DOCK[0].getY(), TALKING_DOCK[0].getZ());
+		gludinSound = new PlaySound(0, "itemsound.ship_arrival_departure", 1, _boat.getObjectId(), GLUDIN_DOCK[0].getX(), GLUDIN_DOCK[0].getY(), GLUDIN_DOCK[0].getZ());
 	}
 	
 	@Override
@@ -157,27 +155,27 @@ public class BoatTalkingGludin implements Runnable
 			{
 				case 0:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_TALKING5);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveTalking5);
 					ThreadPool.schedule(this, 240000);
 					break;
 				}
 				case 1:
 				{
-					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_TALKING1, LEAVE_TALKING1_2);
+					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveTalking1, leaveTalking12);
 					ThreadPool.schedule(this, 40000);
 					break;
 				}
 				case 2:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_TALKING0);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveTalking0);
 					ThreadPool.schedule(this, 20000);
 					break;
 				}
 				case 3:
 				{
 					BoatManager.getInstance().dockShip(BoatManager.TALKING_ISLAND, false);
-					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVING_TALKING);
-					_boat.broadcastPacket(TALKING_SOUND);
+					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], leavingTalking);
+					_boat.broadcastPacket(talkingSound);
 					_boat.payForRide(1074, 1, -96777, 258970, -3623);
 					_boat.executePath(TALKING_TO_GLUDIN);
 					ThreadPool.schedule(this, 300000);
@@ -185,19 +183,19 @@ public class BoatTalkingGludin implements Runnable
 				}
 				case 4:
 				{
-					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], ARRIVAL_GLUDIN10);
+					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], arrivalGludin10);
 					ThreadPool.schedule(this, 300000);
 					break;
 				}
 				case 5:
 				{
-					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], ARRIVAL_GLUDIN5);
+					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], arrivalGludin5);
 					ThreadPool.schedule(this, 240000);
 					break;
 				}
 				case 6:
 				{
-					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], ARRIVAL_GLUDIN1);
+					BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], arrivalGludin1);
 					break;
 				}
 				case 7:
@@ -206,7 +204,7 @@ public class BoatTalkingGludin implements Runnable
 					{
 						if (_shoutCount == 0)
 						{
-							BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], BUSY_GLUDIN);
+							BoatManager.getInstance().broadcastPacket(GLUDIN_DOCK[0], TALKING_DOCK[0], busyGludin);
 						}
 						_shoutCount++;
 						if (_shoutCount > 35)
@@ -222,34 +220,34 @@ public class BoatTalkingGludin implements Runnable
 				case 8:
 				{
 					BoatManager.getInstance().dockShip(BoatManager.GLUDIN_HARBOR, true);
-					BoatManager.getInstance().broadcastPackets(GLUDIN_DOCK[0], TALKING_DOCK[0], ARRIVED_AT_GLUDIN, ARRIVED_AT_GLUDIN_2);
-					_boat.broadcastPacket(GLUDIN_SOUND);
+					BoatManager.getInstance().broadcastPackets(GLUDIN_DOCK[0], TALKING_DOCK[0], arrivedAtGludin, arrivedAtGludin2);
+					_boat.broadcastPacket(gludinSound);
 					ThreadPool.schedule(this, 300000);
 					break;
 				}
 				case 9:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_GLUDIN5);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveGludin5);
 					ThreadPool.schedule(this, 240000);
 					break;
 				}
 				case 10:
 				{
-					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_GLUDIN1, LEAVE_TALKING1_2);
+					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveGludin1, leaveTalking12);
 					ThreadPool.schedule(this, 40000);
 					break;
 				}
 				case 11:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVE_GLUDIN0);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], leaveGludin0);
 					ThreadPool.schedule(this, 20000);
 					break;
 				}
 				case 12:
 				{
 					BoatManager.getInstance().dockShip(BoatManager.GLUDIN_HARBOR, false);
-					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], LEAVING_GLUDIN);
-					_boat.broadcastPacket(GLUDIN_SOUND);
+					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], leavingGludin);
+					_boat.broadcastPacket(gludinSound);
 					_boat.payForRide(1075, 1, -90015, 150422, -3610);
 					_boat.executePath(GLUDIN_TO_TALKING);
 					ThreadPool.schedule(this, 150000);
@@ -257,19 +255,19 @@ public class BoatTalkingGludin implements Runnable
 				}
 				case 13:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], ARRIVAL_TALKING10);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], arrivalTalking10);
 					ThreadPool.schedule(this, 300000);
 					break;
 				}
 				case 14:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], ARRIVAL_TALKING5);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], arrivalTalking5);
 					ThreadPool.schedule(this, 240000);
 					break;
 				}
 				case 15:
 				{
-					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], ARRIVAL_TALKING1);
+					BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], arrivalTalking1);
 					break;
 				}
 				case 16:
@@ -278,7 +276,7 @@ public class BoatTalkingGludin implements Runnable
 					{
 						if (_shoutCount == 0)
 						{
-							BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], BUSY_TALKING);
+							BoatManager.getInstance().broadcastPacket(TALKING_DOCK[0], GLUDIN_DOCK[0], busyTalking);
 						}
 						_shoutCount++;
 						if (_shoutCount > 35)
@@ -294,9 +292,13 @@ public class BoatTalkingGludin implements Runnable
 				case 17:
 				{
 					BoatManager.getInstance().dockShip(BoatManager.TALKING_ISLAND, true);
-					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], ARRIVED_AT_TALKING, ARRIVED_AT_TALKING_2);
-					_boat.broadcastPacket(TALKING_SOUND);
+					BoatManager.getInstance().broadcastPackets(TALKING_DOCK[0], GLUDIN_DOCK[0], arrivedAtTalking, arrivedAtTalking2);
+					_boat.broadcastPacket(talkingSound);
 					ThreadPool.schedule(this, 300000);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

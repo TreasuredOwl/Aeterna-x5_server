@@ -62,82 +62,93 @@ import com.l2journey.gameserver.network.serverpackets.NpcHtmlMessage;
  */
 public class DressMeVCmd implements IVoicedCommandHandler
 {
+	private static final String SHOWVISUALCHANGE = "showVisualChange";
+	private static final String DRESS_SHIELDPAGE = "dress-shieldpage";
+	private static final String DRESS_WEAPONPAGE = "dress-weaponpage";
+	private static final String DRESS_ARMORPAGE = "dress-armorpage";
+	private static final String DRESS_CLOAKPAGE = "dress-cloakpage";
+	private static final String DRESSME_WEAPON = "dressme-weapon";
+	private static final String DRESS_HATPAGE = "dress-hatpage";
+	private static final String UNDRESSME = "undressme";
+	private static final String SHOWDRESS = "showdress";
+	private static final String HIDEDRESS = "hidedress";
+	private static final String DRESSME = "dressme";
+
 	private static final Logger LOGGER = Logger.getLogger(DressMeVCmd.class.getName());
 	
 	private static final String[] VOICED_COMMANDS =
 	{
-		"dressme",
-		"undressme",
+		DRESSME,
+		UNDRESSME,
 		
 		"dressinfo",
 		
-		"showdress",
-		"hidedress",
+		SHOWDRESS,
+		HIDEDRESS,
 		
 		"dressme-armor",
 		"dress-armor",
-		"dress-armorpage",
+		DRESS_ARMORPAGE,
 		"undressme-armor",
 		
 		"dressme-cloak",
 		"dress-cloak",
-		"dress-cloakpage",
+		DRESS_CLOAKPAGE,
 		"undressme-cloak",
 		
 		"dressme-shield",
 		"dress-shield",
-		"dress-shieldpage",
+		DRESS_SHIELDPAGE,
 		"undressme-shield",
 		
-		"dressme-weapon",
+		DRESSME_WEAPON,
 		"dress-weapon",
-		"dress-weaponpage",
+		DRESS_WEAPONPAGE,
 		"undressme-weapon",
 		
 		"dressme-hat",
 		"dress-hat",
-		"dress-hatpage",
+		DRESS_HATPAGE,
 		"undressme-hat"
 	};
 	
-	private final int ITEMS_PER_PAGE = 6;
+	private static final int ITEMS_PER_PAGE = 6;
 	
-	String index_path = "data/html/dressme/index.htm";
-	String info_path = "data/html/dressme/info.htm";
-	String undressme_path = "data/html/dressme/undressme.htm";
+	String indexPath = "data/html/dressme/index.htm";
+	String infoPath = "data/html/dressme/info.htm";
+	String undressmePath = "data/html/dressme/undressme.htm";
 	
-	String index_armor_path = "data/html/dressme/index-armor.htm";
-	String template_armor_path = "data/html/dressme/template-armor.htm";
+	String indexArmorPath = "data/html/dressme/index-armor.htm";
+	String templateArmorPath = "data/html/dressme/template-armor.htm";
 	
-	String index_cloak = "data/html/dressme/index-cloak.htm";
-	String template_cloak_path = "data/html/dressme/template-cloak.htm";
+	String indexCloak = "data/html/dressme/index-cloak.htm";
+	String templateCloakPath = "data/html/dressme/template-cloak.htm";
 	
-	String index_shield_path = "data/html/dressme/index-shield.htm";
-	String template_shield_path = "data/html/dressme/template-shield.htm";
+	String indexShieldPath = "data/html/dressme/index-shield.htm";
+	String templateShieldPath = "data/html/dressme/template-shield.htm";
 	
-	String index_weapon_path = "data/html/dressme/index-weapon.htm";
-	String template_weapon_path = "data/html/dressme/template-weapon.htm";
+	String indexWeaponPath = "data/html/dressme/index-weapon.htm";
+	String templateWeaponPath = "data/html/dressme/template-weapon.htm";
 	
-	String index_hat_path = "data/html/dressme/index-hat.htm";
-	String template_hat_path = "data/html/dressme/template-hat.htm";
+	String indexHatPath = "data/html/dressme/index-hat.htm";
+	String templateHatPath = "data/html/dressme/template-hat.htm";
 	
-	String dress_cloak_path = "data/html/dressme/dress-cloak.htm";
-	String dress_shield_path = "data/html/dressme/dress-shield.htm";
-	String dress_armor_path = "data/html/dressme/dress-armor.htm";
-	String dress_weapon_path = "data/html/dressme/dress-weapon.htm";
-	String dress_hat_path = "data/html/dressme/dress-hat.htm";
+	String dressCloakPath = "data/html/dressme/dress-cloak.htm";
+	String dressShieldPath = "data/html/dressme/dress-shield.htm";
+	String dressArmorPath = "data/html/dressme/dress-armor.htm";
+	String dressWeaponPath = "data/html/dressme/dress-weapon.htm";
+	String dressHatPath = "data/html/dressme/dress-hat.htm";
 	
 	/**
-	 * Implementation of the "dressme" command.
+	 * Implementation of the DRESSME command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_Dressme(Player player, String params)
+	private boolean command_Dressme(Player player)
 	{
-		String html = HtmCache.getInstance().getHtm(player, index_path);
-		html = html.replace("<?show_hide?>", !player.getVarB("showVisualChange") ? "Show visual equip on other player!" : "Hide visual equip on other player!");
-		html = html.replace("<?show_hide_b?>", !player.getVarB("showVisualChange") ? "showdress" : "hidedress");
+		String html = HtmCache.getInstance().getHtm(player, indexPath);
+		html = html.replace("<?show_hide?>", !player.getVarB(SHOWVISUALCHANGE) ? "Show visual equip on other player!" : "Hide visual equip on other player!");
+		html = html.replace("<?show_hide_b?>", !player.getVarB(SHOWVISUALCHANGE) ? SHOWDRESS : HIDEDRESS);
 		
 		sendHtml(player, html);
 		return true;
@@ -159,14 +170,14 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			return false;
 		}
 		
-		String html = HtmCache.getInstance().getHtm(player, index_armor_path);
-		String template = HtmCache.getInstance().getHtm(player, template_armor_path);
+		String html = HtmCache.getInstance().getHtm(player, indexArmorPath);
+		String template = HtmCache.getInstance().getHtm(player, templateArmorPath);
 		String block = "";
 		String list = "";
 		
 		String[] param = args.split(" ");
 		
-		final int page = param[0].length() > 0 ? Integer.parseInt(param[0]) : 1;
+		final int page = !param[0].isEmpty() ? Integer.parseInt(param[0]) : 1;
 		final int perpage = ITEMS_PER_PAGE;
 		int counter = 0;
 		
@@ -259,13 +270,13 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			player.sendMessage("Error: Cloak must be equiped!");
 			return false;
 		}
-		String html = HtmCache.getInstance().getHtm(player, index_cloak);
-		String template = HtmCache.getInstance().getHtm(player, template_cloak_path);
+		String html = HtmCache.getInstance().getHtm(player, indexCloak);
+		String template = HtmCache.getInstance().getHtm(player, templateCloakPath);
 		String block = "";
 		String list = "";
 		String[] param = args.split(" ");
 		
-		final int page = param[0].length() > 0 ? Integer.parseInt(param[0]) : 1;
+		final int page = !param[0].isEmpty() ? Integer.parseInt(param[0]) : 1;
 		final int perpage = ITEMS_PER_PAGE;
 		int counter = 0;
 		
@@ -349,13 +360,13 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			return false;
 		}
 		
-		String html = HtmCache.getInstance().getHtm(player, index_shield_path);
-		String template = HtmCache.getInstance().getHtm(player, template_shield_path);
+		String html = HtmCache.getInstance().getHtm(player, indexShieldPath);
+		String template = HtmCache.getInstance().getHtm(player, templateShieldPath);
 		String block = "";
 		String list = "";
 		String[] param = args.split(" ");
 		
-		final int page = param[0].length() > 0 ? Integer.parseInt(param[0]) : 1;
+		final int page = !param[0].isEmpty() ? Integer.parseInt(param[0]) : 1;
 		final int perpage = ITEMS_PER_PAGE;
 		int counter = 0;
 		
@@ -424,7 +435,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dressme-weapon" command.
+	 * Implementation of the DRESSME_WEAPON command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -439,13 +450,13 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			return false;
 		}
 		
-		String html = HtmCache.getInstance().getHtm(player, index_weapon_path);
-		String template = HtmCache.getInstance().getHtm(player, template_weapon_path);
+		String html = HtmCache.getInstance().getHtm(player, indexWeaponPath);
+		String template = HtmCache.getInstance().getHtm(player, templateWeaponPath);
 		String block = "";
 		String list = "";
 		String[] param = args.split(" ");
 		
-		final int page = param[0].length() > 0 ? Integer.parseInt(param[0]) : 1;
+		final int page = !param[0].isEmpty() ? Integer.parseInt(param[0]) : 1;
 		final int perpage = ITEMS_PER_PAGE;
 		int counter = 0;
 		
@@ -542,13 +553,13 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			return false;
 		}
 		
-		String html = HtmCache.getInstance().getHtm(player, index_hat_path);
-		String template = HtmCache.getInstance().getHtm(player, template_hat_path);
+		String html = HtmCache.getInstance().getHtm(player, indexHatPath);
+		String template = HtmCache.getInstance().getHtm(player, templateHatPath);
 		String block = "";
 		String list = "";
 		String[] param = args.split(" ");
 		
-		final int page = param[0].length() > 0 ? Integer.parseInt(param[0]) : 1;
+		final int page = !param[0].isEmpty() ? Integer.parseInt(param[0]) : 1;
 		final int perpage = ITEMS_PER_PAGE;
 		int counter = 0;
 		
@@ -624,7 +635,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dress-armorpage" command.
+	 * Implementation of the DRESS_ARMORPAGE command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -644,12 +655,12 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		final ItemTemplate chestTemplate = itemData.getTemplate(dress.getChest());
 		if (chestTemplate == null)
 		{
-			LOGGER.warning("The DressMe Armor Set id '" + armorSetId + "' is mapped to an invalid chest piece id: " + dress.getChest() + ".");
+			LOGGER.warning(() -> "The DressMe Armor Set id '" + armorSetId + "' is mapped to an invalid chest piece id: " + dress.getChest() + ".");
 			player.sendMessage("Error: The selected armor is invalid!");
 			return false;
 		}
 		
-		String html = HtmCache.getInstance().getHtm(player, dress_armor_path);
+		String html = HtmCache.getInstance().getHtm(player, dressArmorPath);
 		final Inventory inv = player.getInventory();
 		
 		final Item my_chest = inv.getPaperdollItem(Inventory.PAPERDOLL_CHEST);
@@ -716,7 +727,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dress-cloakpage" command.
+	 * Implementation of the DRESS_CLOAKPAGE command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -728,7 +739,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		DressMeCloakData cloak = DressMeCloakHolder.getInstance().getCloak(set);
 		if (cloak != null)
 		{
-			String html = HtmCache.getInstance().getHtm(player, dress_cloak_path);
+			String html = HtmCache.getInstance().getHtm(player, dressCloakPath);
 			
 			Inventory inv = player.getInventory();
 			Item my_cloak = inv.getPaperdollItem(Inventory.PAPERDOLL_CLOAK);
@@ -750,7 +761,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dress-shieldpage" command.
+	 * Implementation of the DRESS_SHIELDPAGE command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -762,7 +773,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		DressMeShieldData shield = DressMeShieldHolder.getInstance().getShield(set);
 		if (shield != null)
 		{
-			String html = HtmCache.getInstance().getHtm(player, dress_shield_path);
+			String html = HtmCache.getInstance().getHtm(player, dressShieldPath);
 			
 			Inventory inv = player.getInventory();
 			Item my_shield = inv.getPaperdollItem(Inventory.PAPERDOLL_LHAND);
@@ -784,7 +795,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dress-weaponpage" command.
+	 * Implementation of the DRESS_WEAPONPAGE command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -796,7 +807,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		DressMeWeaponData weapon = DressMeWeaponHolder.getInstance().getWeapon(set);
 		if (weapon != null)
 		{
-			String html = HtmCache.getInstance().getHtm(player, dress_weapon_path);
+			String html = HtmCache.getInstance().getHtm(player, dressWeaponPath);
 			
 			Inventory inv = player.getInventory();
 			Item my_weapon = inv.getPaperdollItem(Inventory.PAPERDOLL_RHAND);
@@ -818,7 +829,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	}
 	
 	/**
-	 * Implementation of the "dress-hatpage" command.
+	 * Implementation of the DRESS_HATPAGE command.
 	 * @param player The instance of the player that used the command.
 	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
@@ -830,20 +841,23 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		DressMeHatData hat = DressMeHatHolder.getInstance().getHat(set);
 		if (hat != null)
 		{
-			String html = HtmCache.getInstance().getHtm(player, dress_hat_path);
+			String html = HtmCache.getInstance().getHtm(player, dressHatPath);
 			
 			Inventory inv = player.getInventory();
 			
 			Item my_hat = null;
 			switch (hat.getSlot())
 			{
-				case 1: // HAIR
-				case 3: // FULL HAIR
+				case 1, 3: // HAIR; FULL HAIR
 					my_hat = inv.getPaperdollItem(Inventory.PAPERDOLL_HAIR);
 					break;
 				case 2: // HAIR2
 					my_hat = inv.getPaperdollItem(Inventory.PAPERDOLL_HAIR2);
 					break;
+				default:
+				{
+					break;
+				}
 			}
 			
 			html = html.replace("{my_hat_icon}", my_hat == null ? "icon.NOIMAGE" : my_hat.getTemplate().getIcon());
@@ -866,12 +880,11 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	/**
 	 * Implementation of the "dressinfo" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_dressinfo(Player player, String params)
+	private boolean command_dressinfo(Player player)
 	{
-		String html = HtmCache.getInstance().getHtm(player, info_path);
+		String html = HtmCache.getInstance().getHtm(player, infoPath);
 		sendHtml(player, html);
 		return true;
 	}
@@ -898,7 +911,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (chest == null)
 		{
 			player.sendMessage("Error: Chest must be equiped.");
-			useVoicedCommand("dress-armorpage", player, args);
+			useVoicedCommand(DRESS_ARMORPAGE, player, args);
 			return false;
 		}
 		
@@ -908,7 +921,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			if ((chest.getTemplate().getBodyPart() != visual.getBodyPart()) && (visual.getBodyPart() != ItemTemplate.SLOT_ALLDRESS))
 			{
 				player.sendMessage("Error: You can't change visual in full armor type not full armors.");
-				useVoicedCommand("dress-armorpage", player, args);
+				useVoicedCommand(DRESS_ARMORPAGE, player, args);
 				return false;
 			}
 		}
@@ -917,7 +930,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (!ArmorSetData.getInstance().isArmorSet(chest.getId()))
 		{
 			player.sendMessage("Error: You can't visualize current set.");
-			useVoicedCommand("dress-armorpage", player, args);
+			useVoicedCommand(DRESS_ARMORPAGE, player, args);
 			return false;
 		}
 		
@@ -925,14 +938,14 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if ((armoSet == null) || !armoSet.containAll(player))
 		{
 			player.sendMessage("Error: You can't visualize, set is not complete.");
-			useVoicedCommand("dress-armorpage", player, args);
+			useVoicedCommand(DRESS_ARMORPAGE, player, args);
 			return false;
 		}
 		
 		if (!chest.getArmorItem().getItemType().getDescription().equals(dress.getType()))
 		{
 			player.sendMessage("Error: You can't visualize current set.");
-			useVoicedCommand("dress-armorpage", player, args);
+			useVoicedCommand(DRESS_ARMORPAGE, player, args);
 			return false;
 		}
 		
@@ -969,7 +982,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			}
 			player.broadcastUserInfo();
 		}
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
@@ -992,7 +1005,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (cloak == null)
 		{
 			player.sendMessage("Error: Cloak must be equiped.");
-			useVoicedCommand("dress-cloakpage", player, args);
+			useVoicedCommand(DRESS_CLOAKPAGE, player, args);
 			return false;
 		}
 		
@@ -1002,7 +1015,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, cloak, cloak_data.getCloakId());
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
@@ -1025,7 +1038,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (shield == null)
 		{
 			player.sendMessage("Error: Shield must be equiped.");
-			useVoicedCommand("dress-shieldpage", player, args);
+			useVoicedCommand(DRESS_SHIELDPAGE, player, args);
 			return false;
 		}
 		
@@ -1035,7 +1048,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, shield, shield_data.getShieldId());
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
@@ -1058,14 +1071,14 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (weapon == null)
 		{
 			player.sendMessage("Error: Weapon must be equiped.");
-			useVoicedCommand("dress-weaponpage", player, args);
+			useVoicedCommand(DRESS_WEAPONPAGE, player, args);
 			return false;
 		}
 		
 		if (!weapon.getItemType().toString().equals(weapon_data.getType()))
 		{
 			player.sendMessage("Error: Weapon must be equals type.");
-			useVoicedCommand("dressme-weapon", player, null);
+			useVoicedCommand(DRESSME_WEAPON, player, null);
 			return false;
 		}
 		
@@ -1075,7 +1088,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, weapon, weapon_data.getId());
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
@@ -1096,19 +1109,22 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		Item hat = null;
 		switch (hat_data.getSlot())
 		{
-			case 1: // HAIR
-			case 3: // FULL HAIR
+			case 1, 3: // HAIR; FULL HAIR
 				hat = inv.getPaperdollItem(Inventory.PAPERDOLL_HAIR);
 				break;
 			case 2: // HAIR2
 				hat = inv.getPaperdollItem(Inventory.PAPERDOLL_HAIR2);
 				break;
+			default:
+			{
+				break;
+			}
 		}
 		
 		if (hat == null)
 		{
 			player.sendMessage("Error: Hat must be equiped.");
-			useVoicedCommand("dress-hatpage", player, args);
+			useVoicedCommand(DRESS_HATPAGE, player, args);
 			return false;
 		}
 		
@@ -1116,7 +1132,7 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		if (hat.getTemplate().getBodyPart() != visual.getBodyPart())
 		{
 			player.sendMessage("Error: You can't change visual on different hat types!");
-			useVoicedCommand("dress-hatpage", player, args);
+			useVoicedCommand(DRESS_HATPAGE, player, args);
 			return false;
 		}
 		
@@ -1126,21 +1142,20 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, hat, hat_data.getHatId());
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
 	/**
-	 * Implementation of the "undressme" command.
+	 * Implementation of the UNDRESSME command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme(Player player, String params)
+	private boolean command_undressme(Player player)
 	{
-		String html = HtmCache.getInstance().getHtm(player, undressme_path);
-		html = html.replace("<?show_hide?>", !player.getVarB("showVisualChange") ? "Show visual equip on other player!" : "Hide visual equip on other player!");
-		html = html.replace("<?show_hide_b?>", !player.getVarB("showVisualChange") ? "showdress" : "hidedress");
+		String html = HtmCache.getInstance().getHtm(player, undressmePath);
+		html = html.replace("<?show_hide?>", !player.getVarB(SHOWVISUALCHANGE) ? "Show visual equip on other player!" : "Hide visual equip on other player!");
+		html = html.replace("<?show_hide_b?>", !player.getVarB(SHOWVISUALCHANGE) ? SHOWDRESS : HIDEDRESS);
 		
 		sendHtml(player, html);
 		return true;
@@ -1149,10 +1164,9 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	/**
 	 * Implementation of the "undressme-armor" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme_armor(Player player, String params)
+	private boolean command_undressme_armor(Player player)
 	{
 		Inventory inv = player.getInventory();
 		Item chest = inv.getPaperdollItem(Inventory.PAPERDOLL_CHEST);
@@ -1178,17 +1192,16 @@ public class DressMeVCmd implements IVoicedCommandHandler
 		}
 		
 		player.broadcastUserInfo();
-		useVoicedCommand("undressme", player, null);
+		useVoicedCommand(UNDRESSME, player, null);
 		return true;
 	}
 	
 	/**
 	 * Implementation of the "undressme-cloak" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme_cloak(Player player, String params)
+	private boolean command_undressme_cloak(Player player)
 	{
 		Item cloak = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_CLOAK);
 		if (cloak != null)
@@ -1196,17 +1209,16 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, cloak, 0);
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("undressme", player, null);
+		useVoicedCommand(UNDRESSME, player, null);
 		return true;
 	}
 	
 	/**
 	 * Implementation of the "undressme-shield" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme_shield(Player player, String params)
+	private boolean command_undressme_shield(Player player)
 	{
 		Item shield = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_LHAND);
 		if (shield != null)
@@ -1214,17 +1226,16 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, shield, 0);
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("undressme", player, null);
+		useVoicedCommand(UNDRESSME, player, null);
 		return true;
 	}
 	
 	/**
 	 * Implementation of the "undressme-weapon" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme_weapon(Player player, String params)
+	private boolean command_undressme_weapon(Player player)
 	{
 		Item weapon = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_RHAND);
 		if (weapon != null)
@@ -1232,17 +1243,16 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, weapon, 0);
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("undressme", player, null);
+		useVoicedCommand(UNDRESSME, player, null);
 		return true;
 	}
 	
 	/**
 	 * Implementation of the "undressme-hat" command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_undressme_hat(Player player, String params)
+	private boolean command_undressme_hat(Player player)
 	{
 		Item slot = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_HAIR);
 		if (slot == null)
@@ -1255,35 +1265,33 @@ public class DressMeVCmd implements IVoicedCommandHandler
 			DressMeHandler.visuality(player, slot, 0);
 		}
 		player.broadcastUserInfo();
-		useVoicedCommand("undressme", player, null);
+		useVoicedCommand(UNDRESSME, player, null);
 		return true;
 	}
 	
 	/**
-	 * Implementation of the "showdress" command.
+	 * Implementation of the SHOWDRESS command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_showdress(Player player, String params)
+	private boolean command_showdress(Player player)
 	{
-		player.setVar("showVisualChange", "true");
+		player.setVar(SHOWVISUALCHANGE, "true");
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
 	/**
-	 * Implementation of the "hidedress" command.
+	 * Implementation of the HIDEDRESS command.
 	 * @param player The instance of the player that used the command.
-	 * @param params The params required by the command.
 	 * @return TRUE if the command was successful, FALSE otherwise.
 	 */
-	private boolean command_hidedress(Player player, String params)
+	private boolean command_hidedress(Player player)
 	{
-		player.setVar("showVisualChange", "false");
+		player.setVar(SHOWVISUALCHANGE, "false");
 		player.broadcastUserInfo();
-		useVoicedCommand("dressme", player, null);
+		useVoicedCommand(DRESSME, player, null);
 		return true;
 	}
 	
@@ -1292,30 +1300,30 @@ public class DressMeVCmd implements IVoicedCommandHandler
 	{
 		switch (command)
 		{
-			case "dressme":
-				return command_Dressme(player, params);
+			case DRESSME:
+				return command_Dressme(player);
 			case "dressme-armor":
 				return command_dressme_armor(player, params);
 			case "dressme-cloak":
 				return command_dressme_cloak(player, params);
 			case "dressme-shield":
 				return command_dressme_shield(player, params);
-			case "dressme-weapon":
+			case DRESSME_WEAPON:
 				return command_dressme_weapon(player, params);
 			case "dressme-hat":
 				return command_dressme_hat(player, params);
-			case "dress-armorpage":
+			case DRESS_ARMORPAGE:
 				return command_dress_armorpage(player, params);
-			case "dress-cloakpage":
+			case DRESS_CLOAKPAGE:
 				return command_dress_cloakpage(player, params);
-			case "dress-shieldpage":
+			case DRESS_SHIELDPAGE:
 				return command_dress_shieldpage(player, params);
-			case "dress-weaponpage":
+			case DRESS_WEAPONPAGE:
 				return command_dress_weaponpage(player, params);
-			case "dress-hatpage":
+			case DRESS_HATPAGE:
 				return command_dress_hatpage(player, params);
 			case "dressinfo":
-				return command_dressinfo(player, params);
+				return command_dressinfo(player);
 			case "dress-armor":
 				return command_dress_armor(player, params);
 			case "dress-cloak":
@@ -1326,22 +1334,22 @@ public class DressMeVCmd implements IVoicedCommandHandler
 				return command_dress_weapon(player, params);
 			case "dress-hat":
 				return command_dress_hat(player, params);
-			case "undressme":
-				return command_undressme(player, params);
+			case UNDRESSME:
+				return command_undressme(player);
 			case "undressme-armor":
-				return command_undressme_armor(player, params);
+				return command_undressme_armor(player);
 			case "undressme-cloak":
-				return command_undressme_cloak(player, params);
+				return command_undressme_cloak(player);
 			case "undressme-shield":
-				return command_undressme_shield(player, params);
+				return command_undressme_shield(player);
 			case "undressme-weapon":
-				return command_undressme_weapon(player, params);
+				return command_undressme_weapon(player);
 			case "undressme-hat":
-				return command_undressme_hat(player, params);
-			case "showdress":
-				return command_showdress(player, params);
-			case "hidedress":
-				return command_hidedress(player, params);
+				return command_undressme_hat(player);
+			case SHOWDRESS:
+				return command_showdress(player);
+			case HIDEDRESS:
+				return command_hidedress(player);
 			default:
 				return false;
 		}

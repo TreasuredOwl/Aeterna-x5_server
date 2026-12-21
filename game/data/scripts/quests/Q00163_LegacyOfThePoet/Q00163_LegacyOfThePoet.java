@@ -64,8 +64,7 @@ public class Q00163_LegacyOfThePoet extends Quest
 		{
 			switch (event)
 			{
-				case "30220-03.html":
-				case "30220-04.html":
+				case "30220-03.html", "30220-04.html":
 				{
 					htmltext = event;
 					break;
@@ -74,6 +73,10 @@ public class Q00163_LegacyOfThePoet extends Quest
 				{
 					qs.startQuest();
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -147,7 +150,21 @@ public class Q00163_LegacyOfThePoet extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getRace() != Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30220-02.htm" : "30220-01.htm" : "30220-00.htm";
+				if ((player.getRace() != Race.DARK_ELF))
+				{
+					if ((player.getLevel() >= MIN_LEVEL))
+					{
+						htmltext = "30220-02.htm";
+					}
+					else
+					{
+						htmltext = "30220-01.htm";
+					}
+				}
+				else
+				{
+					htmltext = "30220-00.htm";
+				}
 				break;
 			}
 			case State.STARTED:
@@ -168,6 +185,10 @@ public class Q00163_LegacyOfThePoet extends Quest
 			case State.COMPLETED:
 			{
 				htmltext = getAlreadyCompletedMsg(player);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

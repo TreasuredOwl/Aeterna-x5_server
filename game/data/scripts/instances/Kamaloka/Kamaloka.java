@@ -605,7 +605,7 @@ public class Kamaloka extends AbstractInstance
 		instance.setAllowSummon(false);
 		// set duration and empty destroy time
 		instance.setDuration(DURATION[index] * 60000);
-		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000);
+		instance.setEmptyDestroyTime(EMPTY_DESTROY_TIME * 60000L);
 		
 		// set index for easy access to the arrays
 		((KamaWorld) world).index = index;
@@ -814,9 +814,8 @@ public class Kamaloka extends AbstractInstance
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpWorld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpWorld instanceof KamaWorld)
+		if (tmpWorld instanceof KamaWorld world)
 		{
-			final KamaWorld world = (KamaWorld) tmpWorld;
 			final int objectId = npc.getObjectId();
 			
 			// first room was spawned ? is shaman killed ?

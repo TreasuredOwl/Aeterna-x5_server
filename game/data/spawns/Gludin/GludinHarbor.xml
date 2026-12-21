@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="GludinHarbor">
+		<npc id="31569" x="-91328" y="149392" z="-3625" heading="16000" respawnDelay="60" /> <!-- Cyano -->
+		<npc id="30387" x="-91792" y="149968" z="-3629" heading="0" respawnDelay="60" /> <!-- Clancy -->
+		<npc id="30424" x="-92310" y="154223" z="-3284" heading="57344" respawnDelay="60" /> <!-- Allana -->
+	</spawn>
+</list>

@@ -61,6 +61,8 @@ import com.l2journey.gameserver.util.HtmlUtil;
  */
 public class NpcViewMod implements IBypassHandler
 {
+	private static final String PH_RESPAWN = "%respawn%";
+
 	private static final String[] COMMANDS =
 	{
 		"NpcViewMod"
@@ -92,7 +94,7 @@ public class NpcViewMod implements IBypassHandler
 					{
 						target = World.getInstance().findObject(Integer.parseInt(st.nextToken()));
 					}
-					catch (NumberFormatException e)
+					catch (NumberFormatException _)
 					{
 						return false;
 					}
@@ -132,11 +134,11 @@ public class NpcViewMod implements IBypassHandler
 					final int page = st.hasMoreElements() ? Integer.parseInt(st.nextToken()) : 0;
 					sendNpcDropList(player, npc, dropListType, page);
 				}
-				catch (NumberFormatException e)
+				catch (NumberFormatException _)
 				{
 					return false;
 				}
-				catch (IllegalArgumentException e)
+				catch (IllegalArgumentException _)
 				{
 					LOGGER.warning("Bypass[NpcViewMod] unknown drop list scope: " + dropListTypeString);
 					return false;
@@ -152,7 +154,7 @@ public class NpcViewMod implements IBypassHandler
 					{
 						target = World.getInstance().findObject(Integer.parseInt(st.nextToken()));
 					}
-					catch (NumberFormatException e)
+					catch (NumberFormatException _)
 					{
 						return false;
 					}
@@ -180,7 +182,7 @@ public class NpcViewMod implements IBypassHandler
 					{
 						target = World.getInstance().findObject(Integer.parseInt(st.nextToken()));
 					}
-					catch (NumberFormatException e)
+					catch (NumberFormatException _)
 					{
 						return false;
 					}
@@ -197,6 +199,10 @@ public class NpcViewMod implements IBypassHandler
 				}
 				
 				sendAggroListView(player, npc);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -221,7 +227,7 @@ public class NpcViewMod implements IBypassHandler
 		final Spawn npcSpawn = npc.getSpawn();
 		if ((npcSpawn == null) || (npcSpawn.getRespawnMinDelay() == 0))
 		{
-			html.replace("%respawn%", "None");
+			html.replace(PH_RESPAWN, "None");
 		}
 		else
 		{
@@ -246,11 +252,11 @@ public class NpcViewMod implements IBypassHandler
 			final String timeUnitName = timeUnit.name().charAt(0) + timeUnit.name().toLowerCase().substring(1);
 			if (npcSpawn.hasRespawnRandom())
 			{
-				html.replace("%respawn%", minRespawnDelay + "-" + maxRespawnDelay + " " + timeUnitName);
+				html.replace(PH_RESPAWN, minRespawnDelay + "-" + maxRespawnDelay + " " + timeUnitName);
 			}
 			else
 			{
-				html.replace("%respawn%", minRespawnDelay + " " + timeUnitName);
+				html.replace(PH_RESPAWN, minRespawnDelay + " " + timeUnitName);
 			}
 		}
 		
@@ -362,7 +368,7 @@ public class NpcViewMod implements IBypassHandler
 		return sb.toString();
 	}
 	
-	private void sendNpcDropList(Player player, Npc npc, DropType dropType, int pageValue)
+	public static void sendNpcDropList(Player player, Npc npc, DropType dropType, int pageValue)
 	{
 		List<DropHolder> dropList = null;
 		if (dropType == DropType.SPOIL)
@@ -398,7 +404,7 @@ public class NpcViewMod implements IBypassHandler
 			return;
 		}
 		
-		Collections.sort(dropList, (d1, d2) -> Integer.valueOf(d1.getItemId()).compareTo(Integer.valueOf(d2.getItemId())));
+		Collections.sort(dropList, (d1, d2) -> Integer.compare(d1.getItemId(), d2.getItemId()));
 		
 		int pages = dropList.size() / DROP_LIST_ITEMS_PER_PAGE;
 		if ((DROP_LIST_ITEMS_PER_PAGE * pages) < dropList.size())

@@ -39,6 +39,8 @@ import quests.Q00192_SevenSignsSeriesOfDoubt.Q00192_SevenSignsSeriesOfDoubt;
  */
 public class Q00193_SevenSignsDyingMessage extends Quest
 {
+	private static final String DESPAWN = "despawn";
+
 	// NPCs
 	private static final int SHILENS_EVIL_THOUGHTS = 27343;
 	private static final int HOLLINT = 30191;
@@ -67,7 +69,7 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && "despawn".equals(event))
+		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && DESPAWN.equals(event))
 		{
 			if (!npc.isDead())
 			{
@@ -94,9 +96,7 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 				htmltext = event;
 				break;
 			}
-			case "32569-02.html":
-			case "32569-03.html":
-			case "32569-04.html":
+			case "32569-02.html", "32569-03.html", "32569-04.html":
 			{
 				if (qs.isCond(1) && hasQuestItems(player, JACOBS_NECKLACE))
 				{
@@ -125,8 +125,7 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 				}
 				break;
 			}
-			case "32569-10.html":
-			case "32569-11.html":
+			case "32569-10.html", "32569-11.html":
 			{
 				if (qs.isCond(5) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -163,13 +162,13 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 					final NpcSay ns = new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.S1_THAT_STRANGER_MUST_BE_DEFEATED_HERE_IS_THE_ULTIMATE_HELP);
 					ns.addStringParameter(player.getName());
 					npc.broadcastPacket(ns);
-					startQuestTimer("heal", 30000 - getRandom(20000), npc, player);
+					startQuestTimer("heal", 30000L - getRandom(20000), npc, player);
 					final Monster monster = addSpawn(SHILENS_EVIL_THOUGHTS, 82425, 47232, -3216, 0, false, 0, false).asMonster();
 					monster.broadcastPacket(new NpcSay(monster.getObjectId(), ChatType.NPC_GENERAL, monster.getId(), NpcStringId.YOU_ARE_NOT_THE_OWNER_OF_THAT_ITEM));
 					monster.setRunning();
 					monster.addDamageHate(player, 0, 999);
 					monster.getAI().setIntention(Intention.ATTACK, player);
-					startQuestTimer("despawn", 300000, monster, null);
+					startQuestTimer(DESPAWN, 300000, monster, null);
 				}
 				break;
 			}
@@ -186,7 +185,7 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 					npc.setTarget(player);
 					npc.doCast(NPC_HEAL.getSkill());
 				}
-				startQuestTimer("heal", 30000 - getRandom(20000), npc, player);
+				startQuestTimer("heal", 30000L - getRandom(20000), npc, player);
 				break;
 			}
 			case "reward":
@@ -204,6 +203,10 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 						htmltext = "level_check.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -228,7 +231,7 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 		}
 		
 		isBusy = false;
-		cancelQuestTimers("despawn");
+		cancelQuestTimers(DESPAWN);
 		cancelQuestTimers("heal");
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.S1_YOU_MAY_HAVE_WON_THIS_TIME_BUT_NEXT_TIME_I_WILL_SURELY_CAPTURE_YOU).addStringParameter(partyMember.getName()));
 	}
@@ -304,6 +307,10 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -321,6 +328,10 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 								htmltext = "32570-03.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -332,7 +343,15 @@ public class Q00193_SevenSignsDyingMessage extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

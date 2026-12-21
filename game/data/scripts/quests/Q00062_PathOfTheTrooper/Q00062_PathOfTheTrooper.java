@@ -91,6 +91,10 @@ public class Q00062_PathOfTheTrooper extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -144,6 +148,10 @@ public class Q00062_PathOfTheTrooper extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 	}
@@ -189,9 +197,7 @@ public class Q00062_PathOfTheTrooper extends Quest
 				{
 					switch (qs.getCond())
 					{
-						case 1:
-						case 2:
-						case 3:
+						case 1, 2, 3:
 						{
 							htmltext = "32197-07.html";
 							break;
@@ -232,6 +238,10 @@ public class Q00062_PathOfTheTrooper extends Quest
 								player.sendPacket(new SocialAction(player.getObjectId(), 3));
 								htmltext = "32197-10.html";
 							}
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -282,17 +292,22 @@ public class Q00062_PathOfTheTrooper extends Quest
 							htmltext = "32194-07.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == MASTER_GWAIN))
 		{
-			if (npc.getId() == MASTER_GWAIN)
-			{
-				htmltext = "32197-05.html";
-			}
+			htmltext = "32197-05.html";
 		}
 		return htmltext;
 	}

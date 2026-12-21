@@ -41,6 +41,8 @@ import ai.AbstractNpcAI;
  */
 public class FameManager extends AbstractNpcAI
 {
+	private static final String HTML_N_01 = "-01.html";
+
 	// Npc
 	private static final int[] FAME_MANAGER =
 	{
@@ -67,12 +69,7 @@ public class FameManager extends AbstractNpcAI
 		String htmltext = null;
 		switch (event)
 		{
-			case "36479.html":
-			case "36479-02.html":
-			case "36479-07.html":
-			case "36480.html":
-			case "36480-02.html":
-			case "36480-07.html":
+			case "36479.html", "36479-02.html", "36479-07.html", "36480.html", "36480-02.html", "36480-07.html":
 			{
 				htmltext = event;
 				break;
@@ -90,7 +87,7 @@ public class FameManager extends AbstractNpcAI
 					}
 					else
 					{
-						htmltext = npc.getId() + "-01.html";
+						htmltext = npc.getId() + HTML_N_01;
 					}
 				}
 				else
@@ -114,13 +111,17 @@ public class FameManager extends AbstractNpcAI
 					}
 					else
 					{
-						htmltext = npc.getId() + "-01.html";
+						htmltext = npc.getId() + HTML_N_01;
 					}
 				}
 				else
 				{
 					htmltext = npc.getId() + "-03.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -130,7 +131,7 @@ public class FameManager extends AbstractNpcAI
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		return ((player.getFame() > 0) && (player.getLevel() >= MIN_LEVEL) && (player.getPlayerClass().level() >= CLASS_LEVEL)) ? npc.getId() + ".html" : npc.getId() + "-01.html";
+		return ((player.getFame() > 0) && (player.getLevel() >= MIN_LEVEL) && (player.getPlayerClass().level() >= CLASS_LEVEL)) ? npc.getId() + ".html" : npc.getId() + HTML_N_01;
 	}
 	
 	public static void main(String[] args)

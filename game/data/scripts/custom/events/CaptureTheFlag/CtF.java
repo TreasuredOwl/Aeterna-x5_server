@@ -103,6 +103,13 @@ import com.l2journey.gameserver.util.MapUtil;
  */
 public class CtF extends Event
 {
+	private static final String KICKPLAYERWARNING = "KickPlayerWarning";
+	private static final String PH_ENEMYTEAM = "%enemyteam%";
+	private static final String KICKPLAYER = "KickPlayer";
+	private static final String ENDFIGHT = "EndFight";
+	private static final String PH_PLAYER = "%player%";
+	private static final String PH_TEAM = "%team%";
+
 	enum EventState
 	{
 		INACTIVE,
@@ -201,8 +208,8 @@ public class CtF extends Event
 	private static InstanceWorld PVP_WORLD = null;
 	private static Npc MANAGER_NPC_INSTANCE = null;
 	private static boolean TEAM_FORFEIT = false;
-	private final Lock BLUE_LOCK = new ReentrantLock();
-	private final Lock RED_LOCK = new ReentrantLock();
+	private final Lock blueLock = new ReentrantLock();
+	private final Lock redLock = new ReentrantLock();
 	
 	private CtF()
 	{
@@ -249,6 +256,10 @@ public class CtF extends Event
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				});
@@ -265,7 +276,7 @@ public class CtF extends Event
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
 			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+			LOGGER.info(() -> "Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 		}
 	}
 	
@@ -339,7 +350,6 @@ public class CtF extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						else
@@ -349,7 +359,6 @@ public class CtF extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						
@@ -494,20 +503,20 @@ public class CtF extends Event
 					}
 				}
 				// Spawn managers.
-				addSpawn(MANAGER, BLUE_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
-				addSpawn(MANAGER, RED_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
+				addSpawn(MANAGER, BLUE_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
+				addSpawn(MANAGER, RED_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
 				// Initialize scores.
 				BLUE_SCORE = 0;
 				RED_SCORE = 0;
 				// Initialize scoreboard.
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 60000, null, null);
+				startQuestTimer("5", (WAIT_TIME * 60000) - 5000L, null, null);
+				startQuestTimer("4", (WAIT_TIME * 60000) - 4000L, null, null);
+				startQuestTimer("3", (WAIT_TIME * 60000) - 3000L, null, null);
+				startQuestTimer("2", (WAIT_TIME * 60000) - 2000L, null, null);
+				startQuestTimer("1", (WAIT_TIME * 60000) - 1000L, null, null);
+				startQuestTimer("StartFight", WAIT_TIME * 60000L, null, null);
 				break;
 			}
 			case "StartFight":
@@ -519,8 +528,8 @@ public class CtF extends Event
 				PVP_WORLD.openDoor(RED_DOOR_ID);
 				
 				// Spawn the flags
-				FLAG_BLUE_SPAWN = addSpawn(BLUE_TEAM_HEADQUARTERS, BLUE_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
-				FLAG_RED_SPAWN = addSpawn(RED_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
+				FLAG_BLUE_SPAWN = addSpawn(BLUE_TEAM_HEADQUARTERS, BLUE_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
+				FLAG_RED_SPAWN = addSpawn(RED_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
 				
 				// add event FIGHT_TIME
 				for (Player participant : PLAYER_LIST)
@@ -530,20 +539,20 @@ public class CtF extends Event
 				// Send message.
 				broadcastScreenMessageWithEffect("Capture The Flag Event Started - Go to flags!", 5);
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000L, null, null);
+				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000L, null, null);
+				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000L, null, null);
+				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000L, null, null);
+				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000L, null, null);
+				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000L, null, null);
+				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000L, null, null);
+				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000L, null, null);
+				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000L, null, null);
+				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000L, null, null);
+				startQuestTimer(ENDFIGHT, FIGHT_TIME * 60000L, null, null);
 				break;
 			}
-			case "EndFight":
+			case ENDFIGHT:
 			{
 				// Close doors.
 				PVP_WORLD.closeDoor(BLUE_DOOR_ID);
@@ -724,16 +733,7 @@ public class CtF extends Event
 				}
 				break;
 			}
-			case "10":
-			case "9":
-			case "8":
-			case "7":
-			case "6":
-			case "5":
-			case "4":
-			case "3":
-			case "2":
-			case "1":
+			case "10", "9", "8", "7", "6", "5", "4", "3", "2", "1":
 			{
 				broadcastScreenMessage(event, 4);
 				break;
@@ -754,9 +754,13 @@ public class CtF extends Event
 				player.sendPacket(html);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		// Activity timer.
-		if (event.startsWith("KickPlayer") && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
+		if (event.startsWith(KICKPLAYER) && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
 		{
 			if (event.contains("Warning"))
 			{
@@ -842,9 +846,9 @@ public class CtF extends Event
 						// team flag is missing
 						final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 						html.setFile(player, HTML_PATH + "flag_friendly.html");
-						html.replace("%enemyteam%", enemyteam);
-						html.replace("%team%", team);
-						html.replace("%player%", player.getName());
+						html.replace(PH_ENEMYTEAM, enemyteam);
+						html.replace(PH_TEAM, team);
+						html.replace(PH_PLAYER, player.getName());
 						player.sendPacket(html);
 					}
 					else
@@ -852,9 +856,9 @@ public class CtF extends Event
 						// go get the flag
 						final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 						html.setFile(player, HTML_PATH + "flag_friendly_missing.html");
-						html.replace("%enemyteam%", enemyteam);
-						html.replace("%team%", team);
-						html.replace("%player%", player.getName());
+						html.replace(PH_ENEMYTEAM, enemyteam);
+						html.replace(PH_TEAM, team);
+						html.replace(PH_PLAYER, player.getName());
 						player.sendPacket(html);
 					}
 				}
@@ -865,8 +869,8 @@ public class CtF extends Event
 						// enemy flag enemy is missing
 						final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 						html.setFile(player, HTML_PATH + "flag_enemy_missing.html");
-						html.replace("%enemyteam%", enemyteam);
-						html.replace("%player%", CtF.getTeamCarrier(player).getName());
+						html.replace(PH_ENEMYTEAM, enemyteam);
+						html.replace(PH_PLAYER, CtF.getTeamCarrier(player).getName());
 						player.sendPacket(html);
 					}
 					else
@@ -878,7 +882,7 @@ public class CtF extends Event
 						}
 						else
 						{
-							Lock locked = (BLUE_TEAM.contains(player) ? BLUE_LOCK : RED_LOCK);
+							Lock locked = (BLUE_TEAM.contains(player) ? blueLock : redLock);
 							boolean lockAcquired = locked.tryLock();
 							if (lockAcquired)
 							{
@@ -887,9 +891,9 @@ public class CtF extends Event
 									// player has flag
 									final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 									html.setFile(player, HTML_PATH + "flag_enemy.html");
-									html.replace("%enemyteam%", enemyteam);
-									html.replace("%team%", team);
-									html.replace("%player%", player.getName());
+									html.replace(PH_ENEMYTEAM, enemyteam);
+									html.replace(PH_TEAM, team);
+									html.replace(PH_PLAYER, player.getName());
 									player.sendPacket(html);
 									
 									// take flag
@@ -983,8 +987,8 @@ public class CtF extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING.getSkillId()))
@@ -1079,12 +1083,38 @@ public class CtF extends Event
 	
 	private static String getParticipantTeamName(Player player)
 	{
-		return (BLUE_TEAM.contains(player) ? BLUE_TEAM_NAME : (RED_TEAM.contains(player) ? RED_TEAM_NAME : ""));
+		final String teamName;
+		if (BLUE_TEAM.contains(player))
+		{
+			teamName = BLUE_TEAM_NAME;
+		}
+		else if (RED_TEAM.contains(player))
+		{
+			teamName = RED_TEAM_NAME;
+		}
+		else
+		{
+			teamName = "";
+		}
+		return teamName;
 	}
 	
 	private static String getParticipantEnemyTeamName(Player player)
 	{
-		return (BLUE_TEAM.contains(player) ? RED_TEAM_NAME : (RED_TEAM.contains(player) ? BLUE_TEAM_NAME : ""));
+		final String enemyTeamName;
+		if (BLUE_TEAM.contains(player))
+		{
+			enemyTeamName = RED_TEAM_NAME;
+		}
+		else if (RED_TEAM.contains(player))
+		{
+			enemyTeamName = BLUE_TEAM_NAME;
+		}
+		else
+		{
+			enemyTeamName = "";
+		}
+		return enemyTeamName;
 	}
 	
 	private static Set<Player> getParticipantTeam(Player player)
@@ -1123,7 +1153,7 @@ public class CtF extends Event
 	
 	private static boolean playerIsCarrier(Player player)
 	{
-		return ((player == BLUE_TEAM_CARRIER) || (player == RED_TEAM_CARRIER)) ? true : false;
+		return ((player == BLUE_TEAM_CARRIER) || (player == RED_TEAM_CARRIER));
 	}
 	
 	private static int getEnemyTeamFlagId(Player player)
@@ -1227,12 +1257,12 @@ public class CtF extends Event
 	
 	private void addLogoutListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, this::onPlayerLogout, this));
 	}
 	
 	private void addDeathListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, this::onPlayerDeath, this));
 	}
 	
 	public static void increasePoints(Player player)
@@ -1269,10 +1299,10 @@ public class CtF extends Event
 	
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
+		cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+		cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
+		startQuestTimer(KICKPLAYER + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
+		startQuestTimer(KICKPLAYERWARNING + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
 	}
 	
 	private void manageForfeit()
@@ -1288,8 +1318,8 @@ public class CtF extends Event
 		cancelQuestTimer("3", null, null);
 		cancelQuestTimer("2", null, null);
 		cancelQuestTimer("1", null, null);
-		cancelQuestTimer("EndFight", null, null);
-		startQuestTimer("EndFight", 10000, null, null);
+		cancelQuestTimer(ENDFIGHT, null, null);
+		startQuestTimer(ENDFIGHT, 10000, null, null);
 		broadcastScreenMessageWithEffect("Enemy team forfeit!", 7);
 	}
 	
@@ -1385,8 +1415,8 @@ public class CtF extends Event
 		BLUE_TEAM.clear();
 		RED_TEAM.clear();
 		// Spawn event manager.
-		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000L);
+		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000L, null, null);
 		// Send message to players.
 		Broadcast.toAllOnlinePlayers("CtF Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
 		Broadcast.toAllOnlinePlayers("CtF Event: You can register at Giran CtF Event Manager.");
@@ -1471,12 +1501,12 @@ public class CtF extends Event
 	{
 		if (BLUE_TEAM.contains(player))
 		{
-			FLAG_RED_SPAWN = addSpawn(RED_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
+			FLAG_RED_SPAWN = addSpawn(RED_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
 		}
 		
 		if (RED_TEAM.contains(player))
 		{
-			FLAG_BLUE_SPAWN = addSpawn(BLUE_TEAM_HEADQUARTERS, BLUE_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
+			FLAG_BLUE_SPAWN = addSpawn(BLUE_TEAM_HEADQUARTERS, BLUE_TEAM_HEADQUARTERS_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
 		}
 	}
 	

@@ -63,10 +63,7 @@ public class Q00708_PathToBecomingALordGludio extends Quest
 		addStartNpc(SAYRES);
 		addKillId(MOBS);
 		addTalkId(SAYRES, PINTER, BATHIS);
-		_questItemIds = new int[]
-		{
-			HEADLESS_KNIGHT_ARMOR
-		};
+		registerQuestItems(HEADLESS_KNIGHT_ARMOR);
 	}
 	
 	@Override
@@ -157,6 +154,10 @@ public class Q00708_PathToBecomingALordGludio extends Quest
 					npc.broadcastPacket(packet);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -300,6 +301,10 @@ public class Q00708_PathToBecomingALordGludio extends Quest
 				{
 					htmltext = "30332-04.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

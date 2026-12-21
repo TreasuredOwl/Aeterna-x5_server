@@ -56,6 +56,10 @@ import quests.Q00695_DefendTheHallOfSuffering.Q00695_DefendTheHallOfSuffering;
 
 public class HallOfSufferingDefence extends AbstractNpcAI
 {
+	private static final String SPAWNBOSSGUARDS = "spawnBossGuards";
+	private static final String ISTWINSEPARATED = "isTwinSeparated";
+	private static final String RESSURECTTWIN = "ressurectTwin";
+
 	private class HSDWorld extends InstanceWorld
 	{
 		public HSDWorld()
@@ -299,6 +303,10 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 			{
 				return ROOM_5_MOBS;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return new int[][] {};
 	}
@@ -358,10 +366,6 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 		// Notify Creature AI
 		boss.getAI().notifyAction(Action.DEATH);
 		
-		// if (boss.getWorldRegion() != null)
-		// {
-		// boss.getWorldRegion().onDeath(boss);
-		// }
 	}
 	
 	@Override
@@ -382,10 +386,9 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSDWorld)
+		if (tmpworld instanceof HSDWorld world)
 		{
-			final HSDWorld world = (HSDWorld) tmpworld;
-			if (event.equalsIgnoreCase("spawnBossGuards"))
+			if (event.equalsIgnoreCase(SPAWNBOSSGUARDS))
 			{
 				if (!world.klanikus.isInCombat() && !world.klodekus.isInCombat())
 				{
@@ -399,9 +402,9 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 					mob = addSpawn(getRandomEntry(TWIN_MOBIDS), TWIN_SPAWNS[1][1], TWIN_SPAWNS[1][2], TWIN_SPAWNS[1][3], 0, false, 0, false, npc.getInstanceId());
 					mob.asAttackable().addDamageHate(npc.asAttackable().getMostHated(), 0, 1);
 				}
-				startQuestTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc, null);
+				startQuestTimer(SPAWNBOSSGUARDS, BOSS_MINION_SPAWN_TIME, npc, null);
 			}
-			else if (event.equalsIgnoreCase("isTwinSeparated"))
+			else if (event.equalsIgnoreCase(ISTWINSEPARATED))
 			{
 				if (LocationUtil.checkIfInRange(500, world.klanikus, world.klodekus, false))
 				{
@@ -413,9 +416,9 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 					world.klanikus.setInvul(true);
 					world.klodekus.setInvul(true);
 				}
-				startQuestTimer("isTwinSeparated", 10000, npc, null);
+				startQuestTimer(ISTWINSEPARATED, 10000, npc, null);
 			}
-			else if (event.equalsIgnoreCase("ressurectTwin"))
+			else if (event.equalsIgnoreCase(RESSURECTTWIN))
 			{
 				final Skill skill = SkillData.getInstance().getSkill(5824, 1);
 				final Npc aliveTwin = (world.klanikus == npc ? world.klodekus : world.klanikus);
@@ -445,9 +448,8 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSDWorld)
+		if (tmpworld instanceof HSDWorld world)
 		{
-			final HSDWorld world = (HSDWorld) tmpworld;
 			if (!world.isBossesAttacked)
 			{
 				world.isBossesAttacked = true;
@@ -469,8 +471,8 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 						}
 					}
 				}
-				startQuestTimer("spawnBossGuards", BOSS_MINION_SPAWN_TIME, npc, null);
-				startQuestTimer("isTwinSeparated", 10000, npc, null);
+				startQuestTimer(SPAWNBOSSGUARDS, BOSS_MINION_SPAWN_TIME, npc, null);
+				startQuestTimer(ISTWINSEPARATED, 10000, npc, null);
 			}
 			else if (damage >= npc.getCurrentHp())
 			{
@@ -480,7 +482,7 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 					world.klanikus.doDie(attacker);
 					world.klodekus.doDie(attacker);
 				}
-				else if (((HSDWorld) tmpworld).klodekus.isDead())
+				else if (world.klodekus.isDead())
 				{
 					world.klodekus.setDead(false);
 					world.klodekus.doDie(attacker);
@@ -489,7 +491,7 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 				else
 				{
 					bossSimpleDie(npc);
-					startQuestTimer("ressurectTwin", BOSS_RESSURECT_TIME, npc, null);
+					startQuestTimer(RESSURECTTWIN, BOSS_RESSURECT_TIME, npc, null);
 				}
 			}
 		}
@@ -499,9 +501,8 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HSDWorld)
+		if (tmpworld instanceof HSDWorld world)
 		{
-			final HSDWorld world = (HSDWorld) tmpworld;
 			
 			if (npc.getId() == TUMOR_ALIVE)
 			{
@@ -572,9 +573,9 @@ public class HallOfSufferingDefence extends AbstractNpcAI
 				
 				world.klanikus = null;
 				world.klodekus = null;
-				cancelQuestTimers("ressurectTwin");
-				cancelQuestTimers("spawnBossGuards");
-				cancelQuestTimers("isTwinSeparated");
+				cancelQuestTimers(RESSURECTTWIN);
+				cancelQuestTimers(SPAWNBOSSGUARDS);
+				cancelQuestTimers(ISTWINSEPARATED);
 				addSpawn(TEPIOS, TEPIOS_SPAWN[0], TEPIOS_SPAWN[1], TEPIOS_SPAWN[2], 0, false, 0, false, world.getInstanceId());
 				
 				for (Player killer : world.getAllowed())

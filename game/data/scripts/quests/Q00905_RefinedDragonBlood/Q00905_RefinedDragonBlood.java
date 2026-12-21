@@ -116,9 +116,7 @@ public class Q00905_RefinedDragonBlood extends Quest
 		{
 			switch (event)
 			{
-				case "32864-04.htm":
-				case "32864-09.html":
-				case "32864-10.html":
+				case "32864-04.htm", "32864-09.html", "32864-10.html":
 				{
 					htmltext = event;
 					break;
@@ -143,6 +141,10 @@ public class Q00905_RefinedDragonBlood extends Quest
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					qs.exitQuest(QuestType.DAILY, true);
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -190,6 +192,10 @@ public class Q00905_RefinedDragonBlood extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -204,6 +210,10 @@ public class Q00905_RefinedDragonBlood extends Quest
 					qs.setState(State.CREATED);
 					htmltext = (player.getLevel() < MIN_LEVEL) ? "32864-02.html" : "32864-01.htm";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

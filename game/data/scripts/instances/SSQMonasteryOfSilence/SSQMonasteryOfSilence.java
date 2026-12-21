@@ -1,16 +1,16 @@
 /*
  * Copyright (c) 2025 L2Journey Project
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -18,13 +18,13 @@
  * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
- * 
+ *
  * ---
- * 
- * Portions of this software are derived from the L2JMobius Project, 
- * shared under the MIT License. The original license terms are preserved where 
+ *
+ * Portions of this software are derived from the L2JMobius Project,
+ * shared under the MIT License. The original license terms are preserved where
  * applicable..
- * 
+ *
  */
 package instances.SSQMonasteryOfSilence;
 
@@ -52,6 +52,10 @@ import quests.Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.Q10296_SevenSignsOne
  */
 public class SSQMonasteryOfSilence extends AbstractInstance
 {
+	private static final String ELCADIA = "elcadia";
+	private static final String FOLLOW = "FOLLOW";
+	private static final String DIALOG = "DIALOG";
+	
 	// NPCs
 	private static final int ELCADIA_INSTANCE = 32787;
 	private static final int ERIS_EVIL_THOUGHTS = 32792;
@@ -227,16 +231,16 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				case "TELE2":
 				{
 					teleportPlayer(player, CENTRAL_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(CENTRAL_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(CENTRAL_ROOM_LOC, world.getInstanceId(), 0);
 					startQuestTimer("START_MOVIE", 2000, npc, player);
 					break;
 				}
 				case "EXIT":
 				{
-					cancelQuestTimer("FOLLOW", npc, player);
-					cancelQuestTimer("DIALOG", npc, player);
+					cancelQuestTimer(FOLLOW, npc, player);
+					cancelQuestTimer(DIALOG, npc, player);
 					teleportPlayer(player, EXIT_LOC, 0);
-					world.getParameters().getObject("elcadia", Npc.class).deleteMe();
+					world.getParameters().getObject(ELCADIA, Npc.class).deleteMe();
 					break;
 				}
 				case "START_MOVIE":
@@ -247,40 +251,40 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				case "BACK":
 				{
 					teleportPlayer(player, BACK_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(BACK_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(BACK_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "EAST":
 				{
 					teleportPlayer(player, EAST_WATCHERS_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(EAST_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(EAST_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "WEST":
 				{
 					teleportPlayer(player, WEST_WATCHERS_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(WEST_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(WEST_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "NORTH":
 				{
 					teleportPlayer(player, NORTH_WATCHERS_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(NORTH_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(NORTH_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "SOUTH":
 				{
 					teleportPlayer(player, SOUTH_WATCHERS_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(SOUTH_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(SOUTH_WATCHERS_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "CENTER":
 				{
 					teleportPlayer(player, CENTRAL_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(CENTRAL_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(CENTRAL_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
-				case "FOLLOW":
+				case FOLLOW:
 				{
 					npc.setRunning();
 					npc.getAI().startFollow(player);
@@ -289,10 +293,10 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 						npc.doCast(getRandomEntry(BUFFS).getSkill());
 					}
 					
-					startQuestTimer("FOLLOW", 5000, npc, player);
+					startQuestTimer(FOLLOW, 5000, npc, player);
 					break;
 				}
-				case "DIALOG":
+				case DIALOG:
 				{
 					final QuestState qs10294 = player.getQuestState(Q10294_SevenSignsToTheMonasteryOfSilence.class.getSimpleName());
 					final QuestState qs10295 = player.getQuestState(Q10295_SevenSignsSolinasTomb.class.getSimpleName());
@@ -306,13 +310,13 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 						npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(ELCADIA_DIALOGS_Q010295));
 					}
 					
-					startQuestTimer("DIALOG", 10000, npc, player);
+					startQuestTimer(DIALOG, 10000, npc, player);
 					break;
 				}
 				case "ENTER_Q10295":
 				{
 					teleportPlayer(player, START_LOC_Q10295, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(START_LOC_Q10295, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(START_LOC_Q10295, world.getInstanceId(), 0);
 					startQuestTimer("START_MOVIE_Q10295", 2000, npc, player);
 					break;
 				}
@@ -324,19 +328,19 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				case "CASKET_ROOM":
 				{
 					teleportPlayer(player, CASKET_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(CASKET_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(CASKET_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "SOLINAS_RESTING_PLACE":
 				{
 					teleportPlayer(player, SOLINAS_RESTING_PLACE_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(SOLINAS_RESTING_PLACE_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(SOLINAS_RESTING_PLACE_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "ERIS_OFFICE":
 				{
 					teleportPlayer(player, START_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(START_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(START_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "OPEN_DOORS":
@@ -350,7 +354,7 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				case "DIRECTORS_ROOM":
 				{
 					teleportPlayer(player, DIRECTORS_ROOM_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(DIRECTORS_ROOM_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(DIRECTORS_ROOM_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "USE_SCROLL":
@@ -438,19 +442,23 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				{
 					playMovie(player, Movie.SSQ2_BOSS_OPENING);
 					startQuestTimer("TELEPORT_SPACE", 60000, npc, player);
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(ELCADIA_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(ELCADIA_LOC, world.getInstanceId(), 0);
 					break;
 				}
 				case "TELEPORT_SPACE":
 				{
 					teleportPlayer(player, SPACE_LOC, world.getInstanceId());
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(SPACE_LOC, world.getInstanceId(), 0);
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(SPACE_LOC, world.getInstanceId(), 0);
 					addSpawn(ETIS_VAN_ETINA, ETIS_VAN_ETINA_LOC, false, 0, false, world.getInstanceId());
 					break;
 				}
 				case "TELEPORT_TO_PLAYER":
 				{
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(player.getX(), player.getY(), player.getZ(), 0, world.getInstanceId());
+					world.getParameters().getObject(ELCADIA, Npc.class).teleToLocation(player.getX(), player.getY(), player.getZ(), 0, world.getInstanceId());
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -467,10 +475,7 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 		{
 			switch (npc.getId())
 			{
-				case GUARDIAN_OF_THE_TOMB_1:
-				case GUARDIAN_OF_THE_TOMB_2:
-				case GUARDIAN_OF_THE_TOMB_3:
-				case GUARDIAN_OF_THE_TOMB_4:
+				case GUARDIAN_OF_THE_TOMB_1, GUARDIAN_OF_THE_TOMB_2, GUARDIAN_OF_THE_TOMB_3, GUARDIAN_OF_THE_TOMB_4:
 				{
 					final int deadTombGuardianCount = world.getParameters().getInt("deadTombGuardianCount", 0) + 1;
 					world.setParameter("deadTombGuardianCount", deadTombGuardianCount);
@@ -485,10 +490,7 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 					}
 					break;
 				}
-				case SOLINAS_GUARDIAN_1:
-				case SOLINAS_GUARDIAN_2:
-				case SOLINAS_GUARDIAN_3:
-				case SOLINAS_GUARDIAN_4:
+				case SOLINAS_GUARDIAN_1, SOLINAS_GUARDIAN_2, SOLINAS_GUARDIAN_3, SOLINAS_GUARDIAN_4:
 				{
 					final int deadSolinaGuardianCount = world.getParameters().getInt("deadSolinaGuardianCount", 0) + 1;
 					world.setParameter("deadSolinaGuardianCount", deadSolinaGuardianCount);
@@ -506,13 +508,22 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				case ETIS_VAN_ETINA:
 				{
 					playMovie(player, Movie.SSQ2_BOSS_CLOSING);
-					world.getParameters().getObject("elcadia", Npc.class).teleToLocation(ELCADIA_LOC, world.getInstanceId(), 0);
-					startQuestTimer("TELEPORT_TO_PLAYER", 63000, npc, player);
+					final Npc elcadia = world.getParameters().getObject(ELCADIA, Npc.class);
+					if (elcadia != null)
+					{
+						elcadia.teleToLocation(ELCADIA_LOC, world.getInstanceId(), 0);
+						// Etis's corpse decays in a few seconds and cancels every timer registered on it.
+						startQuestTimer("TELEPORT_TO_PLAYER", 63000, elcadia, player);
+					}
 					final QuestState qs = player.getQuestState(Q10296_SevenSignsOneWhoSeeksThePowerOfTheSeal.class.getSimpleName());
 					if ((qs != null) && qs.isMemoState(2))
 					{
 						qs.setMemoState(3);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -534,7 +545,37 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 				startQuestTimer("CLOSE_TOMB_DOORS", 1000, npc, null);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
+	}
+	
+	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		switch (npc.getId())
+		{
+			case TELEPORT_CONTROL_DEVICE1:
+			{
+				return "32817.html";
+			}
+			case TELEPORT_CONTROL_DEVICE2:
+			{
+				return "32818.html";
+			}
+			case TELEPORT_CONTROL_DEVICE3:
+			{
+				return "32819.html";
+			}
+			case TELEPORT_CONTROL_DEVICE4:
+			{
+				return "32820.html";
+			}
+		}
+		
+		return super.onFirstTalk(npc, player);
 	}
 	
 	@Override
@@ -569,15 +610,15 @@ public class SSQMonasteryOfSilence extends AbstractInstance
 	
 	protected void spawnElcadia(Player player, InstanceWorld world)
 	{
-		if (world.getParameters().getObject("elcadia", Npc.class) != null)
+		if (world.getParameters().getObject(ELCADIA, Npc.class) != null)
 		{
-			world.getParameters().getObject("elcadia", Npc.class).deleteMe();
+			world.getParameters().getObject(ELCADIA, Npc.class).deleteMe();
 		}
 		
 		final Npc elcadia = addSpawn(ELCADIA_INSTANCE, player.getX(), player.getY(), player.getZ(), 0, false, 0, false, world.getInstanceId());
-		world.setParameter("elcadia", elcadia);
-		startQuestTimer("FOLLOW", 5000, elcadia, player);
-		startQuestTimer("DIALOG", 10000, elcadia, player);
+		world.setParameter(ELCADIA, elcadia);
+		startQuestTimer(FOLLOW, 5000, elcadia, player);
+		startQuestTimer(DIALOG, 10000, elcadia, player);
 	}
 	
 	public static void main(String[] args)

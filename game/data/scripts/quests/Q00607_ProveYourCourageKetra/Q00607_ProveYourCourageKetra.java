@@ -116,12 +116,30 @@ public class Q00607_ProveYourCourageKetra extends Quest
 		{
 			case State.CREATED:
 			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? (hasQuestItems(player, KETRA_ALLIANCE_THREE)) ? "31370-01.htm" : "31370-02.htm" : "31370-03.htm";
+				if ((player.getLevel() >= MIN_LEVEL))
+				{
+					if ((hasQuestItems(player, KETRA_ALLIANCE_THREE)))
+					{
+						htmltext = "31370-01.htm";
+					}
+					else
+					{
+						htmltext = "31370-02.htm";
+					}
+				}
+				else
+				{
+					htmltext = "31370-03.htm";
+				}
 				break;
 			}
 			case State.STARTED:
 			{
 				htmltext = (qs.isCond(2) && hasQuestItems(player, SHADITH_HEAD)) ? "31370-05.html" : "31370-06.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

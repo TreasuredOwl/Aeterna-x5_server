@@ -75,8 +75,7 @@ public class Q10275_ContainingTheAttributePower extends Quest
 		
 		switch (event)
 		{
-			case "30839-02.html":
-			case "31307-02.html":
+			case "30839-02.html", "31307-02.html":
 			{
 				qs.startQuest();
 				break;
@@ -137,6 +136,10 @@ public class Q10275_ContainingTheAttributePower extends Quest
 				giveItems(player, YANGSWORD, 1, Elementals.EARTH, 10);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
 		if (StringUtil.isNumeric(event))
@@ -193,6 +196,10 @@ public class Q10275_ContainingTheAttributePower extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -226,12 +233,20 @@ public class Q10275_ContainingTheAttributePower extends Quest
 								htmltext = "30839-05.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = "30839-0a.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -260,12 +275,20 @@ public class Q10275_ContainingTheAttributePower extends Quest
 								htmltext = "31307-05.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = "31307-0a.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -282,8 +305,7 @@ public class Q10275_ContainingTheAttributePower extends Quest
 							htmltext = "32325-01.html";
 							break;
 						}
-						case 3:
-						case 5:
+						case 3, 5:
 						{
 							htmltext = "32325-04.html";
 							break;
@@ -298,6 +320,10 @@ public class Q10275_ContainingTheAttributePower extends Quest
 						case 6:
 						{
 							htmltext = "32325-10.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -315,8 +341,7 @@ public class Q10275_ContainingTheAttributePower extends Quest
 							htmltext = "32326-01.html";
 							break;
 						}
-						case 8:
-						case 10:
+						case 8, 10:
 						{
 							htmltext = "32326-04.html";
 							break;
@@ -333,8 +358,16 @@ public class Q10275_ContainingTheAttributePower extends Quest
 							htmltext = "32326-10.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -61,6 +61,7 @@ import com.l2journey.gameserver.network.serverpackets.NpcSay;
 import com.l2journey.gameserver.network.serverpackets.PlaySound;
 
 import ai.AbstractNpcAI;
+import ai.bosses.BossMinionRespawn;
 
 /**
  * Queen Ant's AI
@@ -68,6 +69,10 @@ import ai.AbstractNpcAI;
  */
 public class QueenAnt extends AbstractNpcAI implements IXmlReader
 {
+	private static final String DISTANCE_CHECK = "DISTANCE_CHECK";
+	private static final String QUEEN_UNLOCK = "queen_unlock";
+	private static final String ACTION = "action";
+
 	// Explicit LOGGER to resolve ambiguity between Quest.LOGGER and IXmlReader.LOGGER.
 	private static final Logger LOGGER = Logger.getLogger(QueenAnt.class.getName());
 	
@@ -126,6 +131,8 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 	private Monster _larva = null;
 	private final Set<Monster> _nurses = ConcurrentHashMap.newKeySet();
 	private final Set<Monster> _minions = ConcurrentHashMap.newKeySet();
+	// Pending minion respawns, scheduled independently of the dead NPC's QuestTimer lifecycle.
+	final BossMinionRespawn _minionRespawn = new BossMinionRespawn();
 	private boolean _firstAttacked = false;
 	private boolean _hp80Announced = false;
 	private boolean _hp20Announced = false;
@@ -183,7 +190,7 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 			// the unlock time has not yet expired.
 			if (temp > 0)
 			{
-				startQuestTimer("queen_unlock", temp, null, null);
+				startQuestTimer(QUEEN_UNLOCK, temp, null, null);
 			}
 			else
 			{
@@ -212,7 +219,7 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 	{
 		MINION_SPAWNS.clear();
 		parseDatapackFile("data/scripts/ai/bosses/QueenAnt/QueenAnt.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + MINION_SPAWNS.size() + " minion spawns.");
+		LOGGER.info(() -> getClass().getSimpleName() + ": Loaded " + MINION_SPAWNS.size() + " minion spawns.");
 	}
 	
 	@Override
@@ -256,7 +263,7 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 			_zone.movePlayersTo(OUST_LOC_3);
 		}
 		GrandBossManager.getInstance().addBoss(npc);
-		startQuestTimer("action", 10000, npc, null, true);
+		startQuestTimer(ACTION, 10000, npc, null, true);
 		startQuestTimer("heal", 1000, null, null, true);
 		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
 		_queen = npc;
@@ -325,7 +332,7 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 				}
 				break;
 			}
-			case "action":
+			case ACTION:
 			{
 				if ((npc != null) && (getRandom(3) == 0))
 				{
@@ -340,24 +347,18 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 				}
 				break;
 			}
-			case "queen_unlock":
+			case QUEEN_UNLOCK:
 			{
 				final GrandBoss queen = (GrandBoss) addSpawn(QUEEN, QUEEN_X, QUEEN_Y, QUEEN_Z, 0, false, 0);
 				GrandBossManager.getInstance().setStatus(QUEEN, ALIVE);
 				spawnBoss(queen);
 				break;
 			}
-			case "spawn_minion":
-			{
-				final Monster mob = addSpawn(npc.getId(), npc.getX(), npc.getY(), npc.getZ(), getRandom(61794), false, 0).asMonster();
-				_minions.add(mob);
-				break;
-			}
-			case "DISTANCE_CHECK":
+			case DISTANCE_CHECK:
 			{
 				if ((_queen == null) || _queen.isDead())
 				{
-					cancelQuestTimers("DISTANCE_CHECK");
+					cancelQuestTimers(DISTANCE_CHECK);
 					break;
 				}
 				else if (_queen.calculateDistance2D(QUEEN_X, QUEEN_Y, QUEEN_Z) > 2000)
@@ -380,6 +381,10 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 				{
 					_larvaFirstAttacked = false;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -435,16 +440,19 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 				_nurses.add(mob);
 				break;
 			}
-			case ROYAL:
-			case GUARD:
+			case ROYAL, GUARD:
 			{
 				mob.setIsRaidMinion(true);
 				break;
 			}
 			case QUEEN:
 			{
-				cancelQuestTimer("DISTANCE_CHECK", npc, null);
-				startQuestTimer("DISTANCE_CHECK", 5000, npc, null, true);
+				cancelQuestTimer(DISTANCE_CHECK, npc, null);
+				startQuestTimer(DISTANCE_CHECK, 5000, npc, null, true);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -573,16 +581,16 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 			_hp20Announced = false;
 			_larvaFirstAttacked = false;
 			
-			final long baseIntervalMillis = Config.QUEEN_ANT_SPAWN_INTERVAL * 3600000;
-			final long randomRangeMillis = Config.QUEEN_ANT_SPAWN_RANDOM * 3600000;
+			final long baseIntervalMillis = Config.QUEEN_ANT_SPAWN_INTERVAL * 3600000L;
+			final long randomRangeMillis = Config.QUEEN_ANT_SPAWN_RANDOM * 3600000L;
 			final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
 			
 			// Next respawn time.
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
-			LOGGER.info("Queen Ant will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
+			LOGGER.info(() -> "Queen Ant will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer("queen_unlock", respawnTime, null, null);
-			cancelQuestTimer("action", npc, null);
+			startQuestTimer(QUEEN_UNLOCK, respawnTime, null, null);
+			cancelQuestTimer(ACTION, npc, null);
 			cancelQuestTimer("heal", null, null);
 			// also save the respawn time so that the info is maintained past reboots
 			final StatSet info = GrandBossManager.getInstance().getStatSet(QUEEN);
@@ -594,42 +602,63 @@ public class QueenAnt extends AbstractNpcAI implements IXmlReader
 				_larva.deleteMe();
 			}
 			_larva = null;
-			_queen = null;
-			cancelQuestTimers("DISTANCE_CHECK");
-			cancelQuestTimers("spawn_minion");
-			for (Monster minion : _minions)
+			// Null the Queen, cancel pending respawns, and despawn minions under one lock so a
+			// respawn already past its first alive-check cannot re-add an orphan after cleanup.
+			_minionRespawn.runExclusive(() ->
 			{
-				if (minion != null)
+				_queen = null;
+				cancelQuestTimers(DISTANCE_CHECK);
+				_minionRespawn.cancelPending();
+				for (Monster minion : _minions)
 				{
-					minion.deleteMe();
-				}
-			}
-			_minions.clear();
-		}
-		else if ((_queen != null) && !_queen.isAlikeDead())
-		{
-			if ((npcId == ROYAL) || (npcId == NURSE))
-			{
-				final Monster mob = npc.asMonster();
-				_minions.remove(mob);
-				if (npcId == NURSE)
-				{
-					_nurses.remove(mob);
-				}
-				
-				// Same respawn timing as before: base time from XML, Royal keeps its 0-40s random jitter.
-				int baseRespawnSeconds = 60;
-				for (MinionSpawn spawn : MINION_SPAWNS)
-				{
-					if (spawn.getNpcId() == npcId)
+					if (minion != null)
 					{
-						baseRespawnSeconds = spawn.getRespawnTime();
-						break;
+						minion.deleteMe();
 					}
 				}
-				final long minionRespawnTime = (npcId == ROYAL) ? (baseRespawnSeconds + getRandom(40)) * 1000L : baseRespawnSeconds * 1000L;
-				startQuestTimer("spawn_minion", minionRespawnTime, npc, null);
+				_minions.clear();
+			});
+		}
+		else if (((_queen != null) && !_queen.isAlikeDead()) && ((npcId == ROYAL) || (npcId == NURSE)))
+		{
+			final Monster mob = npc.asMonster();
+			_minions.remove(mob);
+			if (npcId == NURSE)
+			{
+				_nurses.remove(mob);
 			}
+
+			// Same respawn timing as before: base time from XML, Royal keeps its 0-40s random jitter.
+			int baseRespawnSeconds = 60;
+			for (MinionSpawn spawn : MINION_SPAWNS)
+			{
+				if (spawn.getNpcId() == npcId)
+				{
+					baseRespawnSeconds = spawn.getRespawnTime();
+					break;
+				}
+			}
+			final long minionRespawnTime = (npcId == ROYAL) ? (baseRespawnSeconds + getRandom(40)) * 1000L : baseRespawnSeconds * 1000L;
+
+			// Capture id/location now (not the dying npc itself): the npc gets decayed/removed a few
+			// seconds after death, and a QuestTimer tied to it would be cancelled before firing,
+			// silently preventing the minion from ever respawning.
+			final Location respawnLoc = new Location(npc.getX(), npc.getY(), npc.getZ());
+			_minionRespawn.schedule(minionRespawnTime, () -> spawnMinion(npcId, respawnLoc));
+		}
+	}
+
+	/**
+	 * Spawns a minion replacing one that was previously killed, as long as the Queen is still alive.
+	 * @param npcId the minion's NPC id
+	 * @param loc the spawn location
+	 */
+	void spawnMinion(int npcId, Location loc)
+	{
+		final Monster mob = _minionRespawn.spawnIfBossAlive(() -> (_queen != null) && !_queen.isAlikeDead(), () -> addSpawn(npcId, loc.getX(), loc.getY(), loc.getZ(), getRandom(61794), false, 0).asMonster(), Monster::deleteMe);
+		if (mob != null)
+		{
+			_minions.add(mob);
 		}
 	}
 	

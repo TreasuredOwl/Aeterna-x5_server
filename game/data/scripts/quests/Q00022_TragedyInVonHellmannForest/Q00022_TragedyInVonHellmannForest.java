@@ -38,6 +38,8 @@ import quests.Q00021_HiddenTruth.Q00021_HiddenTruth;
  */
 public class Q00022_TragedyInVonHellmannForest extends Quest
 {
+	private static final String DESPAWN_GHOST2 = "DESPAWN_GHOST2";
+
 	// NPCs
 	private static final int INNOCENTIN = 31328;
 	private static final int TIFAREN = 31334;
@@ -66,8 +68,8 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 	private static final int MIN_LEVEL = 63;
 	private static final Location PRIEST_LOC = new Location(38354, -49777, -1128);
 	private static final Location SOUL_WELL_LOC = new Location(34706, -54590, -2054);
-	private static int _tifarenOwner = 0;
-	private static Npc _soulWellNpc = null;
+	private static int tifarenOwner = 0;
+	private static Npc soulWellNpc = null;
 	
 	public Q00022_TragedyInVonHellmannForest()
 	{
@@ -91,30 +93,7 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 		}
 		switch (event)
 		{
-			case "31529-02.html":
-			case "31529-04.html":
-			case "31529-05.html":
-			case "31529-06.html":
-			case "31529-07.html":
-			case "31529-09.html":
-			case "31529-13.html":
-			case "31529-13a.html":
-			case "31528-02.html":
-			case "31528-05.html":
-			case "31528-06.html":
-			case "31528-07.html":
-			case "31328-13.html":
-			case "31328-06.html":
-			case "31328-05.html":
-			case "31328-02.html":
-			case "31328-07.html":
-			case "31328-08.html":
-			case "31328-14.html":
-			case "31328-15.html":
-			case "31328-16.html":
-			case "31328-17.html":
-			case "31328-18.html":
-			case "31334-12.html":
+			case "31529-02.html", "31529-04.html", "31529-05.html", "31529-06.html", "31529-07.html", "31529-09.html", "31529-13.html", "31529-13a.html", "31528-02.html", "31528-05.html", "31528-06.html", "31528-07.html", "31328-13.html", "31328-06.html", "31328-05.html", "31328-02.html", "31328-07.html", "31328-08.html", "31328-14.html", "31328-15.html", "31328-16.html", "31328-17.html", "31328-18.html", "31334-12.html":
 			{
 				htmltext = event;
 				break;
@@ -172,12 +151,12 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				final int cond = qs.getCond();
 				if (((5 <= cond) && (cond <= 7)) && hasQuestItems(player, CROSS_OF_EINHASAD))
 				{
-					if (_tifarenOwner == 0)
+					if (tifarenOwner == 0)
 					{
-						_tifarenOwner = player.getObjectId();
+						tifarenOwner = player.getObjectId();
 						final Npc ghost2 = addSpawn(GHOST_OF_PRIEST, PRIEST_LOC, true, 0);
 						ghost2.setScriptValue(player.getObjectId());
-						startQuestTimer("DESPAWN_GHOST2", 1000 * 120, ghost2, player);
+						startQuestTimer(DESPAWN_GHOST2, 1000 * 120L, ghost2, player);
 						ghost2.broadcastPacket(new NpcSay(ghost2.getObjectId(), ChatType.NPC_GENERAL, ghost2.getId(), NpcStringId.DID_YOU_CALL_ME_S1).addStringParameter(player.getName()));
 						if (((cond == 5) || (cond == 6)) && hasQuestItems(player, LOST_SKULL_OF_ELF))
 						{
@@ -205,20 +184,20 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 			}
 			case "31528-08.html":
 			{
-				final QuestTimer qt = getQuestTimer("DESPAWN_GHOST2", npc, player);
+				final QuestTimer qt = getQuestTimer(DESPAWN_GHOST2, npc, player);
 				if ((qt != null) && (npc.getScriptValue() == player.getObjectId()))
 				{
 					qt.cancel();
 					npc.setScriptValue(0);
-					startQuestTimer("DESPAWN_GHOST2", 1000 * 3, npc, player);
+					startQuestTimer(DESPAWN_GHOST2, 1000 * 3L, npc, player);
 					qs.setCond(8);
 					htmltext = event;
 				}
 				break;
 			}
-			case "DESPAWN_GHOST2":
+			case DESPAWN_GHOST2:
 			{
-				_tifarenOwner = 0;
+				tifarenOwner = 0;
 				if (npc.getScriptValue() != 0)
 				{
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.I_M_CONFUSED_MAYBE_IT_S_TIME_TO_GO_BACK));
@@ -266,12 +245,12 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 			}
 			case "31527-02.html":
 			{
-				if (qs.isCond(10) && (_soulWellNpc == null))
+				if (qs.isCond(10) && (soulWellNpc == null))
 				{
-					_soulWellNpc = addSpawn(SOUL_OF_WELL, SOUL_WELL_LOC, true, 0);
-					startQuestTimer("activateSoulOfWell", 90000, _soulWellNpc, player);
-					startQuestTimer("despawnSoulOfWell", 120000, _soulWellNpc, player);
-					_soulWellNpc.getAI().setIntention(Intention.ATTACK, player);
+					soulWellNpc = addSpawn(SOUL_OF_WELL, SOUL_WELL_LOC, true, 0);
+					startQuestTimer("activateSoulOfWell", 90000, soulWellNpc, player);
+					startQuestTimer("despawnSoulOfWell", 120000, soulWellNpc, player);
+					soulWellNpc.getAI().setIntention(Intention.ATTACK, player);
 					playSound(player, QuestSound.SKILLSOUND_ANTARAS_FEAR);
 					htmltext = event;
 				}
@@ -292,7 +271,7 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				// if the player fails to proceed the quest in 2 minutes, the soul is unspawned
 				if (!npc.isDead())
 				{
-					_soulWellNpc = null;
+					soulWellNpc = null;
 				}
 				npc.deleteMe();
 				break;
@@ -326,6 +305,10 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -356,7 +339,7 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 		{
 			if (npc.getId() == SOUL_OF_WELL)
 			{
-				_soulWellNpc = null;
+				soulWellNpc = null;
 			}
 			else
 			{
@@ -393,14 +376,12 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						}
 						break;
 					}
-					case 1:
-					case 3:
+					case 1, 3:
 					{
 						htmltext = "31334-05.html";
 						break;
 					}
-					case 4:
-					case 5:
+					case 4, 5:
 					{
 						if (hasQuestItems(talker, CROSS_OF_EINHASAD))
 						{
@@ -408,7 +389,7 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 							{
 								htmltext = "31334-09.html";
 							}
-							else if (_tifarenOwner == 0)
+							else if (tifarenOwner == 0)
 							{
 								htmltext = "31334-10.html";
 							}
@@ -419,16 +400,15 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						}
 						break;
 					}
-					case 6:
-					case 7:
+					case 6, 7:
 					{
 						if (hasQuestItems(talker, CROSS_OF_EINHASAD))
 						{
-							if (_tifarenOwner == 0)
+							if (tifarenOwner == 0)
 							{
 								htmltext = "31334-17.html";
 							}
-							else if (_tifarenOwner == talker.getObjectId())
+							else if (tifarenOwner == talker.getObjectId())
 							{
 								htmltext = "31334-15.html";
 							}
@@ -446,6 +426,10 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						{
 							htmltext = "31334-18.html";
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -530,6 +514,10 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -556,12 +544,13 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						}
 						break;
 					}
-					case 13:
-					case 14:
-					case 15:
-					case 16:
+					case 13, 14, 15, 16:
 					{
 						htmltext = "31527-05.html";
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -645,7 +634,15 @@ public class Q00022_TragedyInVonHellmannForest extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

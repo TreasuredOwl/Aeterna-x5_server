@@ -60,6 +60,8 @@ import custom.Validators.SubClassSkills;
  */
 public class AvantGarde extends AbstractNpcAI
 {
+	private static final String HTML_N_32323_08 = "32323-08.html";
+
 	// NPC
 	private static final int AVANT_GARDE = 32323;
 	// Items
@@ -101,6 +103,10 @@ public class AvantGarde extends AbstractNpcAI
 				showSubClassSkillList(player);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -110,15 +116,7 @@ public class AvantGarde extends AbstractNpcAI
 		String htmltext = null;
 		switch (event)
 		{
-			case "32323-02.html":
-			case "32323-02a.html":
-			case "32323-02b.html":
-			case "32323-02c.html":
-			case "32323-05.html":
-			case "32323-05a.html":
-			case "32323-05no.html":
-			case "32323-06.html":
-			case "32323-06no.html":
+			case "32323-02.html", "32323-02a.html", "32323-02b.html", "32323-02c.html", "32323-05.html", "32323-05a.html", "32323-05no.html", "32323-06.html", "32323-06no.html":
 			{
 				htmltext = event;
 				break;
@@ -155,7 +153,7 @@ public class AvantGarde extends AbstractNpcAI
 				}
 				if (player.isSubClassActive())
 				{
-					htmltext = "32323-08.html";
+					htmltext = HTML_N_32323_08;
 				}
 				else
 				{
@@ -174,7 +172,7 @@ public class AvantGarde extends AbstractNpcAI
 					}
 					else
 					{
-						htmltext = "32323-08.html";
+						htmltext = HTML_N_32323_08;
 					}
 				}
 				break;
@@ -187,7 +185,7 @@ public class AvantGarde extends AbstractNpcAI
 				}
 				else if (player.isSubClassActive())
 				{
-					htmltext = "32323-08.html";
+					htmltext = HTML_N_32323_08;
 				}
 				else if (player.getAdena() < Config.FEE_DELETE_SUBCLASS_SKILLS)
 				{
@@ -292,6 +290,10 @@ public class AvantGarde extends AbstractNpcAI
 						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -230,7 +230,7 @@ public class HallOfErosionAttack extends AbstractNpcAI
 		addKillId(COHEMENES);
 		addKillId(18711);
 		
-		tumorRespawnTime = 180 * 1000;
+		tumorRespawnTime = 180 * 1000L;
 	}
 	
 	private void teleportPlayer(Player player, int[] coords, int instanceId)
@@ -415,29 +415,25 @@ public class HallOfErosionAttack extends AbstractNpcAI
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HEAWorld)
+		if ((tmpworld instanceof HEAWorld world) && (event.startsWith("warp")))
 		{
-			final HEAWorld world = (HEAWorld) tmpworld;
-			if (event.startsWith("warp"))
+			Npc victim = null;
+			victim = world.deadTumor;
+			if (victim != null)
 			{
-				Npc victim = null;
-				victim = world.deadTumor;
-				if (victim != null)
+				world.deadTumors.add(victim);
+			}
+
+			player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
+			final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
+			if (loc != null)
+			{
+				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.S1_S_PARTY_HAS_MOVED_TO_A_DIFFERENT_LOCATION_THROUGH_THE_CRACK_IN_THE_TUMOR, 2, 8000));
+				for (Player partyMember : player.getParty().getMembers())
 				{
-					world.deadTumors.add(victim);
-				}
-				
-				player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
-				final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
-				if (loc != null)
-				{
-					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.S1_S_PARTY_HAS_MOVED_TO_A_DIFFERENT_LOCATION_THROUGH_THE_CRACK_IN_THE_TUMOR, 2, 8000));
-					for (Player partyMember : player.getParty().getMembers())
+					if (partyMember.isInsideRadius3D(player, 500))
 					{
-						if (partyMember.isInsideRadius3D(player, 500))
-						{
-							partyMember.teleToLocation(loc, true);
-						}
+						partyMember.teleToLocation(loc, true);
 					}
 				}
 			}
@@ -460,17 +456,13 @@ public class HallOfErosionAttack extends AbstractNpcAI
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEAWorld)
+		if ((tmpworld instanceof HEAWorld world) && (npc.getId() == 18668))
 		{
-			final HEAWorld world = (HEAWorld) tmpworld;
-			if (npc.getId() == 18668)
+			for (int i = 0; i < getRandom(1, 4); i++)
 			{
-				for (int i = 0; i < getRandom(1, 4); i++)
-				{
-					addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
-				}
-				npc.doDie(npc);
+				addSpawn(mobs[getRandom(mobs.length)], npc.getLocation(), world.getInstanceId());
 			}
+			npc.doDie(npc);
 		}
 	}
 	
@@ -478,25 +470,21 @@ public class HallOfErosionAttack extends AbstractNpcAI
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEAWorld)
+		if ((tmpworld instanceof HEAWorld world) && (!world.isBossAttacked))
 		{
-			final HEAWorld world = (HEAWorld) tmpworld;
-			if (!world.isBossAttacked)
+			world.isBossAttacked = true;
+			final Calendar reenter = Calendar.getInstance();
+			reenter.add(Calendar.HOUR, INSTANCEPENALTY);
+
+			final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_POSSIBLE_ENTRY_TIME_BY_USING_THE_COMMAND_INSTANCEZONE);
+			sm.addInstanceName(INSTANCEID);
+
+			for (Player player : tmpworld.getAllowed())
 			{
-				world.isBossAttacked = true;
-				final Calendar reenter = Calendar.getInstance();
-				reenter.add(Calendar.HOUR, INSTANCEPENALTY);
-				
-				final SystemMessage sm = new SystemMessage(SystemMessageId.INSTANT_ZONE_S1_S_ENTRY_HAS_BEEN_RESTRICTED_YOU_CAN_CHECK_THE_NEXT_POSSIBLE_ENTRY_TIME_BY_USING_THE_COMMAND_INSTANCEZONE);
-				sm.addInstanceName(INSTANCEID);
-				
-				for (Player player : tmpworld.getAllowed())
+				if ((player != null) && player.isOnline())
 				{
-					if ((player != null) && player.isOnline())
-					{
-						InstanceManager.getInstance().setInstanceTime(player.getObjectId(), INSTANCEID, reenter.getTimeInMillis());
-						player.sendPacket(sm);
-					}
+					InstanceManager.getInstance().setInstanceTime(player.getObjectId(), INSTANCEID, reenter.getTimeInMillis());
+					player.sendPacket(sm);
 				}
 			}
 		}
@@ -512,9 +500,8 @@ public class HallOfErosionAttack extends AbstractNpcAI
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEAWorld)
+		if (tmpworld instanceof HEAWorld world)
 		{
-			final HEAWorld world = (HEAWorld) tmpworld;
 			if (npc.getId() == TUMOR_ALIVE)
 			{
 				world.addTumorCount(1);
@@ -540,9 +527,8 @@ public class HallOfErosionAttack extends AbstractNpcAI
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEAWorld)
+		if (tmpworld instanceof HEAWorld world)
 		{
-			final HEAWorld world = (HEAWorld) tmpworld;
 			final Location loc = npc.getLocation();
 			if (npc.getId() == TUMOR_ALIVE)
 			{
@@ -551,8 +537,8 @@ public class HallOfErosionAttack extends AbstractNpcAI
 				npc.deleteMe();
 				world.deadTumor = addSpawn(TUMOR_DEAD, loc, world.getInstanceId());
 				world.deadTumors.add(world.deadTumor);
-				ThreadPool.schedule(new TumorRevival(world.deadTumor, world), tumorRespawnTime);
-				ThreadPool.schedule(new RegenerationCoffinSpawn(world.deadTumor, world), 20000);
+				ThreadPool.schedule(new TumorRevival(world), tumorRespawnTime);
+				ThreadPool.schedule(new RegenerationCoffinSpawn(world), 20000);
 				if (world.tumorCount >= 1)
 				{
 					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_BEEN_DESTROYED_NIN_ORDER_TO_DRAW_OUT_THE_COWARDLY_COHEMENES_YOU_MUST_DESTROY_ALL_THE_TUMORS, 2, 8000));
@@ -633,7 +619,7 @@ public class HallOfErosionAttack extends AbstractNpcAI
 		private final Npc _deadTumor;
 		private final HEAWorld _world;
 		
-		public TumorRevival(Npc deadTumor, HEAWorld world)
+		public TumorRevival(HEAWorld world)
 		{
 			_deadTumor = world.deadTumor;
 			_world = world;
@@ -660,7 +646,7 @@ public class HallOfErosionAttack extends AbstractNpcAI
 		private final Npc _deadTumor;
 		private final HEAWorld _world;
 		
-		public RegenerationCoffinSpawn(Npc deadTumor, HEAWorld world)
+		public RegenerationCoffinSpawn(HEAWorld world)
 		{
 			_deadTumor = world.deadTumor;
 			_world = world;

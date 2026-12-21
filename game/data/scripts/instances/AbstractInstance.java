@@ -41,7 +41,7 @@ import ai.AbstractNpcAI;
  */
 public abstract class AbstractInstance extends AbstractNpcAI
 {
-	public Logger LOGGER = Logger.getLogger(getClass().getSimpleName());
+	protected final Logger LOGGER = Logger.getLogger(getClass().getName());
 	
 	public AbstractInstance()
 	{
@@ -271,6 +271,10 @@ public abstract class AbstractInstance extends AbstractNpcAI
 						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

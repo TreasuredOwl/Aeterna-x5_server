@@ -44,6 +44,8 @@ import ai.AbstractNpcAI;
  */
 public class SilentValley extends AbstractNpcAI
 {
+	private static final String CLEAR_EVENT = "CLEAR_EVENT";
+
 	// Skills
 	private static final SkillHolder BETRAYAL = new SkillHolder(6033, 1); // Treasure Seeker's Betrayal
 	private static final SkillHolder BLAZE = new SkillHolder(4157, 10); // NPC Blaze - Magic
@@ -92,7 +94,7 @@ public class SilentValley extends AbstractNpcAI
 					npc.doDie(null);
 					break;
 				}
-				case "CLEAR_EVENT":
+				case CLEAR_EVENT:
 				{
 					npc.broadcastEvent("CLEAR_ALL_INSTANT", 2000, null);
 					npc.doDie(null);
@@ -101,6 +103,10 @@ public class SilentValley extends AbstractNpcAI
 				case "SPAWN_CHEST":
 				{
 					addSpawn(CHEST, npc.getX() - 100, npc.getY(), npc.getZ() - 100, 0, false, 0);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -127,12 +133,11 @@ public class SilentValley extends AbstractNpcAI
 					npc.dropItem(player, SACK, 1);
 					npc.broadcastEvent("CLEAR_ALL", 2000, null);
 					npc.doDie(null);
-					cancelQuestTimer("CLEAR_EVENT", npc, null);
+					cancelQuestTimer(CLEAR_EVENT, npc, null);
 				}
 				break;
 			}
-			case GUARD1:
-			case GUARD2:
+			case GUARD1, GUARD2:
 			{
 				npc.setTarget(player);
 				npc.doCast(BLAZE.getSkill());
@@ -187,7 +192,7 @@ public class SilentValley extends AbstractNpcAI
 		if (npc.getId() == CHEST)
 		{
 			npc.setInvul(true);
-			startQuestTimer("CLEAR_EVENT", 300000, npc, null);
+			startQuestTimer(CLEAR_EVENT, 300000, npc, null);
 		}
 		else
 		{
@@ -210,6 +215,10 @@ public class SilentValley extends AbstractNpcAI
 				case "CLEAR_ALL_INSTANT":
 				{
 					receiver.doDie(null);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

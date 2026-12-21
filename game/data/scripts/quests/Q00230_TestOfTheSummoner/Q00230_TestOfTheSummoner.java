@@ -41,6 +41,10 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00230_TestOfTheSummoner extends Quest
 {
+	private static final String KILLED_ATTACKER = "KILLED_ATTACKER";
+	private static final String ATTACKER = "ATTACKER";
+	private static final String DESPAWN = "DESPAWN";
+
 	// NPCs
 	private static final int GROCER_LARA = 30063;
 	private static final int HIGH_SUMMONER_GALATEA = 30634;
@@ -168,22 +172,26 @@ public class Q00230_TestOfTheSummoner extends Quest
 	{
 		switch (event)
 		{
-			case "DESPAWN":
+			case DESPAWN:
 			{
 				npc.deleteMe();
 				break;
 			}
-			case "KILLED_ATTACKER":
+			case KILLED_ATTACKER:
 			{
-				final Summon summon = npc.getVariables().getObject("ATTACKER", Summon.class);
+				final Summon summon = npc.getVariables().getObject(ATTACKER, Summon.class);
 				if ((summon != null) && summon.isDead())
 				{
 					npc.deleteMe();
 				}
 				else
 				{
-					startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+					startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -223,15 +231,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 				}
 				break;
 			}
-			case "30634-04.htm":
-			case "30634-05.htm":
-			case "30634-06.htm":
-			case "30634-07.htm":
-			case "30634-11.html":
-			case "30634-11a.html":
-			case "30634-11b.html":
-			case "30634-11c.html":
-			case "30634-11d.html":
+			case "30634-04.htm", "30634-05.htm", "30634-06.htm", "30634-07.htm", "30634-11.html", "30634-11a.html", "30634-11b.html", "30634-11c.html", "30634-11d.html":
 			{
 				htmltext = event;
 				break;
@@ -263,6 +263,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					case 4:
 					{
 						giveItems(player, LARAS_5TH_LIST, 1);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -298,6 +302,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					case 4:
 					{
 						giveItems(player, LARAS_5TH_LIST, 1);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -436,6 +444,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 				htmltext = event;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -453,10 +465,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_1ST) && (qs != null) && qs.isStarted())
@@ -471,7 +483,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_1ST) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_1ST) && (qs != null) && qs.isStarted())
@@ -486,6 +498,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -497,10 +513,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_3RD) && (qs != null) && qs.isStarted())
@@ -515,7 +531,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_3RD) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_3RD) && (qs != null) && qs.isStarted())
@@ -530,6 +546,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -541,10 +561,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_5TH) && (qs != null) && qs.isStarted())
@@ -559,7 +579,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_5TH) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_5TH) && (qs != null) && qs.isStarted())
@@ -574,6 +594,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -585,10 +609,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_2ND) && (qs != null) && qs.isStarted())
@@ -603,7 +627,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_2ND) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_2ND) && (qs != null) && qs.isStarted())
@@ -618,6 +642,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -629,10 +657,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_4TH) && (qs != null) && qs.isStarted())
@@ -647,7 +675,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_4TH) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_4TH) && (qs != null) && qs.isStarted())
@@ -662,6 +690,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -673,10 +705,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 					{
 						if (isSummon)
 						{
-							npc.getVariables().set("ATTACKER", attacker.getSummon());
+							npc.getVariables().set(ATTACKER, attacker.getSummon());
 							npc.setScriptValue(1);
-							startQuestTimer("DESPAWN", 120000, npc, null);
-							startQuestTimer("KILLED_ATTACKER", 5000, npc, null);
+							startQuestTimer(DESPAWN, 120000, npc, null);
+							startQuestTimer(KILLED_ATTACKER, 5000, npc, null);
 							
 							final QuestState qs = getQuestState(attacker, false);
 							if (hasQuestItems(attacker, CRYSTAL_OF_STARTING_6TH) && (qs != null) && qs.isStarted())
@@ -691,7 +723,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					case 1:
 					{
-						if (!isSummon || (npc.getVariables().getObject("ATTACKER", Summon.class) != attacker.getSummon()))
+						if (!isSummon || (npc.getVariables().getObject(ATTACKER, Summon.class) != attacker.getSummon()))
 						{
 							final QuestState qs = getQuestState(attacker, false);
 							if (!hasQuestItems(attacker, CRYSTAL_OF_STARTING_6TH) && hasQuestItems(attacker, CRYSTAL_OF_INPROGRESS_6TH) && (qs != null) && qs.isStarted())
@@ -706,7 +738,15 @@ public class Q00230_TestOfTheSummoner extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -720,8 +760,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 		{
 			switch (npc.getId())
 			{
-				case NOBLE_ANT:
-				case NOBLE_ANT_LEADER:
+				case NOBLE_ANT, NOBLE_ANT_LEADER:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_5TH_LIST))
 					{
@@ -737,8 +776,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case TYRANT:
-				case TYRANT_KINGPIN:
+				case TYRANT, TYRANT_KINGPIN:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_4TH_LIST))
 					{
@@ -746,9 +784,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case BREKA_ORC:
-				case BREKA_ORC_ARCHER:
-				case BREKA_ORC_WARRIOR:
+				case BREKA_ORC, BREKA_ORC_ARCHER, BREKA_ORC_WARRIOR:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_3RD_LIST))
 					{
@@ -756,8 +792,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case BREKA_ORC_SHAMAN:
-				case BREKA_ORC_OVERLORD:
+				case BREKA_ORC_SHAMAN, BREKA_ORC_OVERLORD:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_3RD_LIST))
 					{
@@ -797,10 +832,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case LETO_LIZARDMAN:
-				case LETO_LIZARDMAN_ARCHER:
-				case LETO_LIZARDMAN_SOLDIER:
-				case LETO_LIZARDMAN_WARRIOR:
+				case LETO_LIZARDMAN, LETO_LIZARDMAN_ARCHER, LETO_LIZARDMAN_SOLDIER, LETO_LIZARDMAN_WARRIOR:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_1ST_LIST))
 					{
@@ -808,8 +840,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case LETO_LIZARDMAN_SHAMAN:
-				case LETO_LIZARDMAN_OVERLORD:
+				case LETO_LIZARDMAN_SHAMAN, LETO_LIZARDMAN_OVERLORD:
 				{
 					if (!hasQuestItems(killer, GALATEAS_LETTER) && hasQuestItems(killer, LARAS_1ST_LIST))
 					{
@@ -825,12 +856,7 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
-				case SILHOUETTE_TILFO:
-				case UNICORN_PHANTASM:
-				case MIMI_THE_CAT:
-				case SHADOW_TUREN:
-				case UNICORN_RACER:
-				case PAKO_THE_CAT:
+				case SILHOUETTE_TILFO, UNICORN_PHANTASM, MIMI_THE_CAT, SHADOW_TUREN, UNICORN_RACER, PAKO_THE_CAT:
 				{
 					final MonsterData data = MONSTERS.get(npc.getId());
 					if (hasQuestItems(killer, data.getCrystalOfInprogress()))
@@ -840,6 +866,10 @@ public class Q00230_TestOfTheSummoner extends Quest
 						giveItems(killer, data.getCrystalOfVictory(), 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -1245,14 +1275,15 @@ public class Q00230_TestOfTheSummoner extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == HIGH_SUMMONER_GALATEA))
 		{
-			if (npc.getId() == HIGH_SUMMONER_GALATEA)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

@@ -39,6 +39,8 @@ import quests.Q00197_SevenSignsTheSacredBookOfSeal.Q00197_SevenSignsTheSacredBoo
  */
 public class Q00198_SevenSignsEmbryo extends Quest
 {
+	private static final String DESPAWN = "despawn";
+
 	// NPCs
 	private static final int SHILENS_EVIL_THOUGHTS = 27346;
 	private static final int WOOD = 32593;
@@ -64,7 +66,7 @@ public class Q00198_SevenSignsEmbryo extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && "despawn".equals(event))
+		if ((npc.getId() == SHILENS_EVIL_THOUGHTS) && DESPAWN.equals(event))
 		{
 			if (!npc.isDead())
 			{
@@ -90,9 +92,7 @@ public class Q00198_SevenSignsEmbryo extends Quest
 				htmltext = event;
 				break;
 			}
-			case "32597-02.html":
-			case "32597-03.html":
-			case "32597-04.html":
+			case "32597-02.html", "32597-03.html", "32597-04.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -107,13 +107,13 @@ public class Q00198_SevenSignsEmbryo extends Quest
 				{
 					isBusy = true;
 					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.S1_THAT_STRANGER_MUST_BE_DEFEATED_HERE_IS_THE_ULTIMATE_HELP).addStringParameter(player.getName()));
-					startQuestTimer("heal", 30000 - getRandom(20000), npc, player);
+					startQuestTimer("heal", 30000L - getRandom(20000), npc, player);
 					final Monster monster = addSpawn(SHILENS_EVIL_THOUGHTS, -23734, -9184, -5384, 0, false, 0, false, npc.getInstanceId()).asMonster();
 					monster.broadcastPacket(new NpcSay(monster.getObjectId(), ChatType.NPC_GENERAL, monster.getId(), NpcStringId.YOU_ARE_NOT_THE_OWNER_OF_THAT_ITEM));
 					monster.setRunning();
 					monster.addDamageHate(player, 0, 999);
 					monster.getAI().setIntention(Intention.ATTACK, player);
-					startQuestTimer("despawn", 300000, monster, null);
+					startQuestTimer(DESPAWN, 300000, monster, null);
 				}
 				break;
 			}
@@ -130,12 +130,10 @@ public class Q00198_SevenSignsEmbryo extends Quest
 					npc.setTarget(player);
 					npc.doCast(NPC_HEAL.getSkill());
 				}
-				startQuestTimer("heal", 30000 - getRandom(20000), npc, player);
+				startQuestTimer("heal", 30000L - getRandom(20000), npc, player);
 				break;
 			}
-			case "32597-08.html":
-			case "32597-09.html":
-			case "32597-10.html":
+			case "32597-08.html", "32597-09.html", "32597-10.html":
 			{
 				if (qs.isCond(2) && hasQuestItems(player, SCULPTURE_OF_DOUBT))
 				{
@@ -159,6 +157,10 @@ public class Q00198_SevenSignsEmbryo extends Quest
 				htmltext = event;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -180,7 +182,7 @@ public class Q00198_SevenSignsEmbryo extends Quest
 		}
 		
 		isBusy = false;
-		cancelQuestTimers("despawn");
+		cancelQuestTimers(DESPAWN);
 		cancelQuestTimers("heal");
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.S1_YOU_MAY_HAVE_WON_THIS_TIME_BUT_NEXT_TIME_I_WILL_SURELY_CAPTURE_YOU).addStringParameter(partyMember.getName()));
 		npc.deleteMe();
@@ -254,8 +256,16 @@ public class Q00198_SevenSignsEmbryo extends Quest
 							htmltext = "32597-12.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

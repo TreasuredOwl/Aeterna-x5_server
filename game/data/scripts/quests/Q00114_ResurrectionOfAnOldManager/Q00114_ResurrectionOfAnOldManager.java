@@ -38,6 +38,11 @@ import quests.Q00121_PavelTheGiant.Q00121_PavelTheGiant;
  */
 public class Q00114_ResurrectionOfAnOldManager extends Quest
 {
+	private static final String GOLEM_DESPAWN = "golem_despawn";
+	private static final String SPAWNED = "spawned";
+	private static final String CHOICE = "choice";
+	private static final String TALK1 = "talk1";
+
 	// NPCs
 	private static final int NEWYEAR = 31961;
 	private static final int YUMI = 32041;
@@ -112,6 +117,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						htmltext = "32041-14.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -145,7 +154,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32041-38.html":
 			{
-				if (qs.getInt("choice") == 2)
+				if (qs.getInt(CHOICE) == 2)
 				{
 					htmltext = "32041-37.html";
 				}
@@ -185,15 +194,15 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-03.html":
 			{
-				if (qs.getInt("talk1") == 0)
+				if (qs.getInt(TALK1) == 0)
 				{
-					qs.set("talk1", "1");
+					qs.set(TALK1, "1");
 				}
 				break;
 			}
 			case "32047-05.html":
 			{
-				if ((qs.getInt("talk") == 0) || (qs.getInt("talk1") == 0))
+				if ((qs.getInt("talk") == 0) || (qs.getInt(TALK1) == 0))
 				{
 					htmltext = "32047-04.html";
 				}
@@ -201,31 +210,31 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 			}
 			case "32047-06.html":
 			{
-				qs.set("choice", "1");
+				qs.set(CHOICE, "1");
 				qs.setCond(3, true);
-				qs.unset("talk1");
+				qs.unset(TALK1);
 				qs.unset("talk");
 				break;
 			}
 			case "32047-07.html":
 			{
-				qs.set("choice", "2");
+				qs.set(CHOICE, "2");
 				qs.setCond(4, true);
-				qs.unset("talk1");
+				qs.unset(TALK1);
 				qs.unset("talk");
 				break;
 			}
 			case "32047-09.html":
 			{
-				qs.set("choice", "3");
+				qs.set(CHOICE, "3");
 				qs.setCond(5, true);
-				qs.unset("talk1");
+				qs.unset(TALK1);
 				qs.unset("talk");
 				break;
 			}
 			case "32047-14ab.html":
 			{
-				qs.set("choice", "3");
+				qs.set(CHOICE, "3");
 				qs.setCond(7, true);
 				break;
 			}
@@ -243,10 +252,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					golem.setRunning();
 					golem.addDamageHate(player, 0, 999);
 					golem.getAI().setIntention(Intention.ATTACK, player);
-					qs.set("spawned", "1");
-					startQuestTimer("golem_despawn", 300000, null, player);
+					qs.set(SPAWNED, "1");
+					startQuestTimer(GOLEM_DESPAWN, 300000, null, player);
 				}
-				else if (qs.getInt("spawned") == 1)
+				else if (qs.getInt(SPAWNED) == 1)
 				{
 					htmltext = "32047-17b.html";
 				}
@@ -332,56 +341,16 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 				qs.setCond(22, true);
 				break;
 			}
-			case "golem_despawn":
+			case GOLEM_DESPAWN:
 			{
-				qs.unset("spawned");
+				qs.unset(SPAWNED);
 				golem.broadcastPacket(new NpcSay(golem.getObjectId(), ChatType.NPC_GENERAL, golem.getId(), NpcStringId.S1_YOUR_ENEMY_WAS_DRIVEN_OUT_I_WILL_NOW_WITHDRAW_AND_AWAIT_YOUR_NEXT_COMMAND).addStringParameter(player.getName()));
 				golem.deleteMe();
 				golem = null;
 				htmltext = null;
 				break;
 			}
-			case "32041-05.html":
-			case "32041-06.html":
-			case "32041-07.html":
-			case "32041-17.html":
-			case "32041-18.html":
-			case "32041-19.html":
-			case "32041-20.html":
-			case "32041-21.html":
-			case "32041-22.html":
-			case "32041-25.html":
-			case "32041-29.html":
-			case "32041-30.html":
-			case "32041-35.html":
-			case "32041-36.html":
-			case "32046-05.html":
-			case "32046-06.html":
-			case "32047-06a.html":
-			case "32047-12a.html":
-			case "32047-12b.html":
-			case "32047-12c.html":
-			case "32047-13a.html":
-			case "32047-14a.html":
-			case "32047-13b.html":
-			case "32047-13c.html":
-			case "32047-14c.html":
-			case "32047-15c.html":
-			case "32047-17c.html":
-			case "32047-13ab.html":
-			case "32047-15a.html":
-			case "32047-16a.html":
-			case "32047-16c.html":
-			case "32047-18a.html":
-			case "32047-19a.html":
-			case "32047-18ab.html":
-			case "32047-19ab.html":
-			case "32047-18c.html":
-			case "32047-17a.html":
-			case "32047-19c.html":
-			case "32047-21b.html":
-			case "32047-27c.html":
-			case "32047-28c.html":
+			case "32041-05.html", "32041-06.html", "32041-07.html", "32041-17.html", "32041-18.html", "32041-19.html", "32041-20.html", "32041-21.html", "32041-22.html", "32041-25.html", "32041-29.html", "32041-30.html", "32041-35.html", "32041-36.html", "32046-05.html", "32046-06.html", "32047-06a.html", "32047-12a.html", "32047-12b.html", "32047-12c.html", "32047-13a.html", "32047-14a.html", "32047-13b.html", "32047-13c.html", "32047-14c.html", "32047-15c.html", "32047-17c.html", "32047-13ab.html", "32047-15a.html", "32047-16a.html", "32047-16c.html", "32047-18a.html", "32047-19a.html", "32047-18ab.html", "32047-19ab.html", "32047-18c.html", "32047-17a.html", "32047-19c.html", "32047-21b.html", "32047-27c.html", "32047-28c.html":
 			{
 				break;
 			}
@@ -398,12 +367,12 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(10) && (qs.getInt("spawned") == 1))
+		if ((qs != null) && qs.isCond(10) && (qs.getInt(SPAWNED) == 1))
 		{
 			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THIS_ENEMY_IS_FAR_TOO_POWERFUL_FOR_ME_TO_FIGHT_I_MUST_WITHDRAW));
 			qs.setCond(11, true);
-			qs.unset("spawned");
-			cancelQuestTimers("golem_despawn");
+			qs.unset(SPAWNED);
+			cancelQuestTimers(GOLEM_DESPAWN);
 		}
 	}
 	
@@ -464,9 +433,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 								htmltext = "32041-10.html";
 								break;
 							}
-							case 3:
-							case 4:
-							case 5:
+							case 3, 4, 5:
 							{
 								switch (talk)
 								{
@@ -485,30 +452,24 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 										htmltext = "32041-24.html";
 										break;
 									}
+									default:
+									{
+										break;
+									}
 								}
 								break;
 							}
-							case 6:
-							case 7:
-							case 8:
-							case 10:
-							case 11:
-							case 13:
-							case 14:
-							case 15:
+							case 6, 7, 8, 10, 11, 13, 14, 15:
 							{
 								htmltext = "32041-27.html";
 								break;
 							}
-							case 9:
-							case 12:
-							case 16:
+							case 9, 12, 16:
 							{
 								htmltext = "32041-28.html";
 								break;
 							}
-							case 17:
-							case 18:
+							case 17, 18:
 							{
 								htmltext = "32041-32.html";
 								break;
@@ -528,9 +489,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 								htmltext = "32041-40z.html";
 								break;
 							}
-							case 22:
-							case 25:
-							case 26:
+							case 22, 25, 26:
 							{
 								qs.setCond(27, true);
 								htmltext = "32041-41.html";
@@ -541,12 +500,20 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 								htmltext = "32041-42.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
 					case State.COMPLETED:
 					{
 						htmltext = getAlreadyCompletedMsg(player);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -560,7 +527,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					{
 						case 2:
 						{
-							htmltext = ((talk == 1) && (qs.getInt("talk1") == 1)) ? "32047-05.html" : "32047-01.html";
+							htmltext = ((talk == 1) && (qs.getInt(TALK1) == 1)) ? "32047-05.html" : "32047-01.html";
 							break;
 						}
 						case 3:
@@ -580,7 +547,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						}
 						case 6:
 						{
-							switch (qs.getInt("choice"))
+							switch (qs.getInt(CHOICE))
 							{
 								case 1:
 								{
@@ -597,6 +564,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 									htmltext = "32047-11c.html";
 									break;
 								}
+								default:
+								{
+									break;
+								}
 							}
 							break;
 						}
@@ -610,9 +581,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							htmltext = "32047-17a.html";
 							break;
 						}
-						case 9:
-						case 12:
-						case 16:
+						case 9, 12, 16:
 						{
 							htmltext = "32047-25c.html";
 							break;
@@ -645,7 +614,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						}
 						case 20:
 						{
-							if (qs.getInt("choice") == 1)
+							if (qs.getInt(CHOICE) == 1)
 							{
 								htmltext = "32047-22a.html";
 							}
@@ -676,6 +645,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							htmltext = "32047-32c.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
@@ -694,6 +667,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						case 22:
 						{
 							htmltext = "31961-03.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -726,6 +703,10 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							htmltext = "32050-05z.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
@@ -751,8 +732,16 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							htmltext = "32046-04.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

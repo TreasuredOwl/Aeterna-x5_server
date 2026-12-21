@@ -67,10 +67,7 @@ public class Q00714_PathToBecomingALordSchuttgart extends Quest
 		addStartNpc(AUGUST);
 		addTalkId(AUGUST, NEWYEAR, YASHENI);
 		addKillId(MOBS);
-		_questItemIds = new int[]
-		{
-			GOLEM_SHARD_PIECE
-		};
+		registerQuestItems(GOLEM_SHARD_PIECE);
 	}
 	
 	@Override
@@ -114,6 +111,10 @@ public class Q00714_PathToBecomingALordSchuttgart extends Quest
 					npc.broadcastPacket(packet);
 					qs.exitQuest(true, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -242,6 +243,10 @@ public class Q00714_PathToBecomingALordSchuttgart extends Quest
 					qs.setCond(7);
 					htmltext = "31958-04.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -115,6 +115,7 @@ import handlers.admincommandhandlers.AdminManor;
 import handlers.admincommandhandlers.AdminMenu;
 import handlers.admincommandhandlers.AdminMessages;
 import handlers.admincommandhandlers.AdminMobGroup;
+import handlers.admincommandhandlers.AdminNpcInfo;
 import handlers.admincommandhandlers.AdminOnline;
 import handlers.admincommandhandlers.AdminPForge;
 import handlers.admincommandhandlers.AdminPathNode;
@@ -408,6 +409,7 @@ public class MasterHandler
 			AdminMenu.class,
 			AdminMessages.class,
 			AdminMobGroup.class,
+			AdminNpcInfo.class,
 			AdminOnline.class,
 			AdminPathNode.class,
 			AdminPcCafePoints.class,
@@ -501,7 +503,7 @@ public class MasterHandler
 		{
 			// Community Board
 			BufferBoard.class,
-			BufferBoardPremium.class,
+			Config.isCommunityPremiumBufferEnabled() ? BufferBoardPremium.class : null,
 			ClanBoard.class,
 			DropSearchBoard.class,
 			FavoriteBoard.class,
@@ -648,7 +650,7 @@ public class MasterHandler
 			}
 		}
 		
-		registerHandlerMethods.entrySet().stream().filter(e -> e.getValue() == null).forEach(e -> LOGGER.log(Level.WARNING, "Failed loading handlers of: " + e.getKey().getClass().getSimpleName() + " seems registerHandler function does not exist."));
+		registerHandlerMethods.entrySet().stream().filter(e -> e.getValue() == null).forEach(e -> LOGGER.log(Level.WARNING, () -> "Failed loading handlers of: " + e.getKey().getClass().getSimpleName() + " seems registerHandler function does not exist."));
 		
 		for (Class<?>[] classes : HANDLERS)
 		{
@@ -672,14 +674,14 @@ public class MasterHandler
 				}
 				catch (Exception e)
 				{
-					LOGGER.log(Level.WARNING, "Failed loading handler: " + c.getSimpleName(), e);
+					LOGGER.log(Level.WARNING, e, () -> "Failed loading handler: " + c.getSimpleName());
 				}
 			}
 		}
 		
 		for (IHandler<?, ?> loadInstance : LOAD_INSTANCES)
 		{
-			LOGGER.log(Level.INFO, loadInstance.getClass().getSimpleName() + ": Loaded " + loadInstance.size() + " handlers.");
+			LOGGER.log(Level.INFO, () -> loadInstance.getClass().getSimpleName() + ": Loaded " + loadInstance.size() + " handlers.");
 		}
 		
 		LOGGER.log(Level.INFO, "Handlers Loaded...");

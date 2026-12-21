@@ -46,6 +46,8 @@ import com.l2journey.gameserver.model.skill.enums.SkillFinishType;
 import com.l2journey.gameserver.network.SystemMessageId;
 import com.l2journey.gameserver.network.serverpackets.NpcHtmlMessage;
 import com.l2journey.gameserver.network.serverpackets.SkillCoolTime;
+import com.l2journey.gameserver.util.BuffEffectsBackBypass;
+import com.l2journey.gameserver.util.BuffTargetResolver;
 import com.l2journey.gameserver.util.GMAudit;
 
 /**
@@ -53,6 +55,8 @@ import com.l2journey.gameserver.util.GMAudit;
  */
 public class AdminBuffs implements IAdminCommandHandler
 {
+	private static final String PH_PAGES = "%pages%";
+
 	private static final int PAGE_LIMIT = 7;
 	private static final String FONT_RED1 = "<font color=\"FF0000\">";
 	private static final String FONT_RED2 = "</font>";
@@ -122,20 +126,21 @@ public class AdminBuffs implements IAdminCommandHandler
 			command = st.nextToken();
 			if (st.hasMoreTokens())
 			{
-				final String playername = st.nextToken();
-				final Player player = World.getInstance().getPlayer(playername);
-				if (player != null)
+				final String targetToken = st.nextToken();
+				final World world = World.getInstance();
+				final Creature target = BuffTargetResolver.resolve(targetToken, world::findObject, world::getPlayer);
+				if (target != null)
 				{
 					int page = 0;
 					if (st.hasMoreTokens())
 					{
 						page = Integer.parseInt(st.nextToken());
 					}
-					showBuffs(activeChar, player, page, command.endsWith("_ps"));
+					showBuffs(activeChar, target, page, command.endsWith("_ps"));
 					return true;
 				}
 				
-				activeChar.sendSysMessage("The player " + playername + " is not online.");
+				activeChar.sendSysMessage("No online player or creature matches " + targetToken + ".");
 				return false;
 			}
 			else if ((activeChar.getTarget() != null) && activeChar.getTarget().isCreature())
@@ -233,7 +238,7 @@ public class AdminBuffs implements IAdminCommandHandler
 				activeChar.sendSysMessage("All effects canceled within radius " + radius);
 				return true;
 			}
-			catch (NumberFormatException e)
+			catch (NumberFormatException _)
 			{
 				activeChar.sendSysMessage("Usage: //areacancel <radius>");
 				return false;
@@ -253,7 +258,7 @@ public class AdminBuffs implements IAdminCommandHandler
 				{
 					player = World.getInstance().getPlayer(playername);
 				}
-				catch (Exception e)
+				catch (Exception _)
 				{
 				}
 				
@@ -281,7 +286,7 @@ public class AdminBuffs implements IAdminCommandHandler
 				activeChar.sendSysMessage("Skill reuse was removed from " + player.getName() + ".");
 				return true;
 			}
-			catch (NullPointerException e)
+			catch (NullPointerException _)
 			{
 				return false;
 			}
@@ -347,7 +352,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		}
 		
 		int row = 0;
-		final String pageLink = "bypass admin_getbuffs" + (passive ? "_ps " : " ") + target.getName();
+		final String pageLink = "bypass admin_getbuffs" + (passive ? "_ps " : " ") + target.getObjectId();
 		final PageResult result = PageBuilder.newBuilder(skills.keySet(), PAGE_LIMIT, pageLink).currentPage(page).style(ButtonsStyle.INSTANCE).bodyHandler((pages, skill, sb) ->
 		{
 			sb.append((row % 2) == 0 ? "<table width=\"295\" bgcolor=\"000000\">" : "<table width=\"295\">");
@@ -374,7 +379,20 @@ public class AdminBuffs implements IAdminCommandHandler
 			sb.append(")</a></font></td><td fixwidth=");
 			sb.append(skill.isPassive() ? "1" : "200");
 			sb.append(" height=32 valign=\"center\" align=\"center\">");
-			sb.append(skill.isPassive() ? "" : skill.isToggle() ? "T" : (skills.get(skill)) + "s");
+			final String durationText;
+			if (skill.isPassive())
+			{
+				durationText = "";
+			}
+			else if (skill.isToggle())
+			{
+				durationText = "T";
+			}
+			else
+			{
+				durationText = (skills.get(skill)) + "s";
+			}
+			sb.append(durationText);
 			sb.append("</td><td><table><tr><td height=5></td></tr><tr><td fixwidth=360><button value=\"X\" action=\"bypass admin_stopbuff ");
 			sb.append(target.getObjectId());
 			sb.append(" ");
@@ -386,11 +404,11 @@ public class AdminBuffs implements IAdminCommandHandler
 		html.setFile(activeChar, "data/html/admin/getbuff_skills.htm");
 		if (result.getPages() > 1)
 		{
-			html.replace("%pages%", "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
+			html.replace(PH_PAGES, "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
 		}
 		else
 		{
-			html.replace("%pages%", "");
+			html.replace(PH_PAGES, "");
 		}
 		
 		html.replace("%buffsText%", passive ? "Hide Passives" : "Show Passives");
@@ -398,6 +416,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		
 		html.replace("%targetName%", target.getName());
 		html.replace("%targetObjId%", target.getObjectId());
+		html.replace("%backBypass%", BuffEffectsBackBypass.forTarget(target));
 		html.replace("%buffs%", result.getBodyTemplate().toString());
 		html.replace("%skillSize%", skills.size());
 		activeChar.sendPacket(html);
@@ -415,7 +434,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		{
 			target = World.getInstance().findObject(objectId).asCreature();
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			activeChar.sendSysMessage("Target with object id " + objectId + " not found.");
 			return;
@@ -465,7 +484,20 @@ public class AdminBuffs implements IAdminCommandHandler
 				sb.append(")");
 				sb.append(!info.isInUse() ? FONT_RED2 : "");
 				sb.append("</td><td width=180><center>");
-				sb.append(info.getSkill().isToggle() ? "T" : info.getSkill().isPassive() ? "P" : info.getTime() + "s");
+				final String effectDurationText;
+				if (info.getSkill().isToggle())
+				{
+					effectDurationText = "T";
+				}
+				else if (info.getSkill().isPassive())
+				{
+					effectDurationText = "P";
+				}
+				else
+				{
+					effectDurationText = info.getTime() + "s";
+				}
+				sb.append(effectDurationText);
 				sb.append("</center></td><td width=200><button value=\"X\" action=\"bypass admin_stopbuff ");
 				sb.append(objectId);
 				sb.append(" ");
@@ -479,11 +511,11 @@ public class AdminBuffs implements IAdminCommandHandler
 		html.setFile(activeChar, "data/html/admin/getbuff_effects.htm");
 		if (result.getPages() > 1)
 		{
-			html.replace("%pages%", "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
+			html.replace(PH_PAGES, "<table width=280 cellspacing=0><tr>" + result.getPagerTemplate() + "</tr></table>");
 		}
 		else
 		{
-			html.replace("%pages%", "");
+			html.replace(PH_PAGES, "");
 		}
 		
 		html.replace("%buffsText%", passive ? "Hide Passives" : "Show Passives");
@@ -503,7 +535,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		{
 			target = World.getInstance().findObject(objId).asCreature();
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			// Checked bellow.
 		}
@@ -531,7 +563,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		{
 			target = World.getInstance().findObject(objId).asCreature();
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			// Checked bellow.
 		}
@@ -555,7 +587,7 @@ public class AdminBuffs implements IAdminCommandHandler
 		{
 			target = World.getInstance().findObject(objId).asCreature();
 		}
-		catch (Exception e)
+		catch (Exception _)
 		{
 			activeChar.sendSysMessage("Target with object id " + objId + " not found.");
 			return;
@@ -568,7 +600,7 @@ public class AdminBuffs implements IAdminCommandHandler
 			final StringBuilder html = new StringBuilder(500 + (blockedAbnormalsSize * 50));
 			html.append("<html><table width=\"100%\"><tr><td width=45><button value=\"Main\" action=\"bypass admin_admin\" width=45 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td><td width=180><center><font color=\"LEVEL\">Blocked effects of ");
 			html.append(target.getName());
-			html.append("</font></td><td width=45><button value=\"Back\" action=\"bypass admin_getbuffs" + (target.isPlayer() ? (" " + target.getName()) : "") + "\" width=45 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table><br>");
+			html.append("</font></td><td width=45><button value=\"Back\" action=\"bypass admin_getbuffs " + objId + "\" width=45 height=21 back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td></tr></table><br>");
 			if ((blockedAbnormals != null) && !blockedAbnormals.isEmpty())
 			{
 				html.append("<br>Blocked buff slots: ");

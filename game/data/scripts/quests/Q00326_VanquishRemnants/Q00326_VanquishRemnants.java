@@ -93,6 +93,10 @@ public class Q00326_VanquishRemnants extends Quest
 					htmltext = event;
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return htmltext;
@@ -135,12 +139,30 @@ public class Q00326_VanquishRemnants extends Quest
 					}
 					giveAdena(player, ((red_badges * 46) + (blue_badges * 52) + (black_badges * 58) + ((sum >= 10) ? 4320 : 0)), true);
 					takeItems(player, -1, RED_CROSS_BADGE, BLUE_CROSS_BADGE, BLACK_CROSS_BADGE);
-					htmltext = (sum >= 100) ? (hasQuestItems(player, BLACK_LION_MARK)) ? "30435-09.html" : "30435-06.html" : "30435-05.html";
+					if ((sum >= 100))
+					{
+						if ((hasQuestItems(player, BLACK_LION_MARK)))
+						{
+							htmltext = "30435-09.html";
+						}
+						else
+						{
+							htmltext = "30435-06.html";
+						}
+					}
+					else
+					{
+						htmltext = "30435-05.html";
+					}
 				}
 				else
 				{
 					htmltext = "30435-04.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -104,9 +104,7 @@ public class Q00455_WingsOfSand extends Quest
 		{
 			switch (event)
 			{
-				case "32864-02.htm":
-				case "32864-03.htm":
-				case "32864-04.htm":
+				case "32864-02.htm", "32864-03.htm", "32864-04.htm":
 				{
 					htmltext = event;
 					break;
@@ -115,6 +113,10 @@ public class Q00455_WingsOfSand extends Quest
 				{
 					qs.startQuest();
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -164,6 +166,10 @@ public class Q00455_WingsOfSand extends Quest
 						htmltext = "32864-07.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -181,6 +187,10 @@ public class Q00455_WingsOfSand extends Quest
 						htmltext = "32864-01.htm";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -65,11 +65,15 @@ public class Augment implements IBypassHandler
 					player.sendPacket(ExShowVariationCancelWindow.STATIC_PACKET);
 					return true;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "Exception in " + getClass().getSimpleName(), e);
+			LOGGER.log(Level.WARNING, e, () -> "Exception in " + getClass().getSimpleName());
 		}
 		return false;
 	}

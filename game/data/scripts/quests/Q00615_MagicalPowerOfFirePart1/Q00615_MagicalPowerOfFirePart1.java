@@ -32,6 +32,8 @@ import com.l2journey.gameserver.network.serverpackets.NpcSay;
  */
 public class Q00615_MagicalPowerOfFirePart1 extends Quest
 {
+	private static final String SPAWNED = "spawned";
+
 	// NPCs
 	private static final int NARAN = 31378;
 	private static final int UDAN = 31379;
@@ -115,7 +117,7 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 				}
 				else if (qs.isCond(2))
 				{
-					if (qs.isSet("spawned"))
+					if (qs.isSet(SPAWNED))
 					{
 						takeItems(player, KEY, 1);
 						htmltext = "31559-04.html";
@@ -136,6 +138,10 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 				npc.deleteMe();
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -144,9 +150,9 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(attacker, false);
-		if ((qs != null) && qs.isCond(2) && !qs.isSet("spawned"))
+		if ((qs != null) && qs.isCond(2) && !qs.isSet(SPAWNED))
 		{
-			qs.set("spawned", "1");
+			qs.set(SPAWNED, "1");
 			npc.setTarget(attacker);
 			npc.doCast(GOW.getSkill());
 			final Npc eye = addSpawn(ASEFA_EYE, npc);
@@ -168,7 +174,21 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getLevel() >= MIN_LEVEL) ? (hasAtLeastOneQuestItem(player, VARKA_MARKS)) ? "31378-01.htm" : "31378-00a.html" : "31378-00b.html";
+						if ((player.getLevel() >= MIN_LEVEL))
+						{
+							if ((hasAtLeastOneQuestItem(player, VARKA_MARKS)))
+							{
+								htmltext = "31378-01.htm";
+							}
+							else
+							{
+								htmltext = "31378-00a.html";
+							}
+						}
+						else
+						{
+							htmltext = "31378-00b.html";
+						}
 						break;
 					}
 					case State.STARTED:
@@ -177,6 +197,10 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 						{
 							htmltext = "31378-03.html";
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -196,9 +220,9 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 						}
 						case 2:
 						{
-							if (qs.isSet("spawned"))
+							if (qs.isSet(SPAWNED))
 							{
-								qs.unset("spawned");
+								qs.unset(SPAWNED);
 								npc.setTarget(player);
 								npc.doCast(DISPEL_GOW.getSkill());
 								htmltext = "31379-03.html";
@@ -217,6 +241,10 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 							htmltext = "31379-04.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				break;
@@ -227,6 +255,10 @@ public class Q00615_MagicalPowerOfFirePart1 extends Quest
 				{
 					htmltext = "31559-01.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

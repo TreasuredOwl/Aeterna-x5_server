@@ -65,12 +65,14 @@ import ai.AbstractNpcAI;
 
 public class SeedOfDestruction extends AbstractNpcAI
 {
+	private static final String SPAWN = "Spawn";
+
 	private class SODWorld extends InstanceWorld
 	{
 		public Map<Npc, Boolean> npcList = new HashMap<>();
 		public int killedDevice = 0;
 		public int deviceSpawnedMobCount = 0;
-		public boolean ZoneWaitForTP = true;
+		public boolean zoneWaitForTp = true;
 		public List<Npc> _mags = new ArrayList<>();
 		Npc _tiat;
 		Npc _naezdTR1;
@@ -908,7 +910,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 		else if (inst == 1)
 		{
 			teleto.instanceId = world.getInstanceId();
-			teleportplayer(player, teleto, (SODWorld) world);
+			teleportplayer(player, teleto);
 			return world.getInstanceId();
 		}
 		// New instance
@@ -933,7 +935,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 			}
 			LOGGER.info("Seed of Destruction started " + INSTANCE_ID + " Instance: " + instanceId + " created by player: " + player.getName());
 			
-			((SODWorld) world).ZoneWaitForTP = true;
+			((SODWorld) world).zoneWaitForTp = true;
 			teleto.instanceId = instanceId;
 			
 			final Party party = player.getParty();
@@ -941,7 +943,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 			{
 				player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
 				InstanceManager.getInstance().setInstanceTime(player.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-				teleportplayer(player, teleto, (SODWorld) world);
+				teleportplayer(player, teleto);
 				if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
 				{
 					removeBuffs(player);
@@ -954,7 +956,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 				{
 					player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
 					InstanceManager.getInstance().setInstanceTime(channelMember.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-					teleportplayer(channelMember, teleto, (SODWorld) world);
+					teleportplayer(channelMember, teleto);
 					if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
 					{
 						removeBuffs(channelMember);
@@ -968,7 +970,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 				{
 					player.sendMessage("Welcome to Seed of Destruction. Time to finish the instance is 130 minutes.");
 					InstanceManager.getInstance().setInstanceTime(partyMember.getObjectId(), INSTANCE_ID, (System.currentTimeMillis()));
-					teleportplayer(partyMember, teleto, (SODWorld) world);
+					teleportplayer(partyMember, teleto);
 					if (InstanceManager.getInstance().getInstance(instanceId).isRemoveBuffEnabled())
 					{
 						removeBuffs(partyMember);
@@ -1000,7 +1002,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 		player.teleToLocation(teleto.x, teleto.y, teleto.z);
 	}
 	
-	private void teleportplayer(Player player, teleCoord teleto, SODWorld world)
+	private void teleportplayer(Player player, teleCoord teleto)
 	{
 		player.getAI().setIntention(Intention.IDLE);
 		player.setInstanceId(teleto.instanceId);
@@ -1054,8 +1056,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 				spawn(world, SQUARE_SPAWNS_MAIN, true, false);
 				break;
 			}
-			case 2:
-			case 3:
+			case 2, 3:
 			{
 				// handled elsewhere
 				return;
@@ -1104,6 +1105,10 @@ public class SeedOfDestruction extends AbstractNpcAI
 				// instance end
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		world.incStatus();
 	}
@@ -1124,7 +1129,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 			{
 				world.npcList.put(npc, false);
 			}
-			npc.setImmobilized(TIAT == mob[0] ? true : isImmobilized);
+			npc.setImmobilized(TIAT == mob[0] || isImmobilized);
 			npc.setRandomWalking(false);
 			if (npc.isAttackable())
 			{
@@ -1133,7 +1138,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 			if (mob[0] == SPAWN_DEVICE)
 			{
 				npc.disableCoreAI(true);
-				startQuestTimer("Spawn", 30000, npc, null, true); // Edit Spawn Mob Time 30000 = 30 sec
+				startQuestTimer(SPAWN, 30000, npc, null, true); // Edit Spawn Mob Time 30000 = 30 sec
 			}
 		}
 	}
@@ -1190,9 +1195,8 @@ public class SeedOfDestruction extends AbstractNpcAI
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isPet, Skill skill)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof SODWorld)
+		if (tmpworld instanceof SODWorld world)
 		{
-			final SODWorld world = (SODWorld) tmpworld;
 			if ((world.getStatus() == 2) && (npc.getId() == OBELISK))
 			{
 				world.setStatus(4);
@@ -1203,17 +1207,14 @@ public class SeedOfDestruction extends AbstractNpcAI
 				world.setStatus(4);
 				spawn(world, SQUARE_SPAWNS_HALF, false, false);
 			}
-			else if ((world.getStatus() <= 8) && (npc.getId() == TIAT))
+			else if (((world.getStatus() <= 8) && (npc.getId() == TIAT)) && ((npc.getCurrentHp() < (npc.getMaxHp() / 2)) && (_numAtk < 1)))
 			{
-				if ((npc.getCurrentHp() < (npc.getMaxHp() / 2)) && (_numAtk < 1))
-				{
-					sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.COME_OUT_WARRIORS_PROTECT_SEED_OF_DESTRUCTION, 5, 5000));
-					world._tiat.doCast(SkillData.getInstance().getSkill(5818, 1));
-					world._tiat.doCast(SkillData.getInstance().getSkill(181, 1));
-					world.deviceSpawnedMobCount = 0;
-					spawn(world, THRONE_PORTALS, false, true);
-					_numAtk++;
-				}
+				sendScreenMessage(world, new ExShowScreenMessage(NpcStringId.COME_OUT_WARRIORS_PROTECT_SEED_OF_DESTRUCTION, 5, 5000));
+				world._tiat.doCast(SkillData.getInstance().getSkill(5818, 1));
+				world._tiat.doCast(SkillData.getInstance().getSkill(181, 1));
+				world.deviceSpawnedMobCount = 0;
+				spawn(world, THRONE_PORTALS, false, true);
+				_numAtk++;
 			}
 		}
 	}
@@ -1222,9 +1223,8 @@ public class SeedOfDestruction extends AbstractNpcAI
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc != null ? npc : player);
-		if (tmpworld instanceof SODWorld)
+		if (tmpworld instanceof SODWorld world)
 		{
-			final SODWorld world = (SODWorld) tmpworld;
 			switch (event)
 			{
 				case "ThroneSpawn":
@@ -1268,7 +1268,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 					InstanceManager.getInstance().getInstance(world.getInstanceId()).getNpcs().forEach(Npc::deleteMe);
 					break;
 				}
-				case "Spawn":
+				case SPAWN:
 				{
 					if (world.getStatus() <= 7)
 					{
@@ -1284,6 +1284,10 @@ public class SeedOfDestruction extends AbstractNpcAI
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
 		return "";
@@ -1294,14 +1298,13 @@ public class SeedOfDestruction extends AbstractNpcAI
 	{
 		if (npc.getId() == SPAWN_DEVICE)
 		{
-			cancelQuestTimer("Spawn", npc, null);
+			cancelQuestTimer(SPAWN, npc, null);
 			return;
 		}
 		
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof SODWorld)
+		if (tmpworld instanceof SODWorld world)
 		{
-			final SODWorld world = (SODWorld) tmpworld;
 			if (world.getStatus() == 1)
 			{
 				if (checkKillProgress(npc, world))
@@ -1351,7 +1354,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 					inst.setEmptyDestroyTime(0);
 					startQuestTimer("KillTiatPart1", 250, world._tiat, null);
 					_numAtk = 0;
-					cancelQuestTimer("Spawn", npc, null);
+					cancelQuestTimer(SPAWN, npc, null);
 				}
 				else if (npc.getId() == NAEZD)
 				{
@@ -1367,7 +1370,7 @@ public class SeedOfDestruction extends AbstractNpcAI
 					skilla.applyEffects(world._tiat, world._tiat);
 					final Skill skillb = SkillData.getInstance().getSkill(5700, 7);
 					skillb.applyEffects(world._tiat, world._tiat);
-					cancelQuestTimer("Spawn", npc, null);
+					cancelQuestTimer(SPAWN, npc, null);
 				}
 			}
 		}
@@ -1407,13 +1410,12 @@ public class SeedOfDestruction extends AbstractNpcAI
 			final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
 			if (tmpworld instanceof SODWorld)
 			{
-				final SODWorld world = (SODWorld) tmpworld;
 				final teleCoord tele = new teleCoord();
 				tele.x = -245802;
 				tele.y = 220528;
 				tele.z = -12104;
 				tele.instanceId = player.getInstanceId();
-				teleportplayer(player, tele, world);
+				teleportplayer(player, tele);
 			}
 		}
 		return "";
@@ -1461,11 +1463,11 @@ public class SeedOfDestruction extends AbstractNpcAI
 			if (tmpworld instanceof SODWorld)
 			{
 				final SODWorld world = (SODWorld) tmpworld;
-				if ((zone.getId() == 25253) && world.ZoneWaitForTP)
+				if ((zone.getId() == 25253) && world.zoneWaitForTp)
 				{
 					startQuestTimer("ThroneSpawn", 55000, null, creature.asPlayer());
 					playMovie(world, Movie.SC_BOSS_TIAT_OPENING);
-					world.ZoneWaitForTP = false;
+					world.zoneWaitForTp = false;
 				}
 			}
 		}

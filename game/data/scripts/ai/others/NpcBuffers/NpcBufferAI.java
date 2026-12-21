@@ -163,9 +163,9 @@ public class NpcBufferAI implements Runnable
 			return false;
 		}
 		
-		if (target instanceof TamedBeast)
+		if (target instanceof TamedBeast tamedBeast)
 		{
-			return isEnemy(player, ((TamedBeast) target).getOwner());
+			return isEnemy(player, tamedBeast.getOwner());
 		}
 		
 		if (target.isMonster())
@@ -176,12 +176,9 @@ public class NpcBufferAI implements Runnable
 		if (target.isPlayable())
 		{
 			final Player targetPlayer = target.asPlayer();
-			if (!isFriendly(player, targetPlayer))
+			if ((!isFriendly(player, targetPlayer)) && ((targetPlayer.getPvpFlag() != 0) || (targetPlayer.getKarma() != 0) || player.isAtWarWith(targetPlayer) || targetPlayer.isInsideZone(ZoneId.PVP)))
 			{
-				if ((targetPlayer.getPvpFlag() != 0) || (targetPlayer.getKarma() != 0) || player.isAtWarWith(targetPlayer) || targetPlayer.isInsideZone(ZoneId.PVP))
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 		return false;

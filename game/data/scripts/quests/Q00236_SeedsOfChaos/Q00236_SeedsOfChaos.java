@@ -36,6 +36,10 @@ import quests.Q00025_HidingBehindTheTruth.Q00025_HidingBehindTheTruth;
  */
 public class Q00236_SeedsOfChaos extends Quest
 {
+	private static final String PLAYER_ID = "PLAYER_ID";
+	private static final String PLAYER0 = "player0";
+	private static final String SPAWNED = "SPAWNED";
+
 	// NPCs
 	private static final int KURSTIN = 31387;
 	private static final int MYSTERIOU_WIZARD = 31522;
@@ -87,11 +91,11 @@ public class Q00236_SeedsOfChaos extends Quest
 	{
 		if ("KATENAR_120".equals(event))
 		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			if ((npc0 != null) && npc0.getVariables().getBoolean(SPAWNED))
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.HMM_WHERE_DID_MY_FRIEND_GO));
@@ -103,9 +107,9 @@ public class Q00236_SeedsOfChaos extends Quest
 		else if ("HARKILGAMED_120".equals(event))
 		{
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			if ((npc0 != null) && npc0.getVariables().getBoolean(SPAWNED))
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.GRAAAH_WE_RE_BEING_ATTACKED));
 			}
 			npc.deleteMe();
@@ -113,11 +117,11 @@ public class Q00236_SeedsOfChaos extends Quest
 		}
 		else if ("KATENAR_A_120".equals(event))
 		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			if ((npc0 != null) && npc0.getVariables().getBoolean(SPAWNED))
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.HMM_WHERE_DID_MY_FRIEND_GO));
@@ -128,11 +132,11 @@ public class Q00236_SeedsOfChaos extends Quest
 		}
 		else if ("KATENAR_B_120".equals(event))
 		{
-			final Player c0 = npc.getVariables().getObject("player0", Player.class);
+			final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			if ((npc0 != null) && npc0.getVariables().getBoolean(SPAWNED))
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.HMM_WHERE_DID_MY_FRIEND_GO));
@@ -144,9 +148,9 @@ public class Q00236_SeedsOfChaos extends Quest
 		else if ("HARKILGAMED_A_120".equals(event))
 		{
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-			if ((npc0 != null) && npc0.getVariables().getBoolean("SPAWNED"))
+			if ((npc0 != null) && npc0.getVariables().getBoolean(SPAWNED))
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.GRAAAH_WE_RE_BEING_ATTACKED));
 			}
 			npc.deleteMe();
@@ -275,16 +279,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(6))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
+						npc.getVariables().set(SPAWNED, true);
+						npc.getVariables().set(PLAYER_ID, player.getObjectId());
 						final Npc katenar = addSpawn(KATENAR, player.getX() + 10, player.getY() + 10, player.getZ(), +10, false, 0);
 						katenar.getVariables().set("npc0", npc);
-						katenar.getVariables().set("player0", player);
+						katenar.getVariables().set(PLAYER0, player);
 						htmltext = event;
 					}
-					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
+					else if (npc.getVariables().getInt(PLAYER_ID) == player.getObjectId())
 					{
 						htmltext = "31522-13a.html";
 					}
@@ -299,16 +303,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(3) && (qs.getMemoStateEx(1) == 2))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
+						npc.getVariables().set(SPAWNED, true);
+						npc.getVariables().set(PLAYER_ID, player.getObjectId());
 						final Npc katenar = addSpawn(KATENAR_A, player.getX() + 10, player.getY() + 10, player.getZ(), +10, false, 0);
 						katenar.getVariables().set("npc0", npc);
-						katenar.getVariables().set("player0", player);
+						katenar.getVariables().set(PLAYER0, player);
 						htmltext = event;
 					}
-					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
+					else if (npc.getVariables().getInt(PLAYER_ID) == player.getObjectId())
 					{
 						htmltext = "31522-10b.html";
 					}
@@ -323,16 +327,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(7) && hasQuestItems(player, BLOOD_JEWEL))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
+						npc.getVariables().set(SPAWNED, true);
+						npc.getVariables().set(PLAYER_ID, player.getObjectId());
 						final Npc katenar = addSpawn(KATENAR_B, player.getX() + 10, player.getY() + 10, player.getZ(), +10, false, 0);
 						katenar.getVariables().set("npc0", npc);
-						katenar.getVariables().set("player0", player);
+						katenar.getVariables().set(PLAYER0, player);
 						htmltext = event;
 					}
-					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
+					else if (npc.getVariables().getInt(PLAYER_ID) == player.getObjectId())
 					{
 						htmltext = "31522-15b.html";
 					}
@@ -358,7 +362,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(20))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					if (c0 != null)
 					{
 						qs.setMemoState(21);
@@ -412,16 +416,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(20))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
+						npc.getVariables().set(SPAWNED, true);
+						npc.getVariables().set(PLAYER_ID, player.getObjectId());
 						final Npc kamael = addSpawn(HARKILGAMED, 71722, -78853, -4464, 0, false, 0);
 						kamael.getVariables().set("npc0", npc);
-						kamael.getVariables().set("player0", player);
+						kamael.getVariables().set(PLAYER0, player);
 						htmltext = event;
 					}
-					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
+					else if (npc.getVariables().getInt(PLAYER_ID) == player.getObjectId())
 					{
 						htmltext = "32238-03.html";
 					}
@@ -436,16 +440,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(22))
 				{
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
-						npc.getVariables().set("PLAYER_ID", player.getObjectId());
+						npc.getVariables().set(SPAWNED, true);
+						npc.getVariables().set(PLAYER_ID, player.getObjectId());
 						final Npc kamael = addSpawn(HARKILGAMED_A, 71722, -78853, -4464, 0, false, 0);
 						kamael.getVariables().set("npc0", npc);
-						kamael.getVariables().set("player0", player);
+						kamael.getVariables().set(PLAYER0, player);
 						htmltext = event;
 					}
-					else if (npc.getVariables().getInt("PLAYER_ID") == player.getObjectId())
+					else if (npc.getVariables().getInt(PLAYER_ID) == player.getObjectId())
 					{
 						htmltext = "32238-07.html";
 					}
@@ -480,7 +484,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(3) && (qs.getMemoStateEx(1) == 2))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					if (c0 != null)
 					{
 						qs.setMemoState(7);
@@ -495,7 +499,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(22))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					if (c0 != null)
 					{
 						takeItems(player, SHINING_MEDALLION, -1);
@@ -510,13 +514,13 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(20) && (qs.getMemoStateEx(1) == 0))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 					if (player == c0)
 					{
 						if (npc0 != null)
 						{
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 						}
 						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.BEST_OF_LUCK_WITH_YOUR_FUTURE_ENDEAVOURS));
 						npc.deleteMe();
@@ -528,13 +532,13 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(21))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 					if (player == c0)
 					{
 						if (npc0 != null)
 						{
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 						}
 						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.IN_THAT_CASE_I_WISH_YOU_GOOD_LUCK));
 						npc.deleteMe();
@@ -544,13 +548,13 @@ public class Q00236_SeedsOfChaos extends Quest
 			}
 			case "KEITNAR_A_DESPAWN":
 			{
-				final Player c0 = npc.getVariables().getObject("player0", Player.class);
+				final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 				final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 				if (player == c0)
 				{
 					if (npc0 != null)
 					{
-						npc0.getVariables().set("SPAWNED", false);
+						npc0.getVariables().set(SPAWNED, false);
 					}
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.BEST_OF_LUCK_WITH_YOUR_FUTURE_ENDEAVOURS));
 					npc.deleteMe();
@@ -561,13 +565,13 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(11) && hasQuestItems(player, BLOOD_JEWEL))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 					if (player == c0)
 					{
 						if (npc0 != null)
 						{
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 						}
 						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.BEST_OF_LUCK_WITH_YOUR_FUTURE_ENDEAVOURS));
 						npc.deleteMe();
@@ -579,13 +583,13 @@ public class Q00236_SeedsOfChaos extends Quest
 			{
 				if (qs.isMemoState(30))
 				{
-					final Player c0 = npc.getVariables().getObject("player0", Player.class);
+					final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 					final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 					if (player == c0)
 					{
 						if (npc0 != null)
 						{
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 						}
 						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.SAFE_TRAVELS));
 						npc.deleteMe();
@@ -593,55 +597,13 @@ public class Q00236_SeedsOfChaos extends Quest
 				}
 				break;
 			}
-			case "31387-02.html":
-			case "31387-04.html":
-			case "31387-06.html":
-			case "31387-07.html":
-			case "31387-08.html":
-			case "31522-02.html":
-			case "31522-03.html":
-			case "31522-04b.html":
-			case "31522-08a.html":
-			case "31522-11a.html":
-			case "32138-02.html":
-			case "32138-07.html":
-			case "32138-08.html":
-			case "32138-09.html":
-			case "32138-10.html":
-			case "32138-11.html":
-			case "32235-02a.html":
-			case "32235-03a.html":
-			case "32235-04a.html":
-			case "32235-05a.html":
-			case "32235-06a.html":
-			case "32235-08a.html":
-			case "32236-03.html":
-			case "32236-04.html":
-			case "32236-05.html":
-			case "32236-06.html":
-			case "32237-02.html":
-			case "32237-03.html":
-			case "32237-04.html":
-			case "32237-05.html":
-			case "32237-06.html":
-			case "32237-07.html":
-			case "32237-08.html":
-			case "32237-16.html":
-			case "32237-18.html":
-			case "32239-03.html":
-			case "32239-07.html":
-			case "32332-02b.html":
-			case "32332-03b.html":
-			case "32332-04b.html":
-			case "32334-10.html":
-			case "32334-11.html":
-			case "32334-12.html":
-			case "32334-13.html":
-			case "32334-14.html":
-			case "32334-15.html":
-			case "32334-16.html":
+			case "31387-02.html", "31387-04.html", "31387-06.html", "31387-07.html", "31387-08.html", "31522-02.html", "31522-03.html", "31522-04b.html", "31522-08a.html", "31522-11a.html", "32138-02.html", "32138-07.html", "32138-08.html", "32138-09.html", "32138-10.html", "32138-11.html", "32235-02a.html", "32235-03a.html", "32235-04a.html", "32235-05a.html", "32235-06a.html", "32235-08a.html", "32236-03.html", "32236-04.html", "32236-05.html", "32236-06.html", "32237-02.html", "32237-03.html", "32237-04.html", "32237-05.html", "32237-06.html", "32237-07.html", "32237-08.html", "32237-16.html", "32237-18.html", "32239-03.html", "32239-07.html", "32332-02b.html", "32332-03b.html", "32332-04b.html", "32334-10.html", "32334-11.html", "32334-12.html", "32334-13.html", "32334-14.html", "32334-15.html", "32334-16.html":
 			{
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -665,15 +627,7 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					break;
 				}
-				case SHOUT_OF_SPLENDOR:
-				case ALLIANCE_OF_SPLENDOR:
-				case ALLIANCE_OF_SPLENDOR_1:
-				case SIGNET_OF_SPLENDOR:
-				case CROWN_OF_SPLENDOR:
-				case FANG_OF_SPLENDOR:
-				case FANG_OF_SPLENDOR_1:
-				case WAILINGOF_SPLENDOR:
-				case WAILINGOF_SPLENDOR_1:
+				case SHOUT_OF_SPLENDOR, ALLIANCE_OF_SPLENDOR, ALLIANCE_OF_SPLENDOR_1, SIGNET_OF_SPLENDOR, CROWN_OF_SPLENDOR, FANG_OF_SPLENDOR, FANG_OF_SPLENDOR_1, WAILINGOF_SPLENDOR, WAILINGOF_SPLENDOR_1:
 				{
 					if (qs.isMemoState(21) && (getQuestItemsCount(killer, SHINING_MEDALLION) < 62) && (getRandom(100) < 70))
 					{
@@ -690,14 +644,17 @@ public class Q00236_SeedsOfChaos extends Quest
 					}
 					break;
 				}
-				case VAMPIRE_WIZARD:
-				case VAMPIRE_WIZARD_A:
+				case VAMPIRE_WIZARD, VAMPIRE_WIZARD_A:
 				{
 					if (qs.isMemoState(7) && !hasQuestItems(killer, BLOOD_JEWEL) && (getRandom(100) < 8))
 					{
 						giveItems(killer, BLOOD_JEWEL, 1);
 						qs.setCond(9, true);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -760,6 +717,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "32138-13.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -783,6 +744,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							{
 								htmltext = "31387-11.html";
 							}
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -858,6 +823,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "31522-16b.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -875,9 +844,9 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 6:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
+							final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 							if (player == c0)
 							{
 								htmltext = "32235-01a.html";
@@ -896,6 +865,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -905,9 +878,9 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 20:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
+							final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 							if (player == c0)
 							{
 								htmltext = "32236-01.html";
@@ -926,6 +899,10 @@ public class Q00236_SeedsOfChaos extends Quest
 						case 22:
 						{
 							htmltext = "32236-08z.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -960,6 +937,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "32237-15.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -985,6 +966,10 @@ public class Q00236_SeedsOfChaos extends Quest
 						case 30:
 						{
 							htmltext = "32238-09.html";
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -1019,6 +1004,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "32239-09.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -1030,9 +1019,9 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (qs.getMemoStateEx(1) == 2)
 							{
-								final Player c0 = npc.getVariables().getObject("player0", Player.class);
+								final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 								final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-								npc0.getVariables().set("SPAWNED", false);
+								npc0.getVariables().set(SPAWNED, false);
 								if (player == c0)
 								{
 									htmltext = "32332-01b.html";
@@ -1052,6 +1041,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -1063,9 +1056,9 @@ public class Q00236_SeedsOfChaos extends Quest
 						{
 							if (hasQuestItems(player, BLOOD_JEWEL))
 							{
-								final Player c0 = npc.getVariables().getObject("player0", Player.class);
+								final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 								final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-								npc0.getVariables().set("SPAWNED", false);
+								npc0.getVariables().set(SPAWNED, false);
 								if (player == c0)
 								{
 									qs.setMemoState(11);
@@ -1086,6 +1079,10 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "32333-06b.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -1095,9 +1092,9 @@ public class Q00236_SeedsOfChaos extends Quest
 					{
 						case 22:
 						{
-							final Player c0 = npc.getVariables().getObject("player0", Player.class);
+							final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 							final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
-							npc0.getVariables().set("SPAWNED", false);
+							npc0.getVariables().set(SPAWNED, false);
 							if (player == c0)
 							{
 								htmltext = "32334-08.html";
@@ -1113,17 +1110,22 @@ public class Q00236_SeedsOfChaos extends Quest
 							htmltext = "32334-18.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == HIERARCH_KEKROPUS))
 		{
-			if (npc.getId() == HIERARCH_KEKROPUS)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}
@@ -1135,7 +1137,7 @@ public class Q00236_SeedsOfChaos extends Quest
 		{
 			case KATENAR:
 			{
-				final Player c0 = npc.getVariables().getObject("player0", Player.class);
+				final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 				startQuestTimer("KATENAR_120", 120000, npc, null);
 				if (c0 != null)
 				{
@@ -1151,7 +1153,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			}
 			case KATENAR_A:
 			{
-				final Player c0 = npc.getVariables().getObject("player0", Player.class);
+				final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 				startQuestTimer("KATENAR_A_120", 120000, npc, null);
 				if (c0 != null)
 				{
@@ -1161,7 +1163,7 @@ public class Q00236_SeedsOfChaos extends Quest
 			}
 			case KATENAR_B:
 			{
-				final Player c0 = npc.getVariables().getObject("player0", Player.class);
+				final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 				startQuestTimer("KATENAR_B_120", 120000, npc, null);
 				if (c0 != null)
 				{
@@ -1171,12 +1173,16 @@ public class Q00236_SeedsOfChaos extends Quest
 			}
 			case HARKILGAMED_A:
 			{
-				final Player c0 = npc.getVariables().getObject("player0", Player.class);
+				final Player c0 = npc.getVariables().getObject(PLAYER0, Player.class);
 				startQuestTimer("HARKILGAMED_A_120", 120000, npc, null);
 				if (c0 != null)
 				{
 					npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, NpcStringId.S1_HAS_EVERYTHING_BEEN_FOUND).addStringParameter(c0.getAppearance().getVisibleName()));
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

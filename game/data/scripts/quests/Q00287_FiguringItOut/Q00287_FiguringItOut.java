@@ -154,8 +154,7 @@ public class Q00287_FiguringItOut extends Quest
 				qs.exitQuest(true, true);
 				break;
 			}
-			case "32742-02.htm":
-			case "32742-10.html":
+			case "32742-02.htm", "32742-10.html":
 			{
 				break;
 			}
@@ -200,6 +199,10 @@ public class Q00287_FiguringItOut extends Quest
 			case State.STARTED:
 			{
 				htmltext = (getQuestItemsCount(player, VIAL_OF_TANTA_BLOOD) < 100) ? "32742-04.html" : "32742-05.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

@@ -47,7 +47,6 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 79;
 	// Skills
-	// private static final SkillHolder TRANSFORM_DISPEL = new SkillHolder(6200, 1);
 	private static final SkillHolder TRANSFORMATION = new SkillHolder(6204, 1);
 	
 	public Q00195_SevenSignsSecretRitualOfThePriests()
@@ -71,10 +70,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "31001-03.html":
-			case "31001-04.html":
-			case "31001-05.html":
-			case "32580-03.html":
+			case "31001-03.html", "31001-04.html", "31001-05.html", "32580-03.html":
 			{
 				htmltext = event;
 				break;
@@ -95,9 +91,7 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
-			case "30289-02.html":
-			case "30289-03.html":
-			case "30289-05.html":
+			case "30289-02.html", "30289-03.html", "30289-05.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -133,7 +127,6 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 					htmltext = event;
 					if (player.getTransformationId() == 113)
 					{
-						// player.doCast(TRANSFORM_DISPEL.getSkill());
 						player.stopAllEffects();
 					}
 				}
@@ -153,7 +146,6 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					// player.doCast(TRANSFORM_DISPEL.getSkill());
 					player.stopAllEffects();
 					htmltext = event;
 				}
@@ -184,6 +176,10 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -212,6 +208,10 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 			case SHELF:
 			{
 				htmltext = "32580-01.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -265,6 +265,10 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 								htmltext = "32576-03.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -291,6 +295,10 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 							case 4:
 							{
 								htmltext = "30289-12.html";
+								break;
+							}
+							default:
+							{
 								break;
 							}
 						}
@@ -338,7 +346,15 @@ public class Q00195_SevenSignsSecretRitualOfThePriests extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

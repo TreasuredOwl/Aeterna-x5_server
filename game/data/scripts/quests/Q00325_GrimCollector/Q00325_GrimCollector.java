@@ -130,8 +130,7 @@ public class Q00325_GrimCollector extends Quest
 				htmltext = event;
 				break;
 			}
-			case "30434-06.html":
-			case "30434-07.html":
+			case "30434-06.html", "30434-07.html":
 			{
 				final long head = getQuestItemsCount(player, ZOMBIE_HEAD);
 				final long heart = getQuestItemsCount(player, ZOMBIE_HEART);
@@ -179,6 +178,10 @@ public class Q00325_GrimCollector extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -224,6 +227,10 @@ public class Q00325_GrimCollector extends Quest
 						htmltext = hasQuestItems(player, ANATOMY_DIAGRAM) ? "30336-05.html" : "30336-04.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -259,6 +266,10 @@ public class Q00325_GrimCollector extends Quest
 						}
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

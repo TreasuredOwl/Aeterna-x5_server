@@ -157,17 +157,13 @@ public class Q00330_AdeptOfTaste extends Quest
 				}
 				break;
 			}
-			case "30062-04.html":
-			case "30067-04.html":
-			case "30073-04.html":
-			case "30469-04.html":
-			case "30469-04t1.html":
-			case "30469-04t2.html":
-			case "30469-04t3.html":
-			case "30469-04t4.html":
-			case "30469-04t5.html":
+			case "30062-04.html", "30067-04.html", "30073-04.html", "30469-04.html", "30469-04t1.html", "30469-04t2.html", "30469-04t3.html", "30469-04t4.html", "30469-04t5.html":
 			{
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -198,8 +194,7 @@ public class Q00330_AdeptOfTaste extends Quest
 					}
 					break;
 				}
-				case MANDRAGORA_SPROUT1:
-				case MANDRAGORA_SPROUT2:
+				case MANDRAGORA_SPROUT1, MANDRAGORA_SPROUT2:
 				{
 					if (((getQuestItemsCount(killer, RED_MANDRAGORA_SAP) + getQuestItemsCount(killer, WHITE_MANDRAGORA_SAP) + getQuestItemsCount(killer, HONEY) + getQuestItemsCount(killer, GOLDEN_HONEY) + getQuestItemsCount(killer, DIONIAN_POTATO) + getQuestItemsCount(killer, GREEN_MOSS_BUNDLE) + getQuestItemsCount(killer, BROWN_MOSS_BUNDLE) + getQuestItemsCount(killer, MONSTER_EYE_MEAT)) < 5) && hasQuestItems(killer, INGREDIENT_LIST, SONIAS_BOTANY_BOOK) && !hasAtLeastOneQuestItem(killer, RED_MANDRAGORA_SAP, WHITE_MANDRAGORA_SAP))
 					{
@@ -219,19 +214,16 @@ public class Q00330_AdeptOfTaste extends Quest
 								}
 							}
 						}
-						else if (i0 < 77)
+						else if ((i0 < 77) && (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40))
 						{
-							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40)
+							giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
+							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
 							{
-								giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
-								if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								}
-								else
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								}
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+							else
+							{
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
 					}
@@ -257,19 +249,16 @@ public class Q00330_AdeptOfTaste extends Quest
 								}
 							}
 						}
-						else if (i0 < 85)
+						else if ((i0 < 85) && (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40))
 						{
-							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40)
+							giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
+							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
 							{
-								giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
-								if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								}
-								else
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								}
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+							else
+							{
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
 					}
@@ -295,19 +284,16 @@ public class Q00330_AdeptOfTaste extends Quest
 								}
 							}
 						}
-						else if (i0 < 96)
+						else if ((i0 < 96) && (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40))
 						{
-							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) < 40)
+							giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
+							if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
 							{
-								giveItems(killer, WHITE_MANDRAGORA_ROOT, 1);
-								if (getQuestItemsCount(killer, WHITE_MANDRAGORA_ROOT) == 40)
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								}
-								else
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								}
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+							else
+							{
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
 					}
@@ -333,19 +319,16 @@ public class Q00330_AdeptOfTaste extends Quest
 								}
 							}
 						}
-						else if (i0 < 95)
+						else if ((i0 < 95) && (getQuestItemsCount(killer, ROYAL_JELLY) < 10))
 						{
-							if (getQuestItemsCount(killer, ROYAL_JELLY) < 10)
+							giveItems(killer, ROYAL_JELLY, 1);
+							if (getQuestItemsCount(killer, ROYAL_JELLY) == 10)
 							{
-								giveItems(killer, ROYAL_JELLY, 1);
-								if (getQuestItemsCount(killer, ROYAL_JELLY) == 10)
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								}
-								else
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								}
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+							else
+							{
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
 					}
@@ -371,19 +354,16 @@ public class Q00330_AdeptOfTaste extends Quest
 								}
 							}
 						}
-						else if (i0 < 96)
+						else if ((i0 < 96) && (getQuestItemsCount(killer, BROWN_MARSH_MOSS) < 20))
 						{
-							if (getQuestItemsCount(killer, BROWN_MARSH_MOSS) < 20)
+							giveItems(killer, BROWN_MARSH_MOSS, 1);
+							if (getQuestItemsCount(killer, BROWN_MARSH_MOSS) == 20)
 							{
-								giveItems(killer, BROWN_MARSH_MOSS, 1);
-								if (getQuestItemsCount(killer, BROWN_MARSH_MOSS) == 20)
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-								}
-								else
-								{
-									playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-								}
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+							}
+							else
+							{
+								playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							}
 						}
 					}
@@ -535,6 +515,10 @@ public class Q00330_AdeptOfTaste extends Quest
 							}
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -982,6 +966,10 @@ public class Q00330_AdeptOfTaste extends Quest
 							}
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

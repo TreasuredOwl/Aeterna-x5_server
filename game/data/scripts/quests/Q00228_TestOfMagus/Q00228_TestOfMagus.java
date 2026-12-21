@@ -131,8 +131,7 @@ public class Q00228_TestOfMagus extends Quest
 				}
 				break;
 			}
-			case "30629-09.html":
-			case "30409-02.html":
+			case "30629-09.html", "30409-02.html":
 			{
 				htmltext = event;
 				break;
@@ -182,6 +181,10 @@ public class Q00228_TestOfMagus extends Quest
 				htmltext = event;
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -210,11 +213,7 @@ public class Q00228_TestOfMagus extends Quest
 					}
 					break;
 				}
-				case MARSH_STAKATO:
-				case MARSH_STAKATO_WORKER:
-				case TOAD_LORD:
-				case MARSH_STAKATO_SOLDIER:
-				case MARSH_STAKATO_DRONE:
+				case MARSH_STAKATO, MARSH_STAKATO_WORKER, TOAD_LORD, MARSH_STAKATO_SOLDIER, MARSH_STAKATO_DRONE:
 				{
 					if (hasQuestItems(killer, SCORE_OF_ELEMENTS, UNDINE_CHARM) && (getQuestItemsCount(killer, DAZZLING_DROP) < 20))
 					{
@@ -366,6 +365,10 @@ public class Q00228_TestOfMagus extends Quest
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -622,14 +625,15 @@ public class Q00228_TestOfMagus extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == BARD_RUKAL))
 		{
-			if (npc.getId() == BARD_RUKAL)
-			{
-				htmltext = getAlreadyCompletedMsg(player);
-			}
+			htmltext = getAlreadyCompletedMsg(player);
 		}
 		return htmltext;
 	}

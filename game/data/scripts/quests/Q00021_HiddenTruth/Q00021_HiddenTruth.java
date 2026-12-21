@@ -38,6 +38,11 @@ import quests.Q00022_TragedyInVonHellmannForest.Q00022_TragedyInVonHellmannFores
  */
 public class Q00021_HiddenTruth extends Quest
 {
+	private static final String BENEDICT_KEY = "BENEDICT";
+	private static final String DESPAWN = "DESPAWN";
+	private static final String AGRIPEL_KEY = "AGRIPEL";
+	private static final String DOMINIC_KEY = "DOMINIC";
+
 	// NPCs
 	private static final int INNOCENTIN = 31328;
 	private static final int AGRIPEL = 31348;
@@ -59,8 +64,8 @@ public class Q00021_HiddenTruth extends Quest
 	private static final String PAGE_ROUTE_NAME = "rune_ghost1b";
 	private static int PAGE_COUNT = 0;
 	private static boolean GHOST_SPAWNED = false;
-	private boolean PAGE_SPAWNED = false;
-	private boolean MOVE_ENDED = false;
+	private boolean pageSpawned = false;
+	private boolean moveEnded = false;
 	
 	public Q00021_HiddenTruth()
 	{
@@ -81,23 +86,7 @@ public class Q00021_HiddenTruth extends Quest
 		{
 			switch (event)
 			{
-				case "31328-02.html":
-				case "31328-03.html":
-				case "31328-04.html":
-				case "31522-01.htm":
-				case "31522-04.html":
-				case "31523-02.html":
-				case "31524-02.html":
-				case "31524-03.html":
-				case "31524-04.html":
-				case "31524-05.html":
-				case "31526-01.html":
-				case "31526-02.html":
-				case "31526-04.html":
-				case "31526-05.html":
-				case "31526-06.html":
-				case "31526-12.html":
-				case "31526-13.html":
+				case "31328-02.html", "31328-03.html", "31328-04.html", "31522-01.htm", "31522-04.html", "31523-02.html", "31524-02.html", "31524-03.html", "31524-04.html", "31524-05.html", "31526-01.html", "31526-02.html", "31526-04.html", "31526-05.html", "31526-06.html", "31526-12.html", "31526-13.html":
 				{
 					htmltext = event;
 					break;
@@ -138,7 +127,7 @@ public class Q00021_HiddenTruth extends Quest
 						final Npc ghost = addSpawn(GHOST_OF_VON_HELLMAN, GHOST_LOC, false, 0);
 						ghost.broadcastPacket(new NpcSay(ghost.getObjectId(), ChatType.GENERAL, ghost.getId(), NpcStringId.WHO_AWOKE_ME));
 						GHOST_SPAWNED = true;
-						startQuestTimer("DESPAWN_GHOST", 1000 * 300, ghost, player);
+						startQuestTimer("DESPAWN_GHOST", 1000 * 300L, ghost, player);
 						qs.setCond(2);
 						playSound(player, QuestSound.SKILLSOUND_HORROR_2);
 						htmltext = event;
@@ -202,10 +191,14 @@ public class Q00021_HiddenTruth extends Quest
 					npc.deleteMe();
 					break;
 				}
-				case "DESPAWN":
+				case DESPAWN:
 				{
 					PAGE_COUNT--;
 					npc.deleteMe();
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -239,6 +232,10 @@ public class Q00021_HiddenTruth extends Quest
 						htmltext = getAlreadyCompletedMsg(player);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -258,7 +255,7 @@ public class Q00021_HiddenTruth extends Quest
 					}
 					case 3:
 					{
-						if (PAGE_SPAWNED)
+						if (pageSpawned)
 						{
 							htmltext = "31524-07b.html";
 						}
@@ -268,7 +265,7 @@ public class Q00021_HiddenTruth extends Quest
 							{
 								final Npc page = addSpawn(GHOST_OF_VON_HELLMANS_PAGE, PAGE_LOC, true, 0);
 								PAGE_COUNT++;
-								PAGE_SPAWNED = true;
+								pageSpawned = true;
 								page.setScriptValue(player.getObjectId());
 								WalkingManager.getInstance().startMoving(page, PAGE_ROUTE_NAME);
 								htmltext = "31524-07.html";
@@ -285,6 +282,10 @@ public class Q00021_HiddenTruth extends Quest
 						htmltext = "31524-07c.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -292,10 +293,10 @@ public class Q00021_HiddenTruth extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					if (MOVE_ENDED)
+					if (moveEnded)
 					{
 						htmltext = "31525-02.html";
-						startQuestTimer("DESPAWN", 3000, npc, player);
+						startQuestTimer(DESPAWN, 3000, npc, player);
 					}
 					else
 					{
@@ -330,6 +331,10 @@ public class Q00021_HiddenTruth extends Quest
 						htmltext = "31526-15.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -337,13 +342,13 @@ public class Q00021_HiddenTruth extends Quest
 			{
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
-					qs.set("AGRIPEL", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					qs.set(AGRIPEL_KEY, "1");
+					if ((qs.getInt(AGRIPEL_KEY) == 1) && (qs.getInt(DOMINIC_KEY) == 1) && (qs.getInt(BENEDICT_KEY) == 1))
 					{
 						htmltext = "31348-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("DOMINIC") == 1) || (qs.getInt("BENEDICT") == 1))
+					else if ((qs.getInt(DOMINIC_KEY) == 1) || (qs.getInt(BENEDICT_KEY) == 1))
 					{
 						htmltext = "31348-02.html";
 					}
@@ -363,13 +368,13 @@ public class Q00021_HiddenTruth extends Quest
 			{
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
-					qs.set("BENEDICT", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					qs.set(BENEDICT_KEY, "1");
+					if ((qs.getInt(AGRIPEL_KEY) == 1) && (qs.getInt(DOMINIC_KEY) == 1) && (qs.getInt(BENEDICT_KEY) == 1))
 					{
 						htmltext = "31349-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("AGRIPEL") == 1) || (qs.getInt("DOMINIC") == 1))
+					else if ((qs.getInt(AGRIPEL_KEY) == 1) || (qs.getInt(DOMINIC_KEY) == 1))
 					{
 						htmltext = "31349-02.html";
 					}
@@ -388,13 +393,13 @@ public class Q00021_HiddenTruth extends Quest
 			{
 				if (hasQuestItems(player, CROSS_OF_EINHASAD) && qs.isCond(6))
 				{
-					qs.set("DOMINIC", "1");
-					if ((qs.getInt("AGRIPEL") == 1) && (qs.getInt("DOMINIC") == 1) && (qs.getInt("BENEDICT") == 1))
+					qs.set(DOMINIC_KEY, "1");
+					if ((qs.getInt(AGRIPEL_KEY) == 1) && (qs.getInt(DOMINIC_KEY) == 1) && (qs.getInt(BENEDICT_KEY) == 1))
 					{
 						htmltext = "31350-03.html";
 						qs.setCond(7);
 					}
-					else if ((qs.getInt("AGRIPEL") == 1) || (qs.getInt("BENEDICT") == 1))
+					else if ((qs.getInt(AGRIPEL_KEY) == 1) || (qs.getInt(BENEDICT_KEY) == 1))
 					{
 						htmltext = "31350-02.html";
 					}
@@ -425,6 +430,10 @@ public class Q00021_HiddenTruth extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -441,11 +450,11 @@ public class Q00021_HiddenTruth extends Quest
 	@Override
 	public void onRouteFinished(Npc npc)
 	{
-		final QuestState qs = World.getInstance().getPlayer(npc.getScriptValue()).getQuestState(getName());
-		if (qs != null)
+		final Player player = World.getInstance().getPlayer(npc.getScriptValue());
+		if ((player != null) && (player.getQuestState(getName()) != null))
 		{
-			startQuestTimer("DESPAWN", 15000, npc, null);
-			MOVE_ENDED = true;
+			moveEnded = true;
 		}
+		startQuestTimer(DESPAWN, 15000, npc, null);
 	}
 }

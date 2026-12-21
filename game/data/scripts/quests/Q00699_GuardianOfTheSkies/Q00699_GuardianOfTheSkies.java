@@ -72,8 +72,7 @@ public class Q00699_GuardianOfTheSkies extends Quest
 		{
 			switch (event)
 			{
-				case "32557-03.htm":
-				case "32557-08.html":
+				case "32557-03.htm", "32557-08.html":
 				{
 					htmltext = event;
 					break;
@@ -88,6 +87,10 @@ public class Q00699_GuardianOfTheSkies extends Quest
 				{
 					qs.exitQuest(true, true);
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -161,6 +164,10 @@ public class Q00699_GuardianOfTheSkies extends Quest
 				{
 					htmltext = "32557-05.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

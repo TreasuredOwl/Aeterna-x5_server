@@ -58,6 +58,7 @@ import com.l2journey.gameserver.network.serverpackets.NpcSay;
 import com.l2journey.gameserver.network.serverpackets.PlaySound;
 
 import ai.AbstractNpcAI;
+import ai.bosses.BossMinionRespawn;
 
 /**
  * Core AI.
@@ -65,7 +66,9 @@ import ai.AbstractNpcAI;
  */
 public class Core extends AbstractNpcAI implements IXmlReader
 {
-	final Logger LOGGER = Logger.getLogger(Core.class.getName());
+	private static final String CORE_UNLOCK = "core_unlock";
+
+	private static final Logger LOGGER = Logger.getLogger(Core.class.getName());
 	
 	// NPCs
 	private static final int CORE = 29006;
@@ -75,7 +78,10 @@ public class Core extends AbstractNpcAI implements IXmlReader
 	// Misc
 	private static final byte ALIVE = 0;
 	private static final byte DEAD = 1;
-	private static final Collection<Attackable> _minions = ConcurrentHashMap.newKeySet();
+	// Package-visible for unit tests that seed a killed minion before onKill.
+	static final Collection<Attackable> _minions = ConcurrentHashMap.newKeySet();
+	// Pending minion respawns, scheduled independently of the dead NPC's QuestTimer lifecycle.
+	final BossMinionRespawn _minionRespawn = new BossMinionRespawn();
 	private static boolean _firstAttacked;
 	
 	/**
@@ -134,7 +140,7 @@ public class Core extends AbstractNpcAI implements IXmlReader
 			// If Core is locked until a certain time, mark it so and start the unlock timer the unlock time has not yet expired.
 			if (temp > 0)
 			{
-				startQuestTimer("core_unlock", temp, null, null);
+				startQuestTimer(CORE_UNLOCK, temp, null, null);
 			}
 			else
 			{
@@ -175,7 +181,7 @@ public class Core extends AbstractNpcAI implements IXmlReader
 		MINION_SPAWNS.clear();
 		MINION_IDS.clear();
 		parseDatapackFile("data/scripts/ai/bosses/Core/Core.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + MINION_SPAWNS.size() + " minion spawns.");
+		LOGGER.info(() -> getClass().getSimpleName() + ": Loaded " + MINION_SPAWNS.size() + " minion spawns.");
 	}
 	
 	@Override
@@ -221,17 +227,11 @@ public class Core extends AbstractNpcAI implements IXmlReader
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equalsIgnoreCase("core_unlock"))
+		if (event.equalsIgnoreCase(CORE_UNLOCK))
 		{
 			final GrandBoss core = (GrandBoss) addSpawn(CORE, 17726, 108915, -6480, 0, false, 0);
 			GrandBossManager.getInstance().setStatus(CORE, ALIVE);
 			spawnBoss(core);
-		}
-		else if (event.equalsIgnoreCase("spawn_minion"))
-		{
-			final Attackable mob = addSpawn(npc.getId(), npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 0).asAttackable();
-			mob.setIsRaidMinion(true);
-			_minions.add(mob);
 		}
 		else if (event.equalsIgnoreCase("despawn_minions"))
 		{
@@ -275,22 +275,22 @@ public class Core extends AbstractNpcAI implements IXmlReader
 			_firstAttacked = false;
 			GrandBossManager.getInstance().setStatus(CORE, DEAD);
 			
-			final long baseIntervalMillis = Config.CORE_SPAWN_INTERVAL * 3600000;
-			final long randomRangeMillis = Config.CORE_SPAWN_RANDOM * 3600000;
+			final long baseIntervalMillis = Config.CORE_SPAWN_INTERVAL * 3600000L;
+			final long randomRangeMillis = Config.CORE_SPAWN_RANDOM * 3600000L;
 			final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
 			
 			// Next respawn time.
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
-			LOGGER.info("Core will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
+			LOGGER.info(() -> "Core will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer("core_unlock", respawnTime, null, null);
+			startQuestTimer(CORE_UNLOCK, respawnTime, null, null);
 			// Also save the respawn time so that the info is maintained past reboots.
 			final StatSet info = GrandBossManager.getInstance().getStatSet(CORE);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(CORE, info);
 			// Despawn minions after 10 seconds
 			startQuestTimer("despawn_minions", 10000, null, null);
-			cancelQuestTimers("spawn_minion");
+			_minionRespawn.runExclusive(_minionRespawn::cancelPending);
 		}
 		else if ((GrandBossManager.getInstance().getStatus(CORE) == ALIVE) && _minions.contains(npc))
 		{
@@ -305,7 +305,31 @@ public class Core extends AbstractNpcAI implements IXmlReader
 					break;
 				}
 			}
-			startQuestTimer("spawn_minion", respawnTime, npc, null);
+			// Capture id/location/heading now: the npc decays and would cancel a QuestTimer on the corpse.
+			final int npcId = npc.getId();
+			final int x = npc.getX();
+			final int y = npc.getY();
+			final int z = npc.getZ();
+			final int heading = npc.getHeading();
+			_minionRespawn.schedule(respawnTime, () -> spawnMinion(npcId, x, y, z, heading));
+		}
+	}
+
+	/**
+	 * Spawns a minion replacing one that was previously killed, as long as Core is still alive.
+	 * @param npcId the minion's NPC id
+	 * @param x spawn x
+	 * @param y spawn y
+	 * @param z spawn z
+	 * @param heading spawn heading
+	 */
+	void spawnMinion(int npcId, int x, int y, int z, int heading)
+	{
+		final Attackable mob = _minionRespawn.spawnIfBossAlive(() -> GrandBossManager.getInstance().getStatus(CORE) == ALIVE, () -> addSpawn(npcId, x, y, z, heading, false, 0).asAttackable(), Attackable::deleteMe);
+		if (mob != null)
+		{
+			mob.setIsRaidMinion(true);
+			_minions.add(mob);
 		}
 	}
 	

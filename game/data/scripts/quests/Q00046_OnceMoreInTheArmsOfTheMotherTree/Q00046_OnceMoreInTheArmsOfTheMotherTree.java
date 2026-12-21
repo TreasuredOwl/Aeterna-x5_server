@@ -183,6 +183,10 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -262,6 +266,10 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 								}
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -270,12 +278,14 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 						htmltext = getAlreadyCompletedMsg(talker);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
-			case GENTLER:
-			case SANDRA:
-			case DUSTIN:
+			case GENTLER, SANDRA, DUSTIN:
 			{
 				if (qs.isStarted())
 				{
@@ -294,6 +304,10 @@ public class Q00046_OnceMoreInTheArmsOfTheMotherTree extends Quest
 						htmltext = npc.getId() + "-04.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

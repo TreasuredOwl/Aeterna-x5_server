@@ -137,9 +137,7 @@ public class Q00064_CertifiedBerserker extends Quest
 				}
 				break;
 			}
-			case "32215-07.html":
-			case "32215-08.html":
-			case "32215-09.html":
+			case "32215-07.html", "32215-08.html", "32215-09.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -191,6 +189,10 @@ public class Q00064_CertifiedBerserker extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -235,11 +237,7 @@ public class Q00064_CertifiedBerserker extends Quest
 					}
 					break;
 				}
-				case BREKA_ORC:
-				case BREKA_ORC_ARCHER:
-				case BREKA_ORC_SHAMAN:
-				case BREKA_ORC_OVERLORD:
-				case BREKA_ORC_WARRIOR:
+				case BREKA_ORC, BREKA_ORC_ARCHER, BREKA_ORC_SHAMAN, BREKA_ORC_OVERLORD, BREKA_ORC_WARRIOR:
 				{
 					if (qs.isMemoState(2) && (getQuestItemsCount(killer, BREKA_ORC_HEAD) < 20))
 					{
@@ -273,6 +271,10 @@ public class Q00064_CertifiedBerserker extends Quest
 						kamael.broadcastPacket(new NpcSay(kamael, ChatType.NPC_GENERAL, NpcStringId.S1_DID_YOU_COME_TO_HELP_ME).addStringParameter(killer.getAppearance().getVisibleName()));
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -453,14 +455,15 @@ public class Q00064_CertifiedBerserker extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && (npc.getId() == MASTER_ORKURUS))
 		{
-			if (npc.getId() == MASTER_ORKURUS)
-			{
-				htmltext = "32207-05.html";
-			}
+			htmltext = "32207-05.html";
 		}
 		return htmltext;
 	}

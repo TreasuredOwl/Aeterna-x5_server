@@ -1,0 +1,1192 @@
+груд. 21, 2026 11:53:37 ПП com.l2journey.gameserver.data.sql.AnnouncementsTable load
+WARNING: AnnouncementsTable: Failed loading announcements:
+java.sql.SQLSyntaxErrorException: Table 'login.announcements' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.AnnouncementsTable.load(AnnouncementsTable.java:69)
+	at com.l2journey.gameserver.data.sql.AnnouncementsTable.<init>(AnnouncementsTable.java:61)
+	at com.l2journey.gameserver.data.sql.AnnouncementsTable$SingletonHolder.<clinit>(AnnouncementsTable.java:178)
+	at com.l2journey.gameserver.data.sql.AnnouncementsTable.getInstance(AnnouncementsTable.java:173)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:223)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:53 ПП com.l2journey.gameserver.data.xml.BuyListData load
+WARNING: Failed to load buyList data from database.
+java.sql.SQLSyntaxErrorException: Table 'login.buylists' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.xml.BuyListData.load(BuyListData.java:68)
+	at com.l2journey.gameserver.data.xml.BuyListData.<init>(BuyListData.java:51)
+	at com.l2journey.gameserver.data.xml.BuyListData$SingletonHolder.<clinit>(BuyListData.java:199)
+	at com.l2journey.gameserver.data.xml.BuyListData.getInstance(BuyListData.java:194)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:247)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:55 ПП com.l2journey.gameserver.data.sql.CharInfoTable <init>
+WARNING: CharInfoTable: Couldn't retrieve all char id/name/access: Table 'login.characters' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.characters' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.CharInfoTable.<init>(CharInfoTable.java:58)
+	at com.l2journey.gameserver.data.sql.CharInfoTable$SingletonHolder.<clinit>(CharInfoTable.java:236)
+	at com.l2journey.gameserver.data.sql.CharInfoTable.getInstance(CharInfoTable.java:231)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:268)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:55 ПП com.l2journey.gameserver.managers.RaidBossPointsManager init
+WARNING: RaidBossPointsManager: Could not load raid points 
+java.sql.SQLSyntaxErrorException: Table 'login.character_raid_points' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.RaidBossPointsManager.init(RaidBossPointsManager.java:56)
+	at com.l2journey.gameserver.managers.RaidBossPointsManager.<init>(RaidBossPointsManager.java:49)
+	at com.l2journey.gameserver.managers.RaidBossPointsManager$SingletonHolder.<clinit>(RaidBossPointsManager.java:176)
+	at com.l2journey.gameserver.managers.RaidBossPointsManager.getInstance(RaidBossPointsManager.java:171)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:270)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager <init>
+WARNING: ForumsBBSManager: Data error on Forum (root): Table 'login.forums' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.forums' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager.<init>(ForumsBBSManager.java:57)
+	at com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager$SingletonHolder.<clinit>(ForumsBBSManager.java:178)
+	at com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager.getInstance(ForumsBBSManager.java:173)
+	at com.l2journey.gameserver.data.sql.ClanTable.<init>(ClanTable.java:91)
+	at com.l2journey.gameserver.data.sql.ClanTable$SingletonHolder.<clinit>(ClanTable.java:602)
+	at com.l2journey.gameserver.data.sql.ClanTable.getInstance(ClanTable.java:597)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:282)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.data.sql.ClanTable <init>
+SEVERE: Error restoring ClanTable.
+java.sql.SQLSyntaxErrorException: Table 'login.clan_data' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.ClanTable.<init>(ClanTable.java:98)
+	at com.l2journey.gameserver.data.sql.ClanTable$SingletonHolder.<clinit>(ClanTable.java:602)
+	at com.l2journey.gameserver.data.sql.ClanTable.getInstance(ClanTable.java:597)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:282)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.data.sql.ClanTable restoreClanWars
+SEVERE: ClanTable: Error restoring clan wars data.
+java.sql.SQLSyntaxErrorException: Table 'login.clan_wars' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.ClanTable.restoreClanWars(ClanTable.java:500)
+	at com.l2journey.gameserver.data.sql.ClanTable.<init>(ClanTable.java:123)
+	at com.l2journey.gameserver.data.sql.ClanTable$SingletonHolder.<clinit>(ClanTable.java:602)
+	at com.l2journey.gameserver.data.sql.ClanTable.getInstance(ClanTable.java:597)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:282)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.data.sql.ClanHallTable load
+WARNING: Exception: ClanHallManager.load(): Table 'login.clanhall' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.clanhall' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.ClanHallTable.load(ClanHallTable.java:80)
+	at com.l2journey.gameserver.data.sql.ClanHallTable.<init>(ClanHallTable.java:72)
+	at com.l2journey.gameserver.data.sql.ClanHallTable$SingletonHolder.<clinit>(ClanHallTable.java:317)
+	at com.l2journey.gameserver.data.sql.ClanHallTable.getInstance(ClanHallTable.java:312)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:284)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.managers.ClanHallAuctionManager load
+WARNING: ClanHallAuctionManager: Exception: AuctionManager.load(): Table 'login.auction' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.auction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.ClanHallAuctionManager.load(ClanHallAuctionManager.java:131)
+	at com.l2journey.gameserver.managers.ClanHallAuctionManager.<init>(ClanHallAuctionManager.java:118)
+	at com.l2journey.gameserver.managers.ClanHallAuctionManager$SingletonHolder.<clinit>(ClanHallAuctionManager.java:227)
+	at com.l2journey.gameserver.managers.ClanHallAuctionManager.getInstance(ClanHallAuctionManager.java:222)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:285)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:53:56 ПП com.l2journey.gameserver.managers.GrandBossManager init
+WARNING: GrandBossManager: Could not load grandboss_data table: Table 'login.grandboss_data' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.grandboss_data' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.GrandBossManager.init(GrandBossManager.java:91)
+	at com.l2journey.gameserver.managers.GrandBossManager.<init>(GrandBossManager.java:84)
+	at com.l2journey.gameserver.managers.GrandBossManager$SingletonHolder.<clinit>(GrandBossManager.java:398)
+	at com.l2journey.gameserver.managers.GrandBossManager.getInstance(GrandBossManager.java:393)
+	at com.l2journey.gameserver.model.zone.type.BossZone.<init>(BossZone.java:100)
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at com.l2journey.gameserver.managers.ZoneManager.parseDocument(ZoneManager.java:370)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.managers.ZoneManager.load(ZoneManager.java:477)
+	at com.l2journey.gameserver.managers.ZoneManager.<init>(ZoneManager.java:131)
+	at com.l2journey.gameserver.managers.ZoneManager$SingletonHolder.<clinit>(ZoneManager.java:894)
+	at com.l2journey.gameserver.managers.ZoneManager.getInstance(ZoneManager.java:889)
+	at com.l2journey.gameserver.model.actor.Creature.setXYZ(Creature.java:7429)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:217)
+	at com.l2journey.gameserver.data.xml.DoorData.makeDoor(DoorData.java:125)
+	at com.l2journey.gameserver.data.xml.DoorData.parseDocument(DoorData.java:82)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackFile(IXmlReader.java:79)
+	at com.l2journey.gameserver.data.xml.DoorData.load(DoorData.java:60)
+	at com.l2journey.gameserver.data.xml.DoorData.<init>(DoorData.java:52)
+	at com.l2journey.gameserver.data.xml.DoorData$SingletonHolder.<clinit>(DoorData.java:249)
+	at com.l2journey.gameserver.data.xml.DoorData.getInstance(DoorData.java:244)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:291)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.managers.ItemAuctionManager <init>
+SEVERE: ItemAuctionManager: Failed loading auctions.
+java.sql.SQLSyntaxErrorException: Table 'login.item_auction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.<init>(ItemAuctionManager.java:76)
+	at com.l2journey.gameserver.managers.ItemAuctionManager$SingletonHolder.<clinit>(ItemAuctionManager.java:182)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.getInstance(ItemAuctionManager.java:177)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:298)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.itemauction.ItemAuctionInstance <init>
+SEVERE: ItemAuctionInstance: Failed loading auctions.
+java.sql.SQLSyntaxErrorException: Table 'login.item_auction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.model.itemauction.ItemAuctionInstance.<init>(ItemAuctionInstance.java:174)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.<init>(ItemAuctionManager.java:118)
+	at com.l2journey.gameserver.managers.ItemAuctionManager$SingletonHolder.<clinit>(ItemAuctionManager.java:182)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.getInstance(ItemAuctionManager.java:177)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:298)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.itemauction.ItemAuctionInstance <init>
+SEVERE: ItemAuctionInstance: Failed loading auctions.
+java.sql.SQLSyntaxErrorException: Table 'login.item_auction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.model.itemauction.ItemAuctionInstance.<init>(ItemAuctionInstance.java:174)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.<init>(ItemAuctionManager.java:118)
+	at com.l2journey.gameserver.managers.ItemAuctionManager$SingletonHolder.<clinit>(ItemAuctionManager.java:182)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.getInstance(ItemAuctionManager.java:177)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:298)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.itemauction.ItemAuctionInstance <init>
+SEVERE: ItemAuctionInstance: Failed loading auctions.
+java.sql.SQLSyntaxErrorException: Table 'login.item_auction' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.model.itemauction.ItemAuctionInstance.<init>(ItemAuctionInstance.java:174)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.<init>(ItemAuctionManager.java:118)
+	at com.l2journey.gameserver.managers.ItemAuctionManager$SingletonHolder.<clinit>(ItemAuctionManager.java:182)
+	at com.l2journey.gameserver.managers.ItemAuctionManager.getInstance(ItemAuctionManager.java:177)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:298)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.managers.CastleManager loadInstances
+WARNING: Exception: loadCastleData(): Table 'login.castle' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.castle' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.CastleManager.loadInstances(CastleManager.java:318)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:299)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.managers.GrandBossManager initZones
+WARNING: GrandBossManager: Could not load grandboss_list table: Table 'login.grandboss_list' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.grandboss_list' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.GrandBossManager.initZones(GrandBossManager.java:141)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:302)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.olympiad.Olympiad load
+WARNING: Olympiad System: Error loading olympiad data from database: 
+java.sql.SQLSyntaxErrorException: Table 'login.olympiad_data' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.load(Olympiad.java:205)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.<init>(Olympiad.java:185)
+	at com.l2journey.gameserver.model.olympiad.Olympiad$SingletonHolder.<clinit>(Olympiad.java:1274)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.getInstance(Olympiad.java:1269)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:306)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.olympiad.Olympiad load
+WARNING: Olympiad System: Error loading noblesse data from database: 
+java.sql.SQLSyntaxErrorException: Table 'login.olympiad_nobles' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.load(Olympiad.java:271)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.<init>(Olympiad.java:185)
+	at com.l2journey.gameserver.model.olympiad.Olympiad$SingletonHolder.<clinit>(Olympiad.java:1274)
+	at com.l2journey.gameserver.model.olympiad.Olympiad.getInstance(Olympiad.java:1269)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:306)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.sevensigns.SevenSigns restoreSevenSignsData
+SEVERE: SevenSigns: Unable to load Seven Signs data from database: Table 'login.seven_signs' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.seven_signs' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns.restoreSevenSignsData(SevenSigns.java:899)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns.<init>(SevenSigns.java:155)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns$SingletonHolder.<clinit>(SevenSigns.java:1770)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns.getInstance(SevenSigns.java:414)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:310)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.data.sql.CrestTable load
+WARNING: There was an error while loading crests from database:
+java.sql.SQLSyntaxErrorException: Table 'login.crests' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.data.sql.CrestTable.load(CrestTable.java:88)
+	at com.l2journey.gameserver.data.sql.CrestTable.<init>(CrestTable.java:61)
+	at com.l2journey.gameserver.data.sql.CrestTable$SingletonHolder.<clinit>(CrestTable.java:228)
+	at com.l2journey.gameserver.data.sql.CrestTable.getInstance(CrestTable.java:223)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:315)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.sevensigns.SevenSignsFestival restoreFestivalData
+SEVERE: SevenSignsFestival: Failed to load configuration: Table 'login.seven_signs_festival' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.seven_signs_festival' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.restoreFestivalData(SevenSignsFestival.java:954)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.<init>(SevenSignsFestival.java:798)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival$SingletonHolder.<clinit>(SevenSignsFestival.java:2448)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.getInstance(SevenSignsFestival.java:812)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns$SevenSignsPeriodChange.run(SevenSigns.java:1593)
+	at com.l2journey.commons.threads.ThreadPool$RunnableWrapper.run(ThreadPool.java:256)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:330)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.model.sevensigns.SevenSignsFestival restoreFestivalData
+SEVERE: SevenSignsFestival: Failed to load configuration: Table 'login.seven_signs_status' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.seven_signs_status' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.restoreFestivalData(SevenSignsFestival.java:999)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.<init>(SevenSignsFestival.java:798)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival$SingletonHolder.<clinit>(SevenSignsFestival.java:2448)
+	at com.l2journey.gameserver.model.sevensigns.SevenSignsFestival.getInstance(SevenSignsFestival.java:812)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns$SevenSignsPeriodChange.run(SevenSigns.java:1593)
+	at com.l2journey.commons.threads.ThreadPool$RunnableWrapper.run(ThreadPool.java:256)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:330)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:309)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.data.sql.TeleportLocationTable reloadAll
+SEVERE: TeleportLocationTable: Error loading Teleport Table.
+java.sql.SQLSyntaxErrorException: Table 'login.teleport' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.reloadAll(TeleportLocationTable.java:59)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.<init>(TeleportLocationTable.java:51)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable$SingletonHolder.<clinit>(TeleportLocationTable.java:135)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.getInstance(TeleportLocationTable.java:130)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:316)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.data.sql.TeleportLocationTable reloadAll
+WARNING: TeleportLocationTable: Error while creating custom teleport table Table 'login.custom_teleport' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.custom_teleport' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.reloadAll(TeleportLocationTable.java:90)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.<init>(TeleportLocationTable.java:51)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable$SingletonHolder.<clinit>(TeleportLocationTable.java:135)
+	at com.l2journey.gameserver.data.sql.TeleportLocationTable.getInstance(TeleportLocationTable.java:130)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:316)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.managers.CursedWeaponsManager restore
+WARNING: Could not restore CursedWeapons data: Table 'login.cursed_weapons' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.cursed_weapons' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.restore(CursedWeaponsManager.java:181)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.init(CursedWeaponsManager.java:91)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.<init>(CursedWeaponsManager.java:79)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager$SingletonHolder.<clinit>(CursedWeaponsManager.java:428)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.getInstance(CursedWeaponsManager.java:423)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:322)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:00 ПП com.l2journey.gameserver.managers.CursedWeaponsManager controlPlayers
+WARNING: Could not check CursedWeapons data: Table 'login.items' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.controlPlayers(CursedWeaponsManager.java:227)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.init(CursedWeaponsManager.java:92)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.<init>(CursedWeaponsManager.java:79)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager$SingletonHolder.<clinit>(CursedWeaponsManager.java:428)
+	at com.l2journey.gameserver.managers.CursedWeaponsManager.getInstance(CursedWeaponsManager.java:423)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:322)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:01 ПП com.l2journey.gameserver.data.BotReportTable loadReportedCharData
+WARNING: BotReportTable: Could not load reported char data!
+java.sql.SQLSyntaxErrorException: Table 'login.bot_reported_char_data' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.data.BotReportTable.loadReportedCharData(BotReportTable.java:114)
+	at com.l2journey.gameserver.data.BotReportTable.<init>(BotReportTable.java:101)
+	at com.l2journey.gameserver.data.BotReportTable$SingletonHolder.<clinit>(BotReportTable.java:624)
+	at com.l2journey.gameserver.data.BotReportTable.getInstance(BotReportTable.java:436)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:324)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:01 ПП com.l2journey.gameserver.managers.DailyRewardManager loadPlayerData
+WARNING: DailyRewardManager: Error loading player data.
+java.sql.SQLSyntaxErrorException: Table 'login.daily_reward_history' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.DailyRewardManager.loadPlayerData(DailyRewardManager.java:178)
+	at com.l2journey.gameserver.managers.DailyRewardManager.<init>(DailyRewardManager.java:102)
+	at com.l2journey.gameserver.managers.DailyRewardManager$SingletonHolder.<clinit>(DailyRewardManager.java:546)
+	at com.l2journey.gameserver.managers.DailyRewardManager.getInstance(DailyRewardManager.java:541)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:331)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:01 ПП com.l2journey.gameserver.managers.HitmanManager loadTargets
+WARNING: HitmanManager: Error loading hitman targets.
+java.sql.SQLSyntaxErrorException: Table 'login.hitman_list' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.HitmanManager.loadTargets(HitmanManager.java:100)
+	at com.l2journey.gameserver.managers.HitmanManager.<init>(HitmanManager.java:84)
+	at com.l2journey.gameserver.managers.HitmanManager$SingletonHolder.<clinit>(HitmanManager.java:571)
+	at com.l2journey.gameserver.managers.HitmanManager.getInstance(HitmanManager.java:566)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:335)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:01 ПП com.l2journey.gameserver.managers.AirShipManager load
+WARNING: AirShipManager: Could not load airships table: Table 'login.airships' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.airships' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.AirShipManager.load(AirShipManager.java:246)
+	at com.l2journey.gameserver.managers.AirShipManager.<init>(AirShipManager.java:101)
+	at com.l2journey.gameserver.managers.AirShipManager$SingletonHolder.<clinit>(AirShipManager.java:299)
+	at com.l2journey.gameserver.managers.AirShipManager.getInstance(AirShipManager.java:294)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:348)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:23 ПП com.l2journey.gameserver.managers.TerritoryWarManager load
+WARNING: TerritoryWarManager: SpawnList error: Table 'login.territory_spawnlist' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.territory_spawnlist' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.load(TerritoryWarManager.java:817)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.<init>(TerritoryWarManager.java:132)
+	at com.l2journey.gameserver.managers.TerritoryWarManager$SingletonHolder.<clinit>(TerritoryWarManager.java:1836)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.getInstance(TerritoryWarManager.java:1831)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.<init>(MercenaryCaptain.java:89)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.main(MercenaryCaptain.java:244)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeMainMethod(JavaExecutionContext.java:210)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeScripts(JavaExecutionContext.java:146)
+	at com.l2journey.gameserver.scripting.ScriptEngineManager.executeScriptList(ScriptEngineManager.java:204)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:356)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:23 ПП com.l2journey.gameserver.managers.TerritoryWarManager load
+WARNING: TerritoryWarManager: territory list error(): Table 'login.territories' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.territories' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.load(TerritoryWarManager.java:856)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.<init>(TerritoryWarManager.java:132)
+	at com.l2journey.gameserver.managers.TerritoryWarManager$SingletonHolder.<clinit>(TerritoryWarManager.java:1836)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.getInstance(TerritoryWarManager.java:1831)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.<init>(MercenaryCaptain.java:89)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.main(MercenaryCaptain.java:244)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeMainMethod(JavaExecutionContext.java:210)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeScripts(JavaExecutionContext.java:146)
+	at com.l2journey.gameserver.scripting.ScriptEngineManager.executeScriptList(ScriptEngineManager.java:204)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:356)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:23 ПП com.l2journey.gameserver.managers.TerritoryWarManager load
+WARNING: TerritoryWarManager: registration list error: Table 'login.territory_registrations' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.territory_registrations' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.load(TerritoryWarManager.java:893)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.<init>(TerritoryWarManager.java:132)
+	at com.l2journey.gameserver.managers.TerritoryWarManager$SingletonHolder.<clinit>(TerritoryWarManager.java:1836)
+	at com.l2journey.gameserver.managers.TerritoryWarManager.getInstance(TerritoryWarManager.java:1831)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.<init>(MercenaryCaptain.java:89)
+	at ai.others.MercenaryCaptain.MercenaryCaptain.main(MercenaryCaptain.java:244)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeMainMethod(JavaExecutionContext.java:210)
+	at com.l2journey.gameserver.scripting.java.JavaExecutionContext.executeScripts(JavaExecutionContext.java:146)
+	at com.l2journey.gameserver.scripting.ScriptEngineManager.executeScriptList(ScriptEngineManager.java:204)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:356)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.PhantomConfig restoreFromDatabase
+WARNING: [PHANTOM] Failed to restore phantom ids from the database.
+java.sql.SQLSyntaxErrorException: Table 'login.characters' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.PhantomConfig.restoreFromDatabase(PhantomConfig.java:213)
+	at com.l2journey.gameserver.model.phantom.PhantomManager.<init>(PhantomManager.java:58)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:363)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35233 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35105 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35147 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35063 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35322 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35323 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35279 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35189 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35469 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35514 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:26 ПП com.l2journey.gameserver.model.Spawn doSpawn
+WARNING: NPC 35515 class not found
+java.lang.NullPointerException: Cannot invoke "com.l2journey.gameserver.model.siege.Castle.registerArtefact(com.l2journey.gameserver.model.actor.instance.Artefact)" because the return value of "com.l2journey.gameserver.model.actor.instance.Artefact.getCastle()" is null
+	at com.l2journey.gameserver.model.actor.instance.Artefact.onSpawn(Artefact.java:47)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:187)
+	at com.l2journey.gameserver.model.actor.Npc.spawnMe(Npc.java:1226)
+	at com.l2journey.gameserver.model.WorldObject.spawnMe(WorldObject.java:221)
+	at com.l2journey.gameserver.model.Spawn.initializeNpc(Spawn.java:516)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:377)
+	at com.l2journey.gameserver.model.Spawn.doSpawn(Spawn.java:326)
+	at com.l2journey.gameserver.model.Spawn.init(Spawn.java:287)
+	at com.l2journey.gameserver.data.xml.SpawnData.addSpawn(SpawnData.java:539)
+	at com.l2journey.gameserver.data.xml.SpawnData.parseDocument(SpawnData.java:492)
+	at com.l2journey.commons.util.IXmlReader.parseFile(IXmlReader.java:103)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:204)
+	at com.l2journey.commons.util.IXmlReader.parseDirectory(IXmlReader.java:200)
+	at com.l2journey.commons.util.IXmlReader.parseDatapackDirectory(IXmlReader.java:133)
+	at com.l2journey.gameserver.data.xml.SpawnData.load(SpawnData.java:98)
+	at com.l2journey.gameserver.data.xml.SpawnData.<init>(SpawnData.java:88)
+	at com.l2journey.gameserver.data.xml.SpawnData$SingletonHolder.<clinit>(SpawnData.java:832)
+	at com.l2journey.gameserver.data.xml.SpawnData.getInstance(SpawnData.java:827)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:365)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.DimensionalRiftManager loadRooms
+WARNING: Can't load Dimension Rift zones. Table 'login.dimensional_rift' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.dimensional_rift' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.loadRooms(DimensionalRiftManager.java:96)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.<init>(DimensionalRiftManager.java:83)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager$SingletonHolder.<clinit>(DimensionalRiftManager.java:506)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.getInstance(DimensionalRiftManager.java:78)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:367)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.DimensionalRiftManager loadSpawns
+WARNING: Error on loading dimensional rift spawns: Cannot invoke "java.util.Map.get(Object)" because the return value of "java.util.Map.get(Object)" is null
+java.lang.NullPointerException: Cannot invoke "java.util.Map.get(Object)" because the return value of "java.util.Map.get(Object)" is null
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.loadSpawns(DimensionalRiftManager.java:204)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.<init>(DimensionalRiftManager.java:84)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager$SingletonHolder.<clinit>(DimensionalRiftManager.java:506)
+	at com.l2journey.gameserver.managers.DimensionalRiftManager.getInstance(DimensionalRiftManager.java:78)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:367)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.FortManager loadInstances
+WARNING: Exception: loadFortData(): Table 'login.fort' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.fort' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.FortManager.loadInstances(FortManager.java:182)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:373)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.MercTicketManager load
+WARNING: Exception: loadMercenaryData(): Table 'login.castle_siege_guards' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.castle_siege_guards' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.MercTicketManager.load(MercTicketManager.java:161)
+	at com.l2journey.gameserver.managers.MercTicketManager.<init>(MercTicketManager.java:124)
+	at com.l2journey.gameserver.managers.MercTicketManager$SingletonHolder.<clinit>(MercTicketManager.java:431)
+	at com.l2journey.gameserver.managers.MercTicketManager.getInstance(MercTicketManager.java:426)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:380)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.games.MonsterRaceManager loadHistory
+WARNING: MonsterRace: Can't load history: Table 'login.mdt_history' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.mdt_history' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.loadHistory(MonsterRaceManager.java:424)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.<init>(MonsterRaceManager.java:114)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager$SingletonHolder.<clinit>(MonsterRaceManager.java:616)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.getInstance(MonsterRaceManager.java:611)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:390)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.games.MonsterRaceManager loadBets
+WARNING: MonsterRace: Can't load bets: Table 'login.mdt_bets' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.mdt_bets' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.loadBets(MonsterRaceManager.java:467)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.<init>(MonsterRaceManager.java:117)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager$SingletonHolder.<clinit>(MonsterRaceManager.java:616)
+	at com.l2journey.gameserver.managers.games.MonsterRaceManager.getInstance(MonsterRaceManager.java:611)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:390)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.games.LotteryManager$startLottery run
+WARNING: Lottery: Could not restore lottery data: Table 'login.lottery' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.lottery' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.games.LotteryManager$startLottery.run(LotteryManager.java:136)
+	at com.l2journey.gameserver.managers.games.LotteryManager.<init>(LotteryManager.java:78)
+	at com.l2journey.gameserver.managers.games.LotteryManager$SingletonHolder.<clinit>(LotteryManager.java:531)
+	at com.l2journey.gameserver.managers.games.LotteryManager.getInstance(LotteryManager.java:526)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:391)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.games.LotteryManager$startLottery run
+WARNING: Lottery: Could not store new lottery data: Table 'login.lottery' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.lottery' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:383)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.games.LotteryManager$startLottery.run(LotteryManager.java:207)
+	at com.l2journey.gameserver.managers.games.LotteryManager.<init>(LotteryManager.java:78)
+	at com.l2journey.gameserver.managers.games.LotteryManager$SingletonHolder.<clinit>(LotteryManager.java:531)
+	at com.l2journey.gameserver.managers.games.LotteryManager.getInstance(LotteryManager.java:526)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:391)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.model.AutoSpawnHandler restoreSpawnData
+WARNING: AutoSpawnHandler: Could not restore spawn data: Table 'login.random_spawn' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.random_spawn' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.model.AutoSpawnHandler.restoreSpawnData(AutoSpawnHandler.java:133)
+	at com.l2journey.gameserver.model.AutoSpawnHandler.<init>(AutoSpawnHandler.java:88)
+	at com.l2journey.gameserver.model.AutoSpawnHandler$SingletonHolder.<clinit>(AutoSpawnHandler.java:731)
+	at com.l2journey.gameserver.model.AutoSpawnHandler.getInstance(AutoSpawnHandler.java:726)
+	at com.l2journey.gameserver.model.sevensigns.SevenSigns.spawnSevenSignsNPC(SevenSigns.java:248)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:392)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.CoupleManager load
+SEVERE: Exception: CoupleManager.load(): Table 'login.mods_wedding' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.mods_wedding' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.CoupleManager.load(CoupleManager.java:68)
+	at com.l2journey.gameserver.managers.CoupleManager.<init>(CoupleManager.java:55)
+	at com.l2journey.gameserver.managers.CoupleManager$SingletonHolder.<clinit>(CoupleManager.java:157)
+	at com.l2journey.gameserver.managers.CoupleManager.getInstance(CoupleManager.java:152)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:398)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.FishingChampionshipManager restoreData
+WARNING: FishingChampionshipManager: can't restore fishing championship info: Table 'login.fishing_championship' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.fishing_championship' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.restoreData(FishingChampionshipManager.java:117)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.<init>(FishingChampionshipManager.java:84)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.<clinit>(FishingChampionshipManager.java:65)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:402)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.FishingChampionshipManager shutdown
+WARNING: FishingChampionshipManager: can't update infos: Table 'login.fishing_championship' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.fishing_championship' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:383)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.shutdown(FishingChampionshipManager.java:378)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager$finishChamp.run(FishingChampionshipManager.java:486)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.<init>(FishingChampionshipManager.java:91)
+	at com.l2journey.gameserver.managers.FishingChampionshipManager.<clinit>(FishingChampionshipManager.java:65)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:402)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskBirthday.initializate(TaskBirthday.java:98)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:187)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskClanLeaderApply.initializate(TaskClanLeaderApply.java:80)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:188)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskDailySkillReuseClean.initializate(TaskDailySkillReuseClean.java:78)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:190)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskNevit.initializate(TaskNevit.java:76)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:191)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskRaidPointsReset.initializate(TaskRaidPointsReset.java:146)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:192)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskRecom.initializate(TaskRecom.java:97)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1735)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:193)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager addUniqueTask
+WARNING: PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:348)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.addUniqueTask(PersistentTaskManager.java:339)
+	at com.l2journey.gameserver.taskmanagers.tasks.TaskSevenSignsUpdate.initializate(TaskSevenSignsUpdate.java:72)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.lambda$registerTask$0(PersistentTaskManager.java:203)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1767)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.registerTask(PersistentTaskManager.java:201)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.initializate(PersistentTaskManager.java:195)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:84)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.taskmanagers.PersistentTaskManager startAllTasks
+SEVERE: PersistentTaskManager: Error while loading Global Task table: Table 'login.global_tasks' doesn't exist
+java.sql.SQLSyntaxErrorException: Table 'login.global_tasks' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:988)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:1056)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.startAllTasks(PersistentTaskManager.java:212)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.<init>(PersistentTaskManager.java:85)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager$SingletonHolder.<clinit>(PersistentTaskManager.java:406)
+	at com.l2journey.gameserver.taskmanagers.PersistentTaskManager.getInstance(PersistentTaskManager.java:401)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:406)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+
+груд. 21, 2026 11:54:30 ПП com.l2journey.gameserver.managers.MailManager load
+WARNING: MailManager: Error loading from database:
+java.sql.SQLSyntaxErrorException: Table 'login.messages' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:112)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1311)
+	at com.zaxxer.hikari.pool.ProxyStatement.executeQuery(ProxyStatement.java:111)
+	at com.zaxxer.hikari.pool.HikariProxyStatement.executeQuery(HikariProxyStatement.java)
+	at com.l2journey.gameserver.managers.MailManager.load(MailManager.java:70)
+	at com.l2journey.gameserver.managers.MailManager.<init>(MailManager.java:62)
+	at com.l2journey.gameserver.managers.MailManager$SingletonHolder.<clinit>(MailManager.java:271)
+	at com.l2journey.gameserver.managers.MailManager.getInstance(MailManager.java:266)
+	at com.l2journey.gameserver.GameServer.<init>(GameServer.java:415)
+	at com.l2journey.gameserver.GameServer.main(GameServer.java:500)
+

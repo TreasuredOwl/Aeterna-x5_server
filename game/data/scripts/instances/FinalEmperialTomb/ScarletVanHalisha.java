@@ -50,6 +50,8 @@ import ai.AbstractNpcAI;
  */
 public class ScarletVanHalisha extends AbstractNpcAI
 {
+	private static final String ATTACK = "attack";
+
 	// NPCs
 	private static final int HALISHA2 = 29046;
 	private static final int HALISHA3 = 29047;
@@ -72,7 +74,7 @@ public class ScarletVanHalisha extends AbstractNpcAI
 	{
 		switch (event)
 		{
-			case "attack":
+			case ATTACK:
 			{
 				if (npc != null)
 				{
@@ -83,6 +85,10 @@ public class ScarletVanHalisha extends AbstractNpcAI
 			case "random_target":
 			{
 				_target = getRandomTarget(npc, null);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -99,13 +105,13 @@ public class ScarletVanHalisha extends AbstractNpcAI
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
 		startQuestTimer("random_Target", 5000, npc, null, true);
-		startQuestTimer("attack", 500, npc, null, true);
+		startQuestTimer(ATTACK, 500, npc, null, true);
 	}
 	
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimers("attack");
+		cancelQuestTimers(ATTACK);
 		cancelQuestTimers("random_Target");
 	}
 	
@@ -162,6 +168,10 @@ public class ScarletVanHalisha extends AbstractNpcAI
 				{
 					return SkillData.getInstance().getSkill(5014, 3);
 				}
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return SkillData.getInstance().getSkill(5014, 1);
@@ -251,11 +261,14 @@ public class ScarletVanHalisha extends AbstractNpcAI
 							skillRange = 200;
 							break;
 						}
-						case 5018:
-						case 5019:
+						case 5018, 5019:
 						{
 							_lastRangedSkillTime = System.currentTimeMillis();
 							skillRange = 550;
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -266,7 +279,7 @@ public class ScarletVanHalisha extends AbstractNpcAI
 				}
 			}
 		}
-		if (!result.isEmpty() && (result.size() != 0))
+		if (!result.isEmpty() && (!result.isEmpty()))
 		{
 			return getRandomEntry(result);
 		}

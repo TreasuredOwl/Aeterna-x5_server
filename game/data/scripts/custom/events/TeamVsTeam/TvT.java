@@ -84,6 +84,10 @@ import com.l2journey.gameserver.util.MapUtil;
  */
 public class TvT extends Event
 {
+	private static final String KICKPLAYERWARNING = "KickPlayerWarning";
+	private static final String KICKPLAYER = "KickPlayer";
+	private static final String ENDFIGHT = "EndFight";
+
 	enum EventState
 	{
 		INACTIVE,
@@ -200,6 +204,10 @@ public class TvT extends Event
 								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 					}
 				});
@@ -216,7 +224,7 @@ public class TvT extends Event
 			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
 			final long delay = schedulingPattern.getDelayToNextFromNow();
 			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+			LOGGER.info(() -> "Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
 		}
 	}
 	
@@ -289,7 +297,6 @@ public class TvT extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						else
@@ -299,7 +306,6 @@ public class TvT extends Event
 								npc.setTarget(player);
 								npc.doCast(skill.getSkill());
 								// No animation.
-								// skill.getSkill().applyEffects(npc, player);
 							}
 						}
 						
@@ -446,20 +452,20 @@ public class TvT extends Event
 					}
 				}
 				// Spawn managers.
-				addSpawn(MANAGER, BLUE_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
-				addSpawn(MANAGER, RED_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000, false, PVP_WORLD.getInstanceId());
+				addSpawn(MANAGER, BLUE_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
+				addSpawn(MANAGER, RED_BUFFER_SPAWN_LOC, false, (WAIT_TIME + FIGHT_TIME) * 60000L, false, PVP_WORLD.getInstanceId());
 				// Initialize scores.
 				BLUE_SCORE = 0;
 				RED_SCORE = 0;
 				// Initialize scoreboard.
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 60000, null, null);
+				startQuestTimer("5", (WAIT_TIME * 60000) - 5000L, null, null);
+				startQuestTimer("4", (WAIT_TIME * 60000) - 4000L, null, null);
+				startQuestTimer("3", (WAIT_TIME * 60000) - 3000L, null, null);
+				startQuestTimer("2", (WAIT_TIME * 60000) - 2000L, null, null);
+				startQuestTimer("1", (WAIT_TIME * 60000) - 1000L, null, null);
+				startQuestTimer("StartFight", WAIT_TIME * 60000L, null, null);
 				break;
 			}
 			case "StartFight":
@@ -480,20 +486,20 @@ public class TvT extends Event
 				// Send message.
 				broadcastScreenMessageWithEffect("The fight has began!", 5);
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000L, null, null);
+				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000L, null, null);
+				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000L, null, null);
+				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000L, null, null);
+				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000L, null, null);
+				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000L, null, null);
+				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000L, null, null);
+				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000L, null, null);
+				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000L, null, null);
+				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000L, null, null);
+				startQuestTimer(ENDFIGHT, FIGHT_TIME * 60000L, null, null);
 				break;
 			}
-			case "EndFight":
+			case ENDFIGHT:
 			{
 				// Close doors.
 				PVP_WORLD.closeDoor(BLUE_DOOR_ID);
@@ -651,16 +657,7 @@ public class TvT extends Event
 				}
 				break;
 			}
-			case "10":
-			case "9":
-			case "8":
-			case "7":
-			case "6":
-			case "5":
-			case "4":
-			case "3":
-			case "2":
-			case "1":
+			case "10", "9", "8", "7", "6", "5", "4", "3", "2", "1":
 			{
 				broadcastScreenMessage(event, 4);
 				break;
@@ -681,9 +678,13 @@ public class TvT extends Event
 				player.sendPacket(html);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		// Activity timer.
-		if (event.startsWith("KickPlayer") && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
+		if (event.startsWith(KICKPLAYER) && (player != null) && (player.getInstanceId() == PVP_WORLD.getInstanceId()))
 		{
 			if (event.contains("Warning"))
 			{
@@ -785,8 +786,8 @@ public class TvT extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+				cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING.getSkillId()))
@@ -901,12 +902,12 @@ public class TvT extends Event
 	
 	private void addLogoutListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, this::onPlayerLogout, this));
 	}
 	
 	private void addDeathListener(Player player)
 	{
-		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
+		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, this::onPlayerDeath, this));
 	}
 	
 	private void removeListeners(Player player)
@@ -929,10 +930,10 @@ public class TvT extends Event
 	
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
+		cancelQuestTimer(KICKPLAYER + player.getObjectId(), null, player);
+		cancelQuestTimer(KICKPLAYERWARNING + player.getObjectId(), null, player);
+		startQuestTimer(KICKPLAYER + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
+		startQuestTimer(KICKPLAYERWARNING + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
 	}
 	
 	private void manageForfeit()
@@ -948,8 +949,8 @@ public class TvT extends Event
 		cancelQuestTimer("3", null, null);
 		cancelQuestTimer("2", null, null);
 		cancelQuestTimer("1", null, null);
-		cancelQuestTimer("EndFight", null, null);
-		startQuestTimer("EndFight", 10000, null, null);
+		cancelQuestTimer(ENDFIGHT, null, null);
+		startQuestTimer(ENDFIGHT, 10000, null, null);
 		broadcastScreenMessageWithEffect("Enemy team forfeit!", 7);
 	}
 	
@@ -1030,8 +1031,8 @@ public class TvT extends Event
 		BLUE_TEAM.clear();
 		RED_TEAM.clear();
 		// Spawn event manager.
-		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000L);
+		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000L, null, null);
 		// Send message to players.
 		Broadcast.toAllOnlinePlayers("TvT Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
 		Broadcast.toAllOnlinePlayers("TvT Event: You can register at Giran TvT Event Manager.");

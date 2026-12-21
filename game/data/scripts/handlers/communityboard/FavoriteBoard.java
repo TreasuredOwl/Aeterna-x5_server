@@ -34,16 +34,19 @@ import com.l2journey.gameserver.model.actor.Player;
  */
 public class FavoriteBoard implements IParseBoardHandler
 {
+	private static final String BBSDELFAV = "_bbsdelfav_";
+	private static final String BBSGETFAV = "_bbsgetfav";
+
 	// SQL Queries
-	private static final String SELECT_FAVORITES = "SELECT * FROM `bbs_favorites` WHERE `playerId`=? ORDER BY `favAddDate` DESC";
+	private static final String SELECT_FAVORITES = "SELECT `favId`, `favTitle`, `favBypass`, `favAddDate` FROM `bbs_favorites` WHERE `playerId`=? ORDER BY `favAddDate` DESC";
 	private static final String DELETE_FAVORITE = "DELETE FROM `bbs_favorites` WHERE `playerId`=? AND `favId`=?";
 	private static final String ADD_FAVORITE = "REPLACE INTO `bbs_favorites`(`playerId`, `favTitle`, `favBypass`) VALUES(?, ?, ?)";
 	
 	private static final String[] COMMANDS =
 	{
-		"_bbsgetfav",
+		BBSGETFAV,
 		"bbs_add_fav",
-		"_bbsdelfav_"
+		BBSDELFAV
 	};
 	
 	@Override
@@ -56,7 +59,7 @@ public class FavoriteBoard implements IParseBoardHandler
 	public boolean parseCommunityBoardCommand(String command, Player player)
 	{
 		// None of this commands can be added to favorites.
-		if (command.startsWith("_bbsgetfav"))
+		if (command.startsWith(BBSGETFAV))
 		{
 			// Load Favorite links
 			final String list = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/favorite_list.html");
@@ -81,7 +84,7 @@ public class FavoriteBoard implements IParseBoardHandler
 				html = html.replace("%fav_list%", sb.toString());
 				CommunityBoardHandler.separateAndSend(html, player);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				LOG.warning(FavoriteBoard.class.getSimpleName() + ": Couldn't load favorite links for " + player);
 			}
@@ -94,7 +97,8 @@ public class FavoriteBoard implements IParseBoardHandler
 				final String[] parts = bypass.split("&", 2);
 				if (parts.length != 2)
 				{
-					LOG.warning(FavoriteBoard.class.getSimpleName() + ": Couldn't add favorite link, " + bypass + " it's not a valid bypass!");
+					final String loggedBypass = bypass;
+					LOG.warning(() -> FavoriteBoard.class.getSimpleName() + ": Couldn't add favorite link, " + loggedBypass + " it's not a valid bypass!");
 					return false;
 				}
 				
@@ -106,20 +110,21 @@ public class FavoriteBoard implements IParseBoardHandler
 					ps.setString(3, parts[1].trim());
 					ps.execute();
 					// Callback
-					parseCommunityBoardCommand("_bbsgetfav", player);
+					parseCommunityBoardCommand(BBSGETFAV, player);
 				}
-				catch (Exception e)
+				catch (Exception _)
 				{
 					LOG.warning(FavoriteBoard.class.getSimpleName() + ": Couldn't add favorite link " + bypass + " for " + player);
 				}
 			}
 		}
-		else if (command.startsWith("_bbsdelfav_"))
+		else if (command.startsWith(BBSDELFAV))
 		{
-			final String favId = command.replace("_bbsdelfav_", "");
+			final String favId = command.replace(BBSDELFAV, "");
 			if (!StringUtil.isNumeric(favId))
 			{
-				LOG.warning(FavoriteBoard.class.getSimpleName() + ": Couldn't delete favorite link, " + favId + " it's not a valid ID!");
+				final String loggedFavId = favId;
+				LOG.warning(() -> FavoriteBoard.class.getSimpleName() + ": Couldn't delete favorite link, " + loggedFavId + " it's not a valid ID!");
 				return false;
 			}
 			
@@ -130,9 +135,9 @@ public class FavoriteBoard implements IParseBoardHandler
 				ps.setInt(2, Integer.parseInt(favId));
 				ps.execute();
 				// Callback
-				parseCommunityBoardCommand("_bbsgetfav", player);
+				parseCommunityBoardCommand(BBSGETFAV, player);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				LOG.warning(FavoriteBoard.class.getSimpleName() + ": Couldn't delete favorite link ID " + favId + " for " + player);
 			}

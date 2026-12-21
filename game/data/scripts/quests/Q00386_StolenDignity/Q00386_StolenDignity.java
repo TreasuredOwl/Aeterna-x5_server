@@ -35,6 +35,9 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00386_StolenDignity extends Quest
 {
+	private static final String SELECTED = "selected";
+	private static final String NUMBERS = "numbers";
+
 	// NPCs
 	private static final int WAREHOUSE_KEEPER_ROMP = 30843;
 	// Monsters
@@ -182,15 +185,7 @@ public class Q00386_StolenDignity extends Quest
 					}
 					return "30843-11.html";
 				}
-				case 10:
-				case 11:
-				case 12:
-				case 13:
-				case 14:
-				case 15:
-				case 16:
-				case 17:
-				case 18:
+				case 10, 11, 12, 13, 14, 15, 16, 17, 18:
 				{
 					selectBingoNumber(qs, (ask - 10) + 1);
 					return fillBoard(qs, getHtm(player, "30843-13.html"));
@@ -266,6 +261,10 @@ public class Q00386_StolenDignity extends Quest
 				case 63:
 				{
 					return beforeReward(player, qs, 9);
+				}
+				default:
+				{
+					break;
 				}
 			}
 		}
@@ -357,12 +356,12 @@ public class Q00386_StolenDignity extends Quest
 			String html;
 			if ((i3 == 3) && (getBingoSelectCount(qs) == 6))
 			{
-				reward(player, qs, 4);
+				reward(player, 4);
 				html = getHtm(player, "30843-22.html");
 			}
 			else if ((i3 == 0) && (getBingoSelectCount(qs) == 6))
 			{
-				reward(player, qs, 10);
+				reward(player, 10);
 				html = getHtm(player, "30843-24.html");
 			}
 			else
@@ -374,7 +373,7 @@ public class Q00386_StolenDignity extends Quest
 		return fillBoard(qs, getHtm(player, "30843-25.html"));
 	}
 	
-	private void reward(Player player, QuestState qs, int count)
+	private void reward(Player player, int count)
 	{
 		switch (getRandom(33))
 		{
@@ -543,6 +542,10 @@ public class Q00386_StolenDignity extends Quest
 				giveItems(player, CRYSTAL_OF_DEAMON_PIECE, count);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -555,8 +558,8 @@ public class Q00386_StolenDignity extends Quest
 		final Integer[] arr = {1,2,3,4,5,6,7,8,9};
 		//@formatter:on
 		Collections.shuffle(Arrays.asList(arr));
-		qs.set("numbers", Arrays.asList(arr).toString().replaceAll("[^\\d ]", ""));
-		qs.set("selected", "? ? ? ? ? ? ? ? ?");
+		qs.set(NUMBERS, Arrays.asList(arr).toString().replaceAll("[^\\d ]", ""));
+		qs.set(SELECTED, "? ? ? ? ? ? ? ? ?");
 	}
 	
 	/**
@@ -565,7 +568,7 @@ public class Q00386_StolenDignity extends Quest
 	 */
 	private int getMatchedBingoLineCount(QuestState qs)
 	{
-		final String[] q = qs.get("selected").split(" ");
+		final String[] q = qs.get(SELECTED).split(" ");
 		int found = 0;
 		// Horizontal
 		if ((q[0] + q[1] + q[2]).matches("\\d+"))
@@ -611,7 +614,7 @@ public class Q00386_StolenDignity extends Quest
 	 */
 	private void selectBingoNumber(QuestState qs, int num)
 	{
-		final String[] numbers = qs.get("numbers").split(" ");
+		final String[] numbers = qs.get(NUMBERS).split(" ");
 		int pos = 0;
 		for (int i = 0; i < numbers.length; i++)
 		{
@@ -621,7 +624,7 @@ public class Q00386_StolenDignity extends Quest
 				break;
 			}
 		}
-		final String[] selected = qs.get("selected").split(" ");
+		final String[] selected = qs.get(SELECTED).split(" ");
 		for (int i = 0; i < selected.length; i++)
 		{
 			if (i == pos)
@@ -634,7 +637,7 @@ public class Q00386_StolenDignity extends Quest
 		{
 			result += " " + selected[i];
 		}
-		qs.set("selected", result);
+		qs.set(SELECTED, result);
 	}
 	
 	/**
@@ -644,7 +647,7 @@ public class Q00386_StolenDignity extends Quest
 	 */
 	private boolean isSelectedBingoNumber(QuestState qs, int num)
 	{
-		return qs.get("selected").contains(Integer.toString(num));
+		return qs.get(SELECTED).contains(Integer.toString(num));
 	}
 	
 	/**
@@ -654,7 +657,7 @@ public class Q00386_StolenDignity extends Quest
 	 */
 	private int getNumberFromBingoBoard(QuestState qs, int num)
 	{
-		return Integer.parseInt(qs.get("numbers").split(" ")[num]);
+		return Integer.parseInt(qs.get(NUMBERS).split(" ")[num]);
 	}
 	
 	/**
@@ -663,7 +666,7 @@ public class Q00386_StolenDignity extends Quest
 	 */
 	private int getBingoSelectCount(QuestState qs)
 	{
-		return qs.get("selected").replaceAll("\\D", "").length();
+		return qs.get(SELECTED).replaceAll("\\D", "").length();
 	}
 	
 	@Override
@@ -858,14 +861,16 @@ public class Q00386_StolenDignity extends Quest
 					}
 					break;
 				}
-				case HAMES_ORC_CHIEFTAIN:
-				case FALLEN_ORC_SHAMAN_TRANS:
-				case SHARP_TALON_TIGER_TRANS:
+				case HAMES_ORC_CHIEFTAIN, FALLEN_ORC_SHAMAN_TRANS, SHARP_TALON_TIGER_TRANS:
 				{
 					if (getRandom(1000) < 487)
 					{
 						giveItemRandomly(qs.getPlayer(), npc, Q_STOLEN_INF_ORE, 1, 0, 1, true);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

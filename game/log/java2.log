@@ -1,4 +1,432 @@
-2026.09.22 16:39:03,303	INFO	3	com.l2journey.commons.util.IXmlReader	Network Config: ipconfig.xml exists, using manual configuration...
-2026.09.22 16:39:03,468	INFO	3	com.l2journey.Config	Loaded 6 Filter Words.
-2026.09.22 16:39:03,483	INFO	3	com.l2journey.gameserver.GameServer	------------------------------------------------=[ Database ]
-2026.09.22 16:39:03,646	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.12.21 23:53:35,272	INFO	3	com.l2journey.commons.util.IXmlReader	Network Config: ipconfig.xml exists, using manual configuration...
+2026.12.21 23:53:35,492	INFO	3	com.l2journey.Config	Loaded 6 Filter Words.
+2026.12.21 23:53:35,509	INFO	3	com.l2journey.gameserver.GameServer	------------------------------------------------=[ Database ]
+2026.12.21 23:53:35,703	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: HikariCP pool initialized successfully.
+2026.12.21 23:53:35,923	INFO	3	com.l2journey.commons.database.DatabaseFactory	Database: Initialized with a valid connection.
+2026.12.21 23:53:35,934	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------------=[ ThreadPool ]
+2026.12.21 23:53:35,936	INFO	3	com.l2journey.commons.threads.ThreadPool	ThreadPool: Initialized
+2026.12.21 23:53:35,937	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 8 high priority threads.
+2026.12.21 23:53:35,944	INFO	3	com.l2journey.commons.threads.ThreadPool	...scheduled pool executor with 32 total threads.
+2026.12.21 23:53:35,946	INFO	3	com.l2journey.commons.threads.ThreadPool	...instant pool executor with 16 total threads.
+2026.12.21 23:53:35,951	INFO	3	com.l2journey.gameserver.GameServer	-----------------------------------------------=[ IdManager ]
+2026.12.21 23:53:35,976	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not clean up invalid weddings: java.sql.SQLSyntaxErrorException: Table 'login.mods_wedding' doesn't exist
+2026.12.21 23:53:35,978	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM account_gsdata WHERE account_gsdata.account_name NOT IN (SELECT account_name FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.account_gsdata' doesn't exist
+2026.12.21 23:53:35,979	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_contacts WHERE character_contacts.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_contacts' doesn't exist
+2026.12.21 23:53:35,980	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_contacts WHERE character_contacts.contactId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_contacts' doesn't exist
+2026.12.21 23:53:35,982	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_friends WHERE character_friends.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_friends' doesn't exist
+2026.12.21 23:53:35,983	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_friends WHERE character_friends.friendId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_friends' doesn't exist
+2026.12.21 23:53:35,984	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_hennas WHERE character_hennas.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_hennas' doesn't exist
+2026.12.21 23:53:35,986	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_macroses WHERE character_macroses.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_macroses' doesn't exist
+2026.12.21 23:53:35,987	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_quests WHERE character_quests.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_quests' doesn't exist
+2026.12.21 23:53:35,988	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_recipebook WHERE character_recipebook.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_recipebook' doesn't exist
+2026.12.21 23:53:35,989	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_recipeshoplist WHERE character_recipeshoplist.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_recipeshoplist' doesn't exist
+2026.12.21 23:53:35,990	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_shortcuts WHERE character_shortcuts.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_shortcuts' doesn't exist
+2026.12.21 23:53:35,991	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_skills WHERE character_skills.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_skills' doesn't exist
+2026.12.21 23:53:35,992	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_skills_save WHERE character_skills_save.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_skills_save' doesn't exist
+2026.12.21 23:53:35,993	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_subclasses WHERE character_subclasses.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_subclasses' doesn't exist
+2026.12.21 23:53:35,994	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_raid_points WHERE character_raid_points.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_raid_points' doesn't exist
+2026.12.21 23:53:35,994	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_instance_time WHERE character_instance_time.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_instance_time' doesn't exist
+2026.12.21 23:53:35,996	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_ui_actions WHERE character_ui_actions.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_ui_actions' doesn't exist
+2026.12.21 23:53:35,998	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_ui_categories WHERE character_ui_categories.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_ui_categories' doesn't exist
+2026.12.21 23:53:35,999	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM items WHERE items.owner_id NOT IN (SELECT charId FROM characters) AND items.owner_id NOT IN (SELECT clan_id FROM clan_data) AND items.owner_id != -1 - java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+2026.12.21 23:53:36,000	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM items WHERE items.owner_id = -1 AND loc LIKE 'MAIL' AND loc_data NOT IN (SELECT messageId FROM messages WHERE senderId = -1) - java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+2026.12.21 23:53:36,001	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM item_auction_bid WHERE item_auction_bid.playerObjId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.item_auction_bid' doesn't exist
+2026.12.21 23:53:36,002	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM item_attributes WHERE item_attributes.itemId NOT IN (SELECT object_id FROM items) - java.sql.SQLSyntaxErrorException: Table 'login.item_attributes' doesn't exist
+2026.12.21 23:53:36,003	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM item_elementals WHERE item_elementals.itemId NOT IN (SELECT object_id FROM items) - java.sql.SQLSyntaxErrorException: Table 'login.item_elementals' doesn't exist
+2026.12.21 23:53:36,004	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM cursed_weapons WHERE cursed_weapons.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.cursed_weapons' doesn't exist
+2026.12.21 23:53:36,006	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM heroes WHERE heroes.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.heroes' doesn't exist
+2026.12.21 23:53:36,007	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM olympiad_nobles WHERE olympiad_nobles.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.olympiad_nobles' doesn't exist
+2026.12.21 23:53:36,008	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM olympiad_nobles_eom WHERE olympiad_nobles_eom.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.olympiad_nobles_eom' doesn't exist
+2026.12.21 23:53:36,009	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM pets WHERE pets.item_obj_id NOT IN (SELECT object_id FROM items) - java.sql.SQLSyntaxErrorException: Table 'login.pets' doesn't exist
+2026.12.21 23:53:36,009	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM seven_signs WHERE seven_signs.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.seven_signs' doesn't exist
+2026.12.21 23:53:36,010	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM merchant_lease WHERE merchant_lease.player_id NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.merchant_lease' doesn't exist
+2026.12.21 23:53:36,011	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_reco_bonus WHERE character_reco_bonus.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_reco_bonus' doesn't exist
+2026.12.21 23:53:36,012	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_data WHERE clan_data.leader_id NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.clan_data' doesn't exist
+2026.12.21 23:53:36,014	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_data WHERE clan_data.clan_id NOT IN (SELECT clanid FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.clan_data' doesn't exist
+2026.12.21 23:53:36,016	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM olympiad_fights WHERE olympiad_fights.charOneId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.olympiad_fights' doesn't exist
+2026.12.21 23:53:36,017	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM olympiad_fights WHERE olympiad_fights.charTwoId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.olympiad_fights' doesn't exist
+2026.12.21 23:53:36,018	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM heroes_diary WHERE heroes_diary.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.heroes_diary' doesn't exist
+2026.12.21 23:53:36,019	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_offline_trade WHERE character_offline_trade.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_offline_trade' doesn't exist
+2026.12.21 23:53:36,019	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_offline_trade_items WHERE character_offline_trade_items.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_offline_trade_items' doesn't exist
+2026.12.21 23:53:36,020	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_tpbookmark WHERE character_tpbookmark.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_tpbookmark' doesn't exist
+2026.12.21 23:53:36,021	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM character_variables WHERE character_variables.charId NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.character_variables' doesn't exist
+2026.12.21 23:53:36,022	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_privs WHERE clan_privs.clan_id NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_privs' doesn't exist
+2026.12.21 23:53:36,024	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_skills WHERE clan_skills.clan_id NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_skills' doesn't exist
+2026.12.21 23:53:36,025	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_subpledges WHERE clan_subpledges.clan_id NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_subpledges' doesn't exist
+2026.12.21 23:53:36,026	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_wars WHERE clan_wars.clan1 NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_wars' doesn't exist
+2026.12.21 23:53:36,026	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_wars WHERE clan_wars.clan2 NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_wars' doesn't exist
+2026.12.21 23:53:36,027	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clanhall_functions WHERE clanhall_functions.hall_id NOT IN (SELECT id FROM clanhall WHERE ownerId <> 0 union all SELECT clanHallId FROM siegable_clanhall WHERE ownerId <> 0) - java.sql.SQLSyntaxErrorException: Table 'login.clanhall_functions' doesn't exist
+2026.12.21 23:53:36,028	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM siege_clans WHERE siege_clans.clan_id NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.siege_clans' doesn't exist
+2026.12.21 23:53:36,029	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM clan_notices WHERE clan_notices.clan_id NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clan_notices' doesn't exist
+2026.12.21 23:53:36,030	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM auction_bid WHERE auction_bid.bidderId NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.auction_bid' doesn't exist
+2026.12.21 23:53:36,031	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM forums WHERE forums.forum_owner_id NOT IN (SELECT clan_id FROM clan_data) AND forums.forum_parent=2 - java.sql.SQLSyntaxErrorException: Table 'login.forums' doesn't exist
+2026.12.21 23:53:36,032	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM forums WHERE forums.forum_owner_id NOT IN (SELECT charId FROM characters) AND forums.forum_parent=3 - java.sql.SQLSyntaxErrorException: Table 'login.forums' doesn't exist
+2026.12.21 23:53:36,033	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM posts WHERE posts.post_forum_id NOT IN (SELECT forum_id FROM forums) - java.sql.SQLSyntaxErrorException: Table 'login.posts' doesn't exist
+2026.12.21 23:53:36,033	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute cleanup query: DELETE FROM topic WHERE topic.topic_forum_id NOT IN (SELECT forum_id FROM forums) - java.sql.SQLSyntaxErrorException: Table 'login.topic' doesn't exist
+2026.12.21 23:53:36,036	INFO	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Cleaned 0 elements in 0 seconds.
+2026.12.21 23:53:36,037	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE clan_data SET auction_bid_at = 0 WHERE auction_bid_at NOT IN (SELECT auctionId FROM auction_bid) - java.sql.SQLSyntaxErrorException: Table 'login.clan_data' doesn't exist
+2026.12.21 23:53:36,038	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE clan_data SET new_leader_id = 0 WHERE new_leader_id <> 0 AND new_leader_id NOT IN (SELECT charId FROM characters) - java.sql.SQLSyntaxErrorException: Table 'login.clan_data' doesn't exist
+2026.12.21 23:53:36,039	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE clan_subpledges SET leader_id=0 WHERE clan_subpledges.leader_id NOT IN (SELECT charId FROM characters) AND leader_id > 0 - java.sql.SQLSyntaxErrorException: Table 'login.clan_subpledges' doesn't exist
+2026.12.21 23:53:36,039	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE castle SET taxpercent=0 WHERE castle.id NOT IN (SELECT hasCastle FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.castle' doesn't exist
+2026.12.21 23:53:36,040	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE characters SET clanid=0, clan_privs=0, wantspeace=0, subpledge=0, lvl_joined_academy=0, apprentice=0, sponsor=0, clan_join_expiry_time=0, clan_create_expiry_time=0 WHERE characters.clanid > 0 AND characters.clanid NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.characters' doesn't exist
+2026.12.21 23:53:36,041	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE clanhall SET ownerId=0, paidUntil=0, paid=0 WHERE clanhall.ownerId NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.clanhall' doesn't exist
+2026.12.21 23:53:36,041	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not execute update query: UPDATE fort SET owner=0 WHERE owner NOT IN (SELECT clan_id FROM clan_data) - java.sql.SQLSyntaxErrorException: Table 'login.fort' doesn't exist
+2026.12.21 23:53:36,042	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not update characters online status: java.sql.SQLSyntaxErrorException: Table 'login.characters' doesn't exist
+2026.12.21 23:53:36,052	WARNING	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not clean expired timestamps from database: java.sql.SQLSyntaxErrorException: Table 'login.character_instance_time' doesn't exist
+2026.12.21 23:53:36,055	SEVERE	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not initialize used IDs for query SELECT charId FROM characters: Table 'login.characters' doesn't exist
+2026.12.21 23:53:36,056	SEVERE	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not initialize used IDs for query SELECT object_id FROM items: Table 'login.items' doesn't exist
+2026.12.21 23:53:36,056	SEVERE	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not initialize used IDs for query SELECT clan_id FROM clan_data: Table 'login.clan_data' doesn't exist
+2026.12.21 23:53:36,057	SEVERE	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not initialize used IDs for query SELECT object_id FROM itemsonground: Table 'login.itemsonground' doesn't exist
+2026.12.21 23:53:36,058	SEVERE	3	com.l2journey.gameserver.managers.DatabaseIdManager	DatabaseIdManager: Could not initialize used IDs for query SELECT messageId FROM messages: Table 'login.messages' doesn't exist
+2026.12.21 23:53:36,059	INFO	3	com.l2journey.gameserver.managers.IdManager	IdManager: 102912 ids available.
+2026.12.21 23:53:36,059	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------=[ Scripting Engine ]
+2026.12.21 23:53:36,354	INFO	3	com.l2journey.gameserver.scripting.ScriptEngineManager	Loaded 443 files to exclude.
+2026.12.21 23:53:36,355	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------------=[ World ]
+2026.12.21 23:53:36,360	INFO	3	com.l2journey.commons.util.IXmlReader	InstanceManager: Multiverse Instance created.
+2026.12.21 23:53:36,360	INFO	3	com.l2journey.commons.util.IXmlReader	InstanceManager: Universe Instance created.
+2026.12.21 23:53:36,387	INFO	3	com.l2journey.commons.util.IXmlReader	InstanceManager: Loaded 160 instance names.
+2026.12.21 23:53:37,221	INFO	3	com.l2journey.commons.util.IXmlReader	InstanceManager: Loaded 142 instance templates.
+2026.12.21 23:53:37,276	INFO	93	com.l2journey.tools.dashboard.DashboardControlServer	JourneyDash: local control bridge listening on 127.0.0.1:15432
+2026.12.21 23:53:37,415	INFO	3	com.l2journey.commons.util.IXmlReader	MapRegionManager: Loaded 57 map regions.
+2026.12.21 23:53:37,420	WARNING	3	com.l2journey.gameserver.data.sql.AnnouncementsTable	AnnouncementsTable: Failed loading announcements:
+2026.12.21 23:53:37,439	WARNING	3	com.l2journey.gameserver.managers.GlobalVariablesManager	GlobalVariablesManager: Couldn't restore global variables.
+2026.12.21 23:53:37,439	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------------------=[ Data ]
+2026.12.21 23:53:37,487	INFO	3	com.l2journey.gameserver.data.xml.CategoryData	CategoryData: Loaded 180 categories.
+2026.12.21 23:53:37,504	INFO	3	com.l2journey.commons.util.IXmlReader	SecondaryAuthData: Loaded 328 forbidden passwords.
+2026.12.21 23:53:37,504	INFO	3	com.l2journey.gameserver.GameServer	--------------------------------------------------=[ Skills ]
+2026.12.21 23:53:39,955	INFO	3	handlers.EffectMasterHandler	EffectMasterHandler: Loaded 171 effect handlers.
+2026.12.21 23:53:40,000	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantSkillGroupsData: Loaded 4 groups and 90 loggedRoutes.
+2026.12.21 23:53:40,881	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 17176 Class Skills for 103 class skill trees.
+2026.12.21 23:53:40,884	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 76 sub-class skills.
+2026.12.21 23:53:40,934	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 77 transfer skills for 3 transfer skill trees.
+2026.12.21 23:53:40,942	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 117 fishing skills, 8 Dwarven only fishing skills.
+2026.12.21 23:53:40,954	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 3 collect skills.
+2026.12.21 23:53:40,999	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 94 clan skills, 64 for clan and 30 residential.
+2026.12.21 23:53:41,012	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 18 sub-pledge skills.
+2026.12.21 23:53:41,018	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 32 transform skills.
+2026.12.21 23:53:41,021	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 8 noble skills.
+2026.12.21 23:53:41,023	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 5 hero skills.
+2026.12.21 23:53:41,023	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 46 game master skills.
+2026.12.21 23:53:41,024	INFO	3	com.l2journey.commons.util.IXmlReader	SkillTreeData: Loaded 46 game master aura skills.
+2026.12.21 23:53:47,516	INFO	3	com.l2journey.gameserver.data.xml.SkillData	SkillData: Loaded 65965 Skill templates from XML files.
+2026.12.21 23:53:47,581	INFO	3	com.l2journey.gameserver.data.xml.PetSkillData	PetSkillData: Loaded 881 skills.
+2026.12.21 23:53:47,581	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------------=[ Items ]
+2026.12.21 23:53:49,380	INFO	3	com.l2journey.gameserver.data.xml.ItemData	ItemData: Highest item id used: 50000
+2026.12.21 23:53:49,388	INFO	3	com.l2journey.gameserver.data.xml.ItemData	ItemData: Loaded 11482 etc items.
+2026.12.21 23:53:49,389	INFO	3	com.l2journey.gameserver.data.xml.ItemData	ItemData: Loaded 3825 armor items.
+2026.12.21 23:53:49,389	INFO	3	com.l2journey.gameserver.data.xml.ItemData	ItemData: Loaded 3893 weapon items.
+2026.12.21 23:53:49,390	INFO	3	com.l2journey.gameserver.data.xml.ItemData	ItemData: Loaded 19200 items in total.
+2026.12.21 23:53:49,399	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemGroupsData: Loaded 4 item group templates.
+2026.12.21 23:53:49,400	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemGroupsData: Loaded 1 scroll group templates.
+2026.12.21 23:53:49,401	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemGroupsData: Max weapon enchant is set to 16.
+2026.12.21 23:53:49,401	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemGroupsData: Max armor enchant is set to 16.
+2026.12.21 23:53:49,402	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemGroupsData: Max accessory enchant is set to 16.
+2026.12.21 23:53:49,412	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemData: Loaded 63 enchant scrolls.
+2026.12.21 23:53:49,413	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemData: Loaded 20 support items.
+2026.12.21 23:53:50,829	INFO	3	com.l2journey.gameserver.data.xml.OptionData	OptionData: Loaded 24985 options.
+2026.12.21 23:53:50,846	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemOptionsData: Loaded 23 items and 1093 options.
+2026.12.21 23:53:50,854	INFO	3	com.l2journey.commons.util.IXmlReader	ElementalAttributeData: Loaded 30 elemental attribute items.
+2026.12.21 23:53:50,870	INFO	3	com.l2journey.commons.util.IXmlReader	EnchantItemHPBonusData: Loaded 6 enchant HP bonuses.
+2026.12.21 23:53:50,875	INFO	3	com.l2journey.gameserver.data.MerchantPriceConfigTable	MerchantPriceConfigTable: Loaded 28 merchant price configs.
+2026.12.21 23:53:53,090	INFO	3	com.l2journey.gameserver.data.xml.BuyListData	BuyListData: Loaded 760 buyLists.
+2026.12.21 23:53:53,098	WARNING	3	com.l2journey.gameserver.data.xml.BuyListData	Failed to load buyList data from database.
+2026.12.21 23:53:54,608	INFO	3	com.l2journey.commons.util.IXmlReader	MultisellData: Loaded 247 multisell lists.
+2026.12.21 23:53:54,662	INFO	3	com.l2journey.commons.util.IXmlReader	RecipeData: Loaded 1000 recipes.
+2026.12.21 23:53:54,726	INFO	3	com.l2journey.commons.util.IXmlReader	ArmorSetData: Loaded 204 armor sets.
+2026.12.21 23:53:54,737	INFO	3	com.l2journey.commons.util.IXmlReader	FishData: Loaded 278 fishes.
+2026.12.21 23:53:54,741	INFO	3	com.l2journey.commons.util.IXmlReader	FishingMonstersData: Loaded 8 fishing monsters.
+2026.12.21 23:53:54,744	INFO	3	com.l2journey.commons.util.IXmlReader	FishingRodsData: Loaded 6 fishing rods.
+2026.12.21 23:53:54,773	INFO	3	com.l2journey.commons.util.IXmlReader	HennaData: Loaded 180 henna data.
+2026.12.21 23:53:54,776	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------------=[ Characters ]
+2026.12.21 23:53:54,783	INFO	3	com.l2journey.commons.util.IXmlReader	ClassListData: Loaded 103 class data.
+2026.12.21 23:53:54,792	INFO	3	com.l2journey.commons.util.IXmlReader	InitialEquipmentData: Loaded 11 initial equipment data.
+2026.12.21 23:53:54,802	INFO	3	com.l2journey.commons.util.IXmlReader	InitialShortcutData: Loaded 5 initial global shortcut data.
+2026.12.21 23:53:54,802	INFO	3	com.l2journey.commons.util.IXmlReader	InitialShortcutData: Loaded 4 initial shortcut data.
+2026.12.21 23:53:54,803	INFO	3	com.l2journey.commons.util.IXmlReader	InitialShortcutData: Loaded 0 macro presets.
+2026.12.21 23:53:54,809	INFO	3	com.l2journey.gameserver.data.xml.ExperienceData	ExperienceData: Loaded 86 levels.
+2026.12.21 23:53:54,810	INFO	3	com.l2journey.gameserver.data.xml.ExperienceData	ExperienceData: Max Player Level is 85.
+2026.12.21 23:53:54,812	INFO	3	com.l2journey.gameserver.data.xml.ExperienceData	ExperienceData: Max Pet Level is 86.
+2026.12.21 23:53:54,824	INFO	3	com.l2journey.commons.util.IXmlReader	KarmaData: Loaded 85 karma modifiers.
+2026.12.21 23:53:54,829	INFO	3	com.l2journey.commons.util.IXmlReader	HitConditionBonusData: Loaded hit condition bonuses.
+2026.12.21 23:53:55,424	INFO	3	com.l2journey.gameserver.data.xml.PlayerTemplateData	PlayerTemplateData: Loaded 103 character templates.
+2026.12.21 23:53:55,425	INFO	3	com.l2journey.gameserver.data.xml.PlayerTemplateData	PlayerTemplateData: Loaded 52530 level up gain records.
+2026.12.21 23:53:55,428	WARNING	3	com.l2journey.gameserver.data.sql.CharInfoTable	CharInfoTable: Couldn't retrieve all char id/name/access: Table 'login.characters' doesn't exist
+2026.12.21 23:53:55,429	INFO	3	com.l2journey.gameserver.data.sql.CharInfoTable	CharInfoTable: Loaded 0 char names.
+2026.12.21 23:53:55,438	INFO	3	com.l2journey.gameserver.data.xml.AdminData	AdminData: Loaded 10 access levels.
+2026.12.21 23:53:55,446	INFO	3	com.l2journey.gameserver.data.xml.AdminData	AdminData: Loaded 489 access commands.
+2026.12.21 23:53:55,449	WARNING	3	com.l2journey.gameserver.managers.RaidBossPointsManager	RaidBossPointsManager: Could not load raid points 
+2026.12.21 23:53:56,444	INFO	3	com.l2journey.commons.util.IXmlReader	PetDataTable: Loaded 52 pets.
+2026.12.21 23:53:56,451	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------------=[ Clans ]
+2026.12.21 23:53:56,456	WARNING	3	com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager	ForumsBBSManager: Data error on Forum (root): Table 'login.forums' doesn't exist
+2026.12.21 23:53:56,459	INFO	3	com.l2journey.gameserver.communitybbs.Manager.ForumsBBSManager	ForumsBBSManager: Loaded 0 forums. Last forum id used: 1
+2026.12.21 23:53:56,460	SEVERE	3	com.l2journey.gameserver.data.sql.ClanTable	Error restoring ClanTable.
+2026.12.21 23:53:56,463	INFO	3	com.l2journey.gameserver.data.sql.ClanTable	ClanTable: Restored 0 clans from the database.
+2026.12.21 23:53:56,468	SEVERE	3	com.l2journey.gameserver.data.sql.ClanTable	ClanTable: Error restoring clan wars data.
+2026.12.21 23:53:56,475	WARNING	3	com.l2journey.gameserver.managers.CHSiegeManager	CHSiegeManager: Could not load siegable clan halls!:Table 'login.siegable_clanhall' doesn't exist
+2026.12.21 23:53:56,478	WARNING	3	com.l2journey.gameserver.data.sql.ClanHallTable	Exception: ClanHallManager.load(): Table 'login.clanhall' doesn't exist
+2026.12.21 23:53:56,485	WARNING	3	com.l2journey.gameserver.managers.ClanHallAuctionManager	ClanHallAuctionManager: Exception: AuctionManager.load(): Table 'login.auction' doesn't exist
+2026.12.21 23:53:56,486	INFO	3	com.l2journey.gameserver.GameServer	-------------------------------------------------=[ Geodata ]
+2026.12.21 23:53:56,623	INFO	3	com.l2journey.commons.terrain.geodriver.GeoDriver	Loaded 0 regions.
+2026.12.21 23:53:56,624	INFO	3	com.l2journey.gameserver.GameServer	----------------------------------------------------=[ NPCs ]
+2026.12.21 23:53:56,669	INFO	3	com.l2journey.gameserver.managers.ZoneManager	ZoneManager 17 by 18 Zone Region Grid set up.
+2026.12.21 23:53:56,716	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 21 does not exist!
+2026.12.21 23:53:56,716	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 22 does not exist!
+2026.12.21 23:53:56,716	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 23 does not exist!
+2026.12.21 23:53:56,716	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 24 does not exist!
+2026.12.21 23:53:56,717	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 25 does not exist!
+2026.12.21 23:53:56,717	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 26 does not exist!
+2026.12.21 23:53:56,717	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 26 does not exist!
+2026.12.21 23:53:56,717	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 27 does not exist!
+2026.12.21 23:53:56,717	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 27 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 28 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 28 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 29 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 29 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 30 does not exist!
+2026.12.21 23:53:56,719	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 30 does not exist!
+2026.12.21 23:53:56,720	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 31 does not exist!
+2026.12.21 23:53:56,720	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 32 does not exist!
+2026.12.21 23:53:56,720	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 33 does not exist!
+2026.12.21 23:53:56,720	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 34 does not exist!
+2026.12.21 23:53:56,720	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 35 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 36 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 37 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 38 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 39 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 40 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 41 does not exist!
+2026.12.21 23:53:56,721	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 42 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 43 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 44 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 45 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 46 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 47 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 48 does not exist!
+2026.12.21 23:53:56,722	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 49 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 50 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 51 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 52 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 53 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 54 does not exist!
+2026.12.21 23:53:56,723	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 55 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 56 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 57 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 58 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 59 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 60 does not exist!
+2026.12.21 23:53:56,724	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 61 does not exist!
+2026.12.21 23:53:56,725	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 62 does not exist!
+2026.12.21 23:53:56,725	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 63 does not exist!
+2026.12.21 23:53:56,726	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	ClanHallZone: Clan hall with id 64 does not exist!
+2026.12.21 23:53:56,731	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 21 does not exist!
+2026.12.21 23:53:56,732	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 34 does not exist!
+2026.12.21 23:53:56,732	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 35 does not exist!
+2026.12.21 23:53:56,732	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 62 does not exist!
+2026.12.21 23:53:56,733	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 63 does not exist!
+2026.12.21 23:53:56,733	WARNING	3	com.l2journey.gameserver.model.zone.ZoneType	SiegeZone: Siegable clan hall with id 64 does not exist!
+2026.12.21 23:53:56,745	WARNING	3	com.l2journey.gameserver.managers.GrandBossManager	GrandBossManager: Could not load grandboss_data table: Table 'login.grandboss_data' doesn't exist
+2026.12.21 23:53:56,978	INFO	3	com.l2journey.gameserver.managers.ZoneManager	ZoneManager: Loaded 35 zone classes and 2867 zones.
+2026.12.21 23:53:56,982	INFO	3	com.l2journey.gameserver.managers.ZoneManager	ZoneManager: Last static id 200224.
+2026.12.21 23:53:57,098	INFO	3	com.l2journey.commons.util.IXmlReader	DoorData: Loaded 1301 doors.
+2026.12.21 23:53:57,109	INFO	3	FenceData	FenceData: Loaded 1 fences.
+2026.12.21 23:53:57,120	INFO	3	com.l2journey.commons.util.IXmlReader	SkillLearnData: Loaded 256 skill learn data.
+2026.12.21 23:53:59,468	INFO	3	com.l2journey.commons.util.IXmlReader	NpcData: Loaded 10461 NPCs.
+2026.12.21 23:53:59,508	INFO	3	com.l2journey.commons.util.IXmlReader	NpcData: Loaded 37 custom NPCs.
+2026.12.21 23:53:59,527	INFO	3	com.l2journey.gameserver.data.xml.LevelUpCrystalData	Soul crystal data : Loaded 54
+2026.12.21 23:53:59,528	INFO	3	com.l2journey.gameserver.data.xml.LevelUpCrystalData	Npc leveling crystal data : Loaded 240
+2026.12.21 23:54:00,434	INFO	3	com.l2journey.gameserver.managers.WalkingManager	WalkingManager: Loaded 123 walking routes.
+2026.12.21 23:54:00,443	INFO	3	com.l2journey.commons.util.IXmlReader	StaticObjectData: Loaded 51 static object templates.
+2026.12.21 23:54:00,445	SEVERE	3	com.l2journey.gameserver.managers.ItemAuctionManager	ItemAuctionManager: Failed loading auctions.
+2026.12.21 23:54:00,454	SEVERE	3	com.l2journey.gameserver.model.itemauction.ItemAuctionInstance	ItemAuctionInstance: Failed loading auctions.
+2026.12.21 23:54:00,456	SEVERE	3	com.l2journey.gameserver.model.itemauction.ItemAuctionInstance	ItemAuctionInstance: Failed loading auctions.
+2026.12.21 23:54:00,458	SEVERE	3	com.l2journey.gameserver.model.itemauction.ItemAuctionInstance	ItemAuctionInstance: Failed loading auctions.
+2026.12.21 23:54:00,459	INFO	3	com.l2journey.gameserver.managers.ItemAuctionManager	ItemAuctionManager: Loaded 3 instance(s).
+2026.12.21 23:54:00,462	WARNING	3	com.l2journey.gameserver.managers.CastleManager	Exception: loadCastleData(): Table 'login.castle' doesn't exist
+2026.12.21 23:54:00,469	WARNING	3	com.l2journey.gameserver.data.SchemeBufferTable	SchemeBufferTable: Failed to load buff schemes: java.sql.SQLSyntaxErrorException: Table 'login.buffer_schemes' doesn't exist
+2026.12.21 23:54:00,469	INFO	3	com.l2journey.gameserver.data.SchemeBufferTable	SchemeBufferTable: Loaded 0 players schemes and 60 available buffs.
+2026.12.21 23:54:00,472	WARNING	3	com.l2journey.gameserver.managers.GrandBossManager	GrandBossManager: Could not load grandboss_list table: Table 'login.grandboss_list' doesn't exist
+2026.12.21 23:54:00,473	INFO	3	com.l2journey.gameserver.GameServer	------------------------------------------------=[ Olympiad ]
+2026.12.21 23:54:00,480	WARNING	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Error loading olympiad data from database: 
+2026.12.21 23:54:00,697	WARNING	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Error loading noblesse data from database: 
+2026.12.21 23:54:00,698	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Loading....
+2026.12.21 23:54:00,698	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Currently in Olympiad Period
+2026.12.21 23:54:00,699	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: 10 days, 12 hours and 5 mins until period ends.
+2026.12.21 23:54:00,700	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Next weekly change is in 6 days, 23 hours and 59 mins.
+2026.12.21 23:54:00,700	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Loaded 0 Nobles
+2026.12.21 23:54:00,706	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Competition Period Starts in 0 days, 0 hours and 0 mins.
+2026.12.21 23:54:00,711	INFO	3	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Event starts/started: Mon Dec 21 18:00:00 EET 2026
+2026.12.21 23:54:00,716	WARNING	3	com.l2journey.gameserver.model.olympiad.Hero	Hero System: Could not load Heroes: Table 'login.heroes' doesn't exist
+2026.12.21 23:54:00,716	INFO	3	com.l2journey.gameserver.model.olympiad.Hero	Hero System: Loaded 0 Heroes.
+2026.12.21 23:54:00,717	INFO	3	com.l2journey.gameserver.model.olympiad.Hero	Hero System: Loaded 0 all time Heroes.
+2026.12.21 23:54:00,717	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------=[ Seven Signs ]
+2026.12.21 23:54:00,720	SEVERE	3	com.l2journey.gameserver.model.sevensigns.SevenSigns	SevenSigns: Unable to load Seven Signs data from database: Table 'login.seven_signs' doesn't exist
+2026.12.21 23:54:00,721	INFO	3	com.l2journey.gameserver.model.sevensigns.SevenSigns	SevenSigns: Currently in the Quest Event Initialization period!
+2026.12.21 23:54:00,721	INFO	3	com.l2journey.gameserver.model.sevensigns.SevenSigns	SevenSigns: The competition, if the current trend continues, will end in a tie this week.
+2026.12.21 23:54:00,721	INFO	3	com.l2journey.gameserver.model.sevensigns.SevenSigns	SevenSigns: Next period change was in the past (server was offline), changing periods now!
+2026.12.21 23:54:00,722	INFO	3	com.l2journey.gameserver.model.sevensigns.SevenSigns	SevenSigns: Next period begins in 0 days, 0 hours and 0 mins.
+2026.12.21 23:54:00,723	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------------=[ Cache ]
+2026.12.21 23:54:00,723	INFO	53	com.l2journey.gameserver.model.olympiad.Olympiad	Olympiad System: Olympiad Games have started.
+2026.12.21 23:54:00,723	INFO	53	olympiad	Result,Player1,Player2,Player1 HP,Player2 HP,Player1 Damage,Player2 Damage,Points,Classed
+2026.12.21 23:54:00,723	INFO	3	com.l2journey.gameserver.cache.HtmCache	Cache[HTML]: Running lazy cache.
+2026.12.21 23:54:00,725	WARNING	3	com.l2journey.gameserver.data.sql.CrestTable	There was an error while loading crests from database:
+2026.12.21 23:54:00,725	SEVERE	54	com.l2journey.gameserver.model.sevensigns.SevenSignsFestival	SevenSignsFestival: Failed to load configuration: Table 'login.seven_signs_festival' doesn't exist
+2026.12.21 23:54:00,726	INFO	3	com.l2journey.gameserver.data.sql.CrestTable	CrestTable: Loaded 0 Crests.
+2026.12.21 23:54:00,727	SEVERE	54	com.l2journey.gameserver.model.sevensigns.SevenSignsFestival	SevenSignsFestival: Failed to load configuration: Table 'login.seven_signs_status' doesn't exist
+2026.12.21 23:54:00,728	SEVERE	3	com.l2journey.gameserver.data.sql.TeleportLocationTable	TeleportLocationTable: Error loading Teleport Table.
+2026.12.21 23:54:00,730	WARNING	3	com.l2journey.gameserver.data.sql.TeleportLocationTable	TeleportLocationTable: Error while creating custom teleport table Table 'login.custom_teleport' doesn't exist
+2026.12.21 23:54:00,731	INFO	54	com.l2journey.gameserver.model.sevensigns.SevenSignsFestival	SevenSignsFestival: The first Festival of Darkness cycle begins in 2 minute(s).
+2026.12.21 23:54:00,731	INFO	54	com.l2journey.gameserver.model.sevensigns.SevenSignsFestival	SevenSignsFestival: The first Festival of Darkness cycle begins in 2 minute(s).
+2026.12.21 23:54:00,738	INFO	3	com.l2journey.gameserver.data.xml.UIData	UIData: Loaded 4 keys 5 categories.
+2026.12.21 23:54:00,823	INFO	3	com.l2journey.gameserver.data.AugmentationData	AugmentationData: Loaded 33960 augmentations.
+2026.12.21 23:54:00,824	INFO	3	com.l2journey.gameserver.data.AugmentationData	AugmentationData: Loaded 2754 accessory augmentations.
+2026.12.21 23:54:00,830	WARNING	3	com.l2journey.gameserver.managers.CursedWeaponsManager	Could not restore CursedWeapons data: Table 'login.cursed_weapons' doesn't exist
+2026.12.21 23:54:00,833	WARNING	3	com.l2journey.gameserver.managers.CursedWeaponsManager	Could not check CursedWeapons data: Table 'login.items' doesn't exist
+2026.12.21 23:54:00,834	INFO	3	com.l2journey.gameserver.managers.CursedWeaponsManager	CursedWeaponsManager: Loaded : 2 cursed weapon(s).
+2026.12.21 23:54:01,131	INFO	53	com.l2journey.gameserver.model.olympiad.OlympiadGameManager	Olympiad System: Loaded 160 stadiums.
+2026.12.21 23:54:01,494	INFO	3	com.l2journey.commons.util.IXmlReader	TransformData: Loaded 111 transform templates.
+2026.12.21 23:54:01,501	WARNING	3	com.l2journey.gameserver.data.BotReportTable	BotReportTable: Could not load reported char data!
+2026.12.21 23:54:01,508	INFO	3	com.l2journey.gameserver.managers.DailyRewardManager	DailyRewardManager: Loaded 31 daily rewards.
+2026.12.21 23:54:01,510	WARNING	3	com.l2journey.gameserver.managers.DailyRewardManager	DailyRewardManager: Error loading player data.
+2026.12.21 23:54:01,511	INFO	3	com.l2journey.gameserver.managers.DailyRewardManager	DailyRewardManager: Next daily reset scheduled for 06:30
+2026.12.21 23:54:01,514	WARNING	3	com.l2journey.gameserver.managers.HitmanManager	HitmanManager: Error loading hitman targets.
+2026.12.21 23:54:01,515	INFO	3	com.l2journey.gameserver.managers.HitmanManager	HitmanManager: Hitman Event Manager initialized.
+2026.12.21 23:54:01,519	INFO	3	com.l2journey.gameserver.network.SystemMessageId	SystemMessageId: Loaded localisations for [br].
+2026.12.21 23:54:01,523	INFO	3	com.l2journey.gameserver.network.NpcStringId	NpcStringId: Loaded localisations for [br].
+2026.12.21 23:54:01,530	INFO	3	com.l2journey.gameserver.data.xml.SendMessageLocalisationData	SendMessageLocalisationData: Loaded localisations for [br].
+2026.12.21 23:54:01,536	INFO	3	com.l2journey.gameserver.data.xml.NpcNameLocalisationData	NpcNameLocalisationData: Loaded localisations for [br].
+2026.12.21 23:54:01,536	INFO	3	com.l2journey.gameserver.GameServer	-------------------------------------------------=[ Scripts ]
+2026.12.21 23:54:01,541	WARNING	3	com.l2journey.gameserver.managers.AirShipManager	AirShipManager: Could not load airships table: Table 'login.airships' doesn't exist
+2026.12.21 23:54:01,542	INFO	3	com.l2journey.gameserver.managers.AirShipManager	AirShipManager: Loaded 0 private airships
+2026.12.21 23:54:01,544	INFO	3	com.l2journey.gameserver.managers.SoDManager	Seed of Destruction Manager: Loaded. Current stage is: 1
+2026.12.21 23:54:01,546	INFO	3	com.l2journey.gameserver.managers.SoIManager	Seed of Infinity Manager: Loaded. Current stage is: 1
+2026.12.21 23:54:01,546	INFO	3	com.l2journey.gameserver.GameServer	Loading server scripts...
+2026.12.21 23:54:06,029	INFO	3	handlers.MasterHandler	Loading Handlers...
+2026.12.21 23:54:06,169	INFO	3	handlers.communityboard.TipsBoard	TipsBoard: Loaded 12 community board tips.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	ActionHandler: Loaded 10 handlers.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	ActionShiftHandler: Loaded 6 handlers.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	AdminCommandHandler: Loaded 476 handlers.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	BypassHandler: Loaded 57 handlers.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	ChatHandler: Loaded 14 handlers.
+2026.12.21 23:54:06,187	INFO	3	handlers.MasterHandler	CommunityBoardHandler: Loaded 38 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	ItemHandler: Loaded 30 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	PunishmentHandler: Loaded 3 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	UserCommandHandler: Loaded 17 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	VoicedCommandHandler: Loaded 24 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	TargetHandler: Loaded 34 handlers.
+2026.12.21 23:54:06,188	INFO	3	handlers.MasterHandler	Handlers Loaded...
+2026.12.21 23:54:22,754	INFO	3	ai.areas.DenOfEvil.DenOfEvil	[Den of Evil] Loaded 44 eye spawn locations.
+2026.12.21 23:54:22,794	INFO	3	com.l2journey.gameserver.model.quest.Quest	Handy's Block Checker Event is enabled
+2026.12.21 23:54:22,804	INFO	3	com.l2journey.gameserver.model.quest.Quest	Fantasy Isle: Parade starting at 2026/12/22 01:20 and is scheduled each next 1 hours.
+2026.12.21 23:54:22,808	INFO	3	com.l2journey.gameserver.model.quest.Quest	Fantasy Isle: MC show script starting at 22/12/2026 20:58:22 and is scheduled each next 4 hours.
+2026.12.21 23:54:22,891	INFO	3	ai.areas.Gracia.GraciaLoader	GraciaLoader: Loading Gracia related scripts.
+2026.12.21 23:54:23,012	INFO	3	ai.areas.Hellbound.HellboundLoader	HellboundLoader: Loading Hellbound related scripts:
+2026.12.21 23:54:23,018	INFO	3	com.l2journey.commons.util.IXmlReader	HellboundPointData: Loaded 47 trust point reward data.
+2026.12.21 23:54:23,040	INFO	3	com.l2journey.commons.util.IXmlReader	HellboundSpawns: Loaded 598 Hellbound spawns.
+2026.12.21 23:54:23,043	INFO	3	com.l2journey.gameserver.model.quest.Quest	HellboundEngine: Level: 0
+2026.12.21 23:54:23,043	INFO	3	com.l2journey.gameserver.model.quest.Quest	HellboundEngine: Trust: 0
+2026.12.21 23:54:23,043	INFO	3	com.l2journey.gameserver.model.quest.Quest	HellboundEngine: Status: locked.
+2026.12.21 23:54:23,052	WARNING	3	com.l2journey.gameserver.managers.RaidBossSpawnManager	RaidBossSpawnManager: Could not load raidboss_spawnlist table
+2026.12.21 23:54:23,149	INFO	3	ai.areas.ImperialTomb.FourSepulchers.FourSepulchers	[Four Sepulchers] Loaded 762 spawn zones data.
+2026.12.21 23:54:23,225	INFO	3	ai.bosses.Core.Core	Core: Loaded 19 minion spawns.
+2026.12.21 23:54:23,239	INFO	3	ai.bosses.QueenAnt.QueenAnt	QueenAnt: Loaded 15 minion spawns.
+2026.12.21 23:54:23,256	INFO	3	ai.npc.Achievements.AchievementNpc	Achievements: Loaded
+2026.12.21 23:54:23,265	INFO	3	ai.npc.Achievements.AchievementNpc	AchievementNpc: Categories: 5, Achievements: 15
+2026.12.21 23:54:23,349	WARNING	3	com.l2journey.gameserver.managers.TerritoryWarManager	TerritoryWarManager: SpawnList error: Table 'login.territory_spawnlist' doesn't exist
+2026.12.21 23:54:23,352	WARNING	3	com.l2journey.gameserver.managers.TerritoryWarManager	TerritoryWarManager: territory list error(): Table 'login.territories' doesn't exist
+2026.12.21 23:54:23,355	WARNING	3	com.l2journey.gameserver.managers.TerritoryWarManager	TerritoryWarManager: registration list error: Table 'login.territory_registrations' doesn't exist
+2026.12.21 23:54:23,384	INFO	3	com.l2journey.commons.util.IXmlReader	NpcBuffersData: Loaded 33 buffers data.
+2026.12.21 23:54:23,528	INFO	3	com.l2journey.commons.util.IXmlReader	Event Elpies scheduled at 22/12/2026 20:00:00
+2026.12.21 23:54:23,565	INFO	3	custom.LevelSurvey.LevelSurvey	Level Survey System is disabled in configuration.
+2026.12.21 23:54:23,565	INFO	3	custom.LevelSurvey.LevelSurvey	Level Survey System is disabled.
+2026.12.21 23:54:23,618	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Angel Cat has passed... Ignored 
+2026.12.21 23:54:23,626	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Custom Drop Event has passed... Ignored 
+2026.12.21 23:54:23,633	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Freya Celebration has passed... Ignored 
+2026.12.21 23:54:23,643	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Gift of Vitality has passed... Ignored 
+2026.12.21 23:54:23,653	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Heavy Medal has passed... Ignored 
+2026.12.21 23:54:23,659	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event L2 Day has passed... Ignored 
+2026.12.21 23:54:23,667	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Lovers' Jubilee has passed... Ignored 
+2026.12.21 23:54:23,674	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Love Your Gatekeeper has passed... Ignored 
+2026.12.21 23:54:23,681	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Master of Enchanting has passed... Ignored 
+2026.12.21 23:54:23,691	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Saving Santa has passed... Ignored 
+2026.12.21 23:54:23,697	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Valentine Event has passed... Ignored 
+2026.12.21 23:54:23,707	WARNING	3	com.l2journey.gameserver.model.quest.Quest	java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+2026.12.21 23:54:23,708	WARNING	3	com.l2journey.gameserver.model.quest.Quest	java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+2026.12.21 23:54:23,708	WARNING	3	com.l2journey.gameserver.model.quest.Quest	java.sql.SQLSyntaxErrorException: Table 'login.items' doesn't exist
+2026.12.21 23:54:23,709	INFO	3	com.l2journey.gameserver.model.quest.Quest	Event Watermelon Ninja has passed... Ignored 
+2026.12.21 23:54:23,757	INFO	3	instances.FinalEmperialTomb.FinalEmperialTomb	[Final Emperial Tomb] Loaded 26 spawn zones data.
+2026.12.21 23:54:23,757	INFO	3	instances.FinalEmperialTomb.FinalEmperialTomb	[Final Emperial Tomb] Loaded 94 spawns data.
+2026.12.21 23:54:24,626	INFO	3	com.l2journey.gameserver.model.quest.Quest	TerritoryWarSuperClass: Siege date: Sun Dec 27 22:00:00 EET 2026
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\WildBeastReserve\WildBeastReserve.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\FortressOfTheDead\FortressOfTheDead.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\DrChaos\DrChaos.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\QueenAnt\QueenAnt.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\FortressOfResistance\FortressOfResistance.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\DevastatedCastle\DevastatedCastle.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\RainbowSpringsChateau\RainbowSpringsChateau.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Core\Core.java failed execution! null
+2026.12.21 23:54:24,679	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Baium\Baium.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\conquerablehalls\BanditStronghold\BanditStronghold.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\areas\Rune\RuneCastle\Venom\Venom.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Valakas\Valakas.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Orfen\Orfen.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Beleth\Beleth.java failed execution! null
+2026.12.21 23:54:24,680	WARNING	3	com.l2journey.gameserver.scripting.ScriptEngineManager	ScriptEngineManager: C:\Users\admin\Documents\GitHub\Aeterna-x5_server\game\data\scripts\ai\bosses\Antharas\Antharas.java failed execution! null
+2026.12.21 23:54:24,684	INFO	3	com.l2journey.gameserver.model.phantom.PhantomManager	[Phantom System L2Journey]: By Mafias
+2026.12.21 23:54:26,071	INFO	3	com.l2journey.gameserver.model.phantom.PhantomHuntingSpots	[Phantom Hunting Spots]: Loaded 9150 coordinates across 86 levels.
+2026.12.21 23:54:26,073	WARNING	3	com.l2journey.PhantomConfig	[PHANTOM] Failed to restore phantom ids from the database.
+2026.12.21 23:54:26,074	INFO	3	com.l2journey.gameserver.model.phantom.PhantomManager	[Phantom System L2Journey]: Restored 0 phantoms from the database.
+2026.12.21 23:54:26,077	INFO	3	com.l2journey.gameserver.data.xml.SpawnData	SpawnData: Initializing spawns...
+2026.12.21 23:54:26,432	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35233 class not found
+2026.12.21 23:54:26,440	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35105 class not found
+2026.12.21 23:54:26,444	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35147 class not found
+2026.12.21 23:54:26,448	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35063 class not found
+2026.12.21 23:54:26,456	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35322 class not found
+2026.12.21 23:54:26,457	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35323 class not found
+2026.12.21 23:54:26,460	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35279 class not found
+2026.12.21 23:54:26,465	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35189 class not found
+2026.12.21 23:54:26,469	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35469 class not found
+2026.12.21 23:54:26,473	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35514 class not found
+2026.12.21 23:54:26,474	WARNING	3	com.l2journey.gameserver.model.Spawn	NPC 35515 class not found
+2026.12.21 23:54:30,022	INFO	3	com.l2journey.gameserver.data.xml.SpawnData	SpawnData: 40747 spawns have been initialized!
+2026.12.21 23:54:30,043	INFO	3	com.l2journey.gameserver.managers.DayNightSpawnManager	DayNightSpawnManager: Removed 0 night creatures
+2026.12.21 23:54:30,062	INFO	3	com.l2journey.gameserver.managers.DayNightSpawnManager	DayNightSpawnManager: Spawned 232 day creatures
+2026.12.21 23:54:30,071	WARNING	3	com.l2journey.gameserver.managers.DimensionalRiftManager	Can't load Dimension Rift zones. Table 'login.dimensional_rift' doesn't exist
+2026.12.21 23:54:30,075	INFO	3	com.l2journey.gameserver.managers.DimensionalRiftManager	DimensionalRiftManager: Loaded 0 room types with 0 rooms.
+2026.12.21 23:54:30,084	WARNING	3	com.l2journey.gameserver.managers.DimensionalRiftManager	Type 1 not found!
+2026.12.21 23:54:30,087	WARNING	3	com.l2journey.gameserver.managers.DimensionalRiftManager	Error on loading dimensional rift spawns: Cannot invoke "java.util.Map.get(Object)" because the return value of "java.util.Map.get(Object)" is null
+2026.12.21 23:54:30,089	INFO	3	com.l2journey.gameserver.managers.DimensionalRiftManager	DimensionalRiftManager: Loaded 0 dimensional rift spawns, 0 errors.
+2026.12.21 23:54:30,092	INFO	3	com.l2journey.gameserver.GameServer	---------------------------------------------------=[ Siege ]
+2026.12.21 23:54:30,107	WARNING	3	com.l2journey.gameserver.managers.FortManager	Exception: loadFortData(): Table 'login.fort' doesn't exist
+2026.12.21 23:54:30,119	INFO	3	com.l2journey.gameserver.data.xml.SiegeScheduleData	SiegeScheduleData: Loaded 9 siege schedulers.
+2026.12.21 23:54:30,136	INFO	3	com.l2journey.commons.util.IXmlReader	CastleManorManager: Loaded 258 seeds.
+2026.12.21 23:54:30,140	INFO	3	com.l2journey.commons.util.IXmlReader	CastleManorManager: Manor data loaded.
+2026.12.21 23:54:30,156	WARNING	3	com.l2journey.gameserver.managers.MercTicketManager	Exception: loadMercenaryData(): Table 'login.castle_siege_guards' doesn't exist
+2026.12.21 23:54:30,158	INFO	3	com.l2journey.gameserver.managers.QuestManager	QuestManager: Loaded 539 quests.
+2026.12.21 23:54:30,159	INFO	3	com.l2journey.gameserver.managers.QuestManager	QuestManager: Loaded 322 scripts.
+2026.12.21 23:54:30,169	WARNING	3	com.l2journey.gameserver.managers.games.MonsterRaceManager	MonsterRace: Can't load history: Table 'login.mdt_history' doesn't exist
+2026.12.21 23:54:30,170	INFO	3	com.l2journey.gameserver.managers.games.MonsterRaceManager	MonsterRace: loaded 0 records, currently on race #1
+2026.12.21 23:54:30,172	WARNING	3	com.l2journey.gameserver.managers.games.MonsterRaceManager	MonsterRace: Can't load bets: Table 'login.mdt_bets' doesn't exist
+2026.12.21 23:54:30,177	WARNING	3	com.l2journey.gameserver.managers.games.LotteryManager	Lottery: Could not restore lottery data: Table 'login.lottery' doesn't exist
+2026.12.21 23:54:30,182	WARNING	3	com.l2journey.gameserver.managers.games.LotteryManager	Lottery: Could not store new lottery data: Table 'login.lottery' doesn't exist
+2026.12.21 23:54:30,186	WARNING	3	com.l2journey.gameserver.model.AutoSpawnHandler	AutoSpawnHandler: Could not restore spawn data: Table 'login.random_spawn' doesn't exist
+2026.12.21 23:54:30,188	INFO	3	com.l2journey.gameserver.GameServer	AutoSpawnHandler: Loaded 0 handlers in total.
+2026.12.21 23:54:30,191	SEVERE	3	com.l2journey.gameserver.managers.CoupleManager	Exception: CoupleManager.load(): Table 'login.mods_wedding' doesn't exist
+2026.12.21 23:54:30,195	WARNING	3	com.l2journey.gameserver.managers.FishingChampionshipManager	FishingChampionshipManager: can't restore fishing championship info: Table 'login.fishing_championship' doesn't exist
+2026.12.21 23:54:30,200	WARNING	3	com.l2journey.gameserver.managers.FishingChampionshipManager	FishingChampionshipManager: can't update infos: Table 'login.fishing_championship' doesn't exist
+2026.12.21 23:54:30,202	INFO	3	com.l2journey.gameserver.managers.FishingChampionshipManager	FishingChampionshipManager : new event period start.
+2026.12.21 23:54:30,213	INFO	3	com.l2journey.gameserver.managers.games.KrateisCubeManager	KrateisCubeManager: Loaded 3 arena templates.
+2026.12.21 23:54:30,229	INFO	3	com.l2journey.gameserver.managers.games.UndergroundColiseumManager	UndergroundColiseumManager: Loaded 5 coliseum arenas.
+2026.12.21 23:54:30,231	INFO	3	com.l2journey.gameserver.managers.games.UndergroundColiseumManager	UndergroundColiseumManager: Starts at 25/12/2026 21:00:00
+2026.12.21 23:54:30,237	WARNING	3	com.l2journey.gameserver.managers.games.UndergroundColiseumManager	UndergroundColiseumManager: Could not load underground_coliseum table
+2026.12.21 23:54:30,248	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,262	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,268	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,276	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,281	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,287	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,293	WARNING	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Cannot add the unique task: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,304	SEVERE	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Error while loading Global Task table: Table 'login.global_tasks' doesn't exist
+2026.12.21 23:54:30,307	INFO	3	com.l2journey.gameserver.taskmanagers.PersistentTaskManager	PersistentTaskManager: Loaded 10 Tasks.
+2026.12.21 23:54:30,314	WARNING	3	com.l2journey.gameserver.managers.MailManager	MailManager: Error loading from database:
+2026.12.21 23:54:30,320	INFO	3	com.l2journey.gameserver.managers.MailManager	MailManager: Loaded 0 messages.
+2026.12.21 23:54:30,333	WARNING	3	com.l2journey.gameserver.managers.PunishmentManager	PunishmentManager: Error while loading punishments: Table 'login.punishments' doesn't exist

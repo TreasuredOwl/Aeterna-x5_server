@@ -91,7 +91,21 @@ public class Q00166_MassOfDarkness extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = (player.getRace() == Race.DARK_ELF) ? (player.getLevel() >= MIN_LEVEL) ? "30130-02.htm" : "30130-01.htm" : "30130-00.htm";
+						if ((player.getRace() == Race.DARK_ELF))
+						{
+							if ((player.getLevel() >= MIN_LEVEL))
+							{
+								htmltext = "30130-02.htm";
+							}
+							else
+							{
+								htmltext = "30130-01.htm";
+							}
+						}
+						else
+						{
+							htmltext = "30130-00.htm";
+						}
 						break;
 					}
 					case State.STARTED:
@@ -133,12 +147,14 @@ public class Q00166_MassOfDarkness extends Quest
 						htmltext = getAlreadyCompletedMsg(player);
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
-			case IRIA:
-			case DORANKUS:
-			case TRUDY:
+			case IRIA, DORANKUS, TRUDY:
 			{
 				if (qs.isStarted())
 				{
@@ -158,6 +174,10 @@ public class Q00166_MassOfDarkness extends Quest
 						htmltext = npcId + "-02.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

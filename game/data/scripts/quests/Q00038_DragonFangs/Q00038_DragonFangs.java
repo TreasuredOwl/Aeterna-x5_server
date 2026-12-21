@@ -193,6 +193,10 @@ public class Q00038_DragonFangs extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -234,6 +238,10 @@ public class Q00038_DragonFangs extends Quest
 						{
 							htmltext = "30034-08.html";
 						}
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -279,12 +287,20 @@ public class Q00038_DragonFangs extends Quest
 							htmltext = "30386-08.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				else if (qs.isCompleted())
 				{
 					htmltext = getAlreadyCompletedMsg(talker);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -296,8 +312,7 @@ public class Q00038_DragonFangs extends Quest
 	{
 		switch (npc.getId())
 		{
-			case LIZARDMAN_SUB_LEADER:
-			case LIZARDMAN_SENTINEL:
+			case LIZARDMAN_SUB_LEADER, LIZARDMAN_SENTINEL:
 			{
 				final QuestState qs = getRandomPartyMemberState(killer, 1, 3, npc);
 				if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, FEATHER.getId(), 1, FEATHER.getCount(), 1, true))
@@ -306,14 +321,17 @@ public class Q00038_DragonFangs extends Quest
 				}
 				break;
 			}
-			case LIZARDMAN_LEADER:
-			case LIZARDMAN_SHAMAN:
+			case LIZARDMAN_LEADER, LIZARDMAN_SHAMAN:
 			{
 				final QuestState qs = getRandomPartyMemberState(killer, 6, 3, npc);
 				if ((qs != null) && giveItemRandomly(qs.getPlayer(), npc, TOTEM_TOOTH_2ND.getId(), 1, TOTEM_TOOTH_2ND.getCount(), 0.5, true))
 				{
 					qs.setCond(7);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

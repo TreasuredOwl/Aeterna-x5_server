@@ -172,7 +172,21 @@ public class VarkaSilenosSupport extends AbstractNpcAI
 			}
 			case UDAN:
 			{
-				htmltext = (AllianceLevel < 0) ? (AllianceLevel > -3) ? "31379-01.html" : "31379-04.html" : "31379-03.html";
+				if (AllianceLevel < 0)
+				{
+					if (AllianceLevel > -3)
+					{
+						htmltext = "31379-01.html";
+					}
+					else
+					{
+						htmltext = "31379-04.html";
+					}
+				}
+				else
+				{
+					htmltext = "31379-03.html";
+				}
 				break;
 			}
 			case DIYABU:
@@ -182,21 +196,33 @@ public class VarkaSilenosSupport extends AbstractNpcAI
 			}
 			case HAGOS:
 			{
-				htmltext = (AllianceLevel < 0) ? (AllianceLevel == -1) ? "31381-01.html" : "31381-02.html" : "31381-no.html";
+				if (AllianceLevel < 0)
+				{
+					if (AllianceLevel == -1)
+					{
+						htmltext = "31381-01.html";
+					}
+					else
+					{
+						htmltext = "31381-02.html";
+					}
+				}
+				else
+				{
+					htmltext = "31381-no.html";
+				}
 				break;
 			}
 			case SHIKON:
 			{
 				switch (AllianceLevel)
 				{
-					case -1:
-					case -2:
+					case -1, -2:
 					{
 						htmltext = "31382-01.html";
 						break;
 					}
-					case -3:
-					case -4:
+					case -3, -4:
 					{
 						htmltext = "31382-02.html";
 						break;
@@ -218,9 +244,7 @@ public class VarkaSilenosSupport extends AbstractNpcAI
 			{
 				switch (AllianceLevel)
 				{
-					case -1:
-					case -2:
-					case -3:
+					case -1, -2, -3:
 					{
 						htmltext = "31383-01.html";
 						break;
@@ -241,6 +265,10 @@ public class VarkaSilenosSupport extends AbstractNpcAI
 						break;
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

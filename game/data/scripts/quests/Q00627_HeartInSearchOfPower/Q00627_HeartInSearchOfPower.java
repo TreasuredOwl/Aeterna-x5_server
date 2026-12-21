@@ -104,11 +104,7 @@ public class Q00627_HeartInSearchOfPower extends Quest
 				qs.setCond(3);
 				break;
 			}
-			case "Adena":
-			case "Asofes":
-			case "Thons":
-			case "Enrias":
-			case "Mold_Hardener":
+			case "Adena", "Asofes", "Thons", "Enrias", "Mold_Hardener":
 			{
 				if (!hasQuestItems(player, GEM_OF_SAINTS))
 				{
@@ -143,6 +139,10 @@ public class Q00627_HeartInSearchOfPower extends Quest
 					{
 						rewardItems(player, MOLD_HARDENER, 3);
 						giveAdena(player, 17200, true);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -243,6 +243,10 @@ public class Q00627_HeartInSearchOfPower extends Quest
 								htmltext = "31518-08.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
@@ -260,10 +264,22 @@ public class Q00627_HeartInSearchOfPower extends Quest
 								htmltext = "31519-03.html";
 								break;
 							}
+							default:
+							{
+								break;
+							}
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

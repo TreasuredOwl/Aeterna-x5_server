@@ -54,6 +54,13 @@ import instances.AbstractInstance;
  */
 public class DarkCloudMansion extends AbstractInstance
 {
+	private static final String SECONDROOM = "SecondRoom";
+	private static final String STARTROOM = "StartRoom";
+	private static final String FIRSTROOM = "FirstRoom";
+	private static final String THIRDROOM = "ThirdRoom";
+	private static final String FORTHROOM = "ForthRoom";
+	private static final String FIFTHROOM = "FifthRoom";
+
 	// NPCs
 	private static int YIYEN = 32282;
 	private static int SOFaith = 32288; // Symbol of Faith
@@ -237,7 +244,7 @@ public class DarkCloudMansion extends AbstractInstance
 		public int counter = 0;
 		public int reset = 0;
 		public int founded = 0;
-		public int[] Order;
+		public int[] order;
 	}
 	
 	@Override
@@ -325,7 +332,7 @@ public class DarkCloudMansion extends AbstractInstance
 		{
 			thisNpc.npc.setRandomWalking(false);
 		}
-		world.setParameter("StartRoom", startRoom);
+		world.setParameter(STARTROOM, startRoom);
 	}
 	
 	protected void spawnHall(InstanceWorld world)
@@ -443,7 +450,7 @@ public class DarkCloudMansion extends AbstractInstance
 		}
 		firstRoom.npcList.add(thisNpc);
 		
-		world.setParameter("FirstRoom", firstRoom);
+		world.setParameter(FIRSTROOM, firstRoom);
 		world.setStatus(2);
 		world.openDoor(D2);
 	}
@@ -461,11 +468,11 @@ public class DarkCloudMansion extends AbstractInstance
 		DMCNpc thisNpc;
 		
 		// TODO: find a better way to initialize to [1,0,0,0,0,0,0]
-		secondRoom.Order = new int[7];
-		secondRoom.Order[0] = 1;
+		secondRoom.order = new int[7];
+		secondRoom.order[0] = 1;
 		for (int i = 1; i < 7; i++)
 		{
-			secondRoom.Order[i] = 0;
+			secondRoom.order[i] = 0;
 		}
 		
 		final int i = getRandom(MonolithOrder.length);
@@ -499,7 +506,7 @@ public class DarkCloudMansion extends AbstractInstance
 		thisNpc.order = MonolithOrder[i][5];
 		secondRoom.npcList.add(thisNpc);
 		
-		world.setParameter("SecondRoom", secondRoom);
+		world.setParameter(SECONDROOM, secondRoom);
 		world.setStatus(4);
 		world.openDoor(D3);
 	}
@@ -552,7 +559,7 @@ public class DarkCloudMansion extends AbstractInstance
 			thisNpc.npc.setRandomWalking(false);
 		}
 		thirdRoom.npcList.add(thisNpc);
-		world.setParameter("ThirdRoom", thirdRoom);
+		world.setParameter(THIRDROOM, thirdRoom);
 		world.setStatus(6);
 		world.openDoor(D4);
 	}
@@ -645,7 +652,7 @@ public class DarkCloudMansion extends AbstractInstance
 			}
 		}
 		
-		world.setParameter("ForthRoom", forthRoom);
+		world.setParameter(FORTHROOM, forthRoom);
 		world.setStatus(7);
 		world.openDoor(D5);
 	}
@@ -686,7 +693,7 @@ public class DarkCloudMansion extends AbstractInstance
 			idx++;
 		}
 		
-		world.setParameter("FifthRoom", fifthRoom);
+		world.setParameter(FIFTHROOM, fifthRoom);
 	}
 	
 	protected boolean checkKillProgress(Npc npc, DMCRoom room)
@@ -746,18 +753,18 @@ public class DarkCloudMansion extends AbstractInstance
 	{
 		world.setStatus(10);
 		addSpawn(SOTruth, 148911, 181940, -6117, 16383, false, 0, false, world.getInstanceId());
-		world.getParameters().remove("StartRoom");
+		world.getParameters().remove(STARTROOM);
 		world.getParameters().remove("Hall");
-		world.getParameters().remove("FirstRoom");
-		world.getParameters().remove("SecondRoom");
-		world.getParameters().remove("ThirdRoom");
-		world.getParameters().remove("ForthRoom");
-		world.getParameters().remove("FifthRoom");
+		world.getParameters().remove(FIRSTROOM);
+		world.getParameters().remove(SECONDROOM);
+		world.getParameters().remove(THIRDROOM);
+		world.getParameters().remove(FORTHROOM);
+		world.getParameters().remove(FIFTHROOM);
 	}
 	
 	protected void checkBelethSample(InstanceWorld world, Npc npc, Player player)
 	{
-		final DMCRoom fifthRoom = world.getParameters().getObject("FifthRoom", DMCRoom.class);
+		final DMCRoom fifthRoom = world.getParameters().getObject(FIFTHROOM, DMCRoom.class);
 		for (DMCNpc mob : fifthRoom.npcList)
 		{
 			if (mob.npc == npc)
@@ -792,7 +799,7 @@ public class DarkCloudMansion extends AbstractInstance
 	
 	protected void killedBelethSample(InstanceWorld world, Npc npc)
 	{
-		final DMCRoom fifthRoom = world.getParameters().getObject("FifthRoom", DMCRoom.class);
+		final DMCRoom fifthRoom = world.getParameters().getObject(FIFTHROOM, DMCRoom.class);
 		
 		if (fifthRoom == null)
 		{
@@ -840,7 +847,7 @@ public class DarkCloudMansion extends AbstractInstance
 	
 	protected boolean allStonesDone(InstanceWorld world)
 	{
-		final DMCRoom secondRoom = world.getParameters().getObject("SecondRoom", DMCRoom.class);
+		final DMCRoom secondRoom = world.getParameters().getObject(SECONDROOM, DMCRoom.class);
 		for (DMCNpc mob : secondRoom.npcList)
 		{
 			if (mob.isDead)
@@ -854,7 +861,7 @@ public class DarkCloudMansion extends AbstractInstance
 	
 	protected void removeMonoliths(InstanceWorld world)
 	{
-		final DMCRoom secondRoom = world.getParameters().getObject("SecondRoom", DMCRoom.class);
+		final DMCRoom secondRoom = world.getParameters().getObject(SECONDROOM, DMCRoom.class);
 		for (DMCNpc mob : secondRoom.npcList)
 		{
 			mob.npc.decayMe();
@@ -863,7 +870,7 @@ public class DarkCloudMansion extends AbstractInstance
 	
 	protected void chkShadowColumn(InstanceWorld world, Npc npc)
 	{
-		final DMCRoom forthRoom = world.getParameters().getObject("ForthRoom", DMCRoom.class);
+		final DMCRoom forthRoom = world.getParameters().getObject(FORTHROOM, DMCRoom.class);
 		for (DMCNpc mob : forthRoom.npcList)
 		{
 			if (mob.npc == npc)
@@ -898,7 +905,7 @@ public class DarkCloudMansion extends AbstractInstance
 			return "";
 		}
 		
-		final DMCRoom fifthRoom = world.getParameters().getObject("FifthRoom", DMCRoom.class);
+		final DMCRoom fifthRoom = world.getParameters().getObject(FIFTHROOM, DMCRoom.class);
 		if (fifthRoom != null)
 		{
 			if (event.equalsIgnoreCase("decayMe"))
@@ -942,37 +949,25 @@ public class DarkCloudMansion extends AbstractInstance
 		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
 		if (world != null)
 		{
-			if (world.getStatus() == 0)
+			if ((world.getStatus() == 0) && (checkKillProgress(npc, world.getParameters().getObject(STARTROOM, DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("StartRoom", DMCRoom.class)))
-				{
-					runHall(world);
-				}
+				runHall(world);
 			}
-			if (world.getStatus() == 1)
+			if ((world.getStatus() == 1) && (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class)))
-				{
-					runFirstRoom(world);
-				}
+				runFirstRoom(world);
 			}
-			if (world.getStatus() == 2)
+			if ((world.getStatus() == 2) && (checkKillProgress(npc, world.getParameters().getObject(FIRSTROOM, DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("FirstRoom", DMCRoom.class)))
-				{
-					runHall2(world);
-				}
+				runHall2(world);
 			}
-			if (world.getStatus() == 3)
+			if ((world.getStatus() == 3) && (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class)))
-				{
-					runSecondRoom(world);
-				}
+				runSecondRoom(world);
 			}
 			if (world.getStatus() == 4)
 			{
-				final DMCRoom secondRoom = world.getParameters().getObject("SecondRoom", DMCRoom.class);
+				final DMCRoom secondRoom = world.getParameters().getObject(SECONDROOM, DMCRoom.class);
 				for (DMCNpc mob : secondRoom.npcList)
 				{
 					if (mob.golem == npc)
@@ -981,30 +976,21 @@ public class DarkCloudMansion extends AbstractInstance
 					}
 				}
 			}
-			if (world.getStatus() == 5)
+			if ((world.getStatus() == 5) && (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("Hall", DMCRoom.class)))
-				{
-					runThirdRoom(world);
-				}
+				runThirdRoom(world);
 			}
-			if (world.getStatus() == 6)
+			if ((world.getStatus() == 6) && (checkKillProgress(npc, world.getParameters().getObject(THIRDROOM, DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("ThirdRoom", DMCRoom.class)))
-				{
-					runForthRoom(world);
-				}
+				runForthRoom(world);
 			}
 			if (world.getStatus() == 7)
 			{
 				chkShadowColumn(world, npc);
 			}
-			if (world.getStatus() == 8)
+			if ((world.getStatus() == 8) && (checkKillProgress(npc, world.getParameters().getObject("ThirdRoom2", DMCRoom.class))))
 			{
-				if (checkKillProgress(npc, world.getParameters().getObject("ThirdRoom2", DMCRoom.class)))
-				{
-					runFifthRoom(world);
-				}
+				runFifthRoom(world);
 			}
 			if (world.getStatus() == 9)
 			{
@@ -1021,7 +1007,7 @@ public class DarkCloudMansion extends AbstractInstance
 		{
 			if (world.getStatus() == 7)
 			{
-				final DMCRoom forthRoom = world.getParameters().getObject("ForthRoom", DMCRoom.class);
+				final DMCRoom forthRoom = world.getParameters().getObject(FORTHROOM, DMCRoom.class);
 				for (DMCNpc mob : forthRoom.npcList)
 				{
 					if (mob.npc == npc)
@@ -1053,12 +1039,12 @@ public class DarkCloudMansion extends AbstractInstance
 		{
 			if (world.getStatus() == 4)
 			{
-				final DMCRoom secondRoom = world.getParameters().getObject("SecondRoom", DMCRoom.class);
+				final DMCRoom secondRoom = world.getParameters().getObject(SECONDROOM, DMCRoom.class);
 				for (DMCNpc mob : secondRoom.npcList)
 				{
 					if (mob.npc == npc)
 					{
-						checkStone(npc, secondRoom.Order, mob, world);
+						checkStone(npc, secondRoom.order, mob, world);
 					}
 				}
 				

@@ -973,7 +973,7 @@
 		<!-- Level 7: Restores the target's HP with 121 Power. -->
 		<!-- Level 8: Restores the target's HP with 135 Power. -->
 		<!-- Level 9: Restores the target's HP with 151 Power. -->
-		<!-- Level 10: Restores the target's HP with 95 Power. -->
+		<!-- Level 10: Restores the target's HP with 176 Power. -->
 		<!-- Level 11: Restores the target's HP with 185 Power. -->
 		<!-- Level 12: Restores the target's HP with 195 Power. -->
 		<!-- Level 13: Restores the target's HP with 224 Power. -->
@@ -1356,7 +1356,7 @@
 		<!-- Level 228 (+28 Cost): Recovers HP with 780 Power and cures severe poison/bleeding. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 229 (+29 Cost): Recovers HP with 780 Power and cures severe poison/bleeding. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Recovers HP with 780 Power and cures severe poison/bleeding. Enchant Cost: Decreases MP consumption. -->
-		<table name="#amount">440 454 467 494 508 521 548 562 575 588 602 615 627 640 653 665 677 689 700 711 722 733 743 753 763 772 780</table>
+		<table name="#amount">440 454 467 494 508 521 549 562 575 589 602 615 628 640 653 665 677 689 700 711 722 733 743 753 763 772 780</table>
 		<table name="#dispelAbnormals">POISON,3;BLEEDING,3 POISON,3;BLEEDING,3 POISON,3;BLEEDING,3 POISON,3;BLEEDING,3 POISON,3;BLEEDING,3 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,7;BLEEDING,7 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9 POISON,9;BLEEDING,9</table>
 		<table name="#effectPoints">528 544 561 593 609 626 658 674 690 706 722 737 753 768 783 798 812 826 840 854 867 879 892 904 915 926 936</table>
 		<table name="#magicLevel">46 47 48 50 51 52 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74</table>
@@ -1551,7 +1551,7 @@
 		<table name="#mpConsume">27 28 30 31 33 35 36 38 39 41 43 44 46 48 49 51 52 53 55</table>
 		<table name="#mpInitialConsume">7 7 8 8 9 9 9 10 10 11 11 11 12 12 13 13 13 14 14</table>
 		<table name="#power">39 42 44 47 49 52 55 57 60 63 66 68 71 74 77 79 82 84 87</table>
-		<table name="#ench1power">87 88 89 89 89 90 90 91 91 92 92 93 93 94 94 95 95 96 96 97 97 98 98 99 99 100 100 101 102 102</table>
+		<table name="#ench1power">87 88 88 89 89 90 90 91 91 92 92 93 93 94 94 95 95 96 96 97 97 98 98 99 99 100 100 101 102 102</table>
 		<table name="#ench2ElementPower">21 21 22 22 23 23 24 24 25 25 26 26 27 27 28 28 28 29 29 30 30 31 31 32 32 33 33 34 34 35</table>
 		<table name="#ench2mpConsume">54 53 52 50 50 49 48 46 46 45 44 42 42 42 41 40 38 38 37 36 34 34 33 32 30 30 29 29 28 26</table>
 		<table name="#ench2mpInitialConsume">13 13 13 13 12 12 12 12 11 11 11 11 10 10 10 10 10 9 9 9 9 8 8 8 8 7 7 7 7 7</table>
@@ -1744,6 +1744,7 @@
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
 		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
+		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
 		<enchant1 name="abnormalTime" val="#ench1AbnormalTimes" />
 		<enchant1 name="magicLevel" val="#enchMagicLvl" />
@@ -1962,8 +1963,8 @@
 		<!-- Level 229 (+29 Cost): Diminishes undead monster's will to attack. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Diminishes undead monster's will to attack. Enchant Cost: Decreases MP consumption. -->
 		<table name="#magicLevel">44 48 52 56 58 60 62 64 66 68 70 72 74</table>
-		<table name="#mpConsume">47 52 56 62 64 66 70 71 74 76 78 80 82</table>
-		<table name="#mpInitialConsume">12 13 14 15 16 17 17 18 19 19 20 20 21</table>
+		<table name="#mpConsume">47 52 56 61 64 66 69 71 74 76 78 80 82</table>
+		<table name="#mpInitialConsume">12 13 14 15 16 17 18 18 19 19 20 20 21</table>
 		<table name="#ench1Power">41 42 44 45 46 48 49 50 52 53 54 56 57 58 60 61 62 64 65 66 68 69 70 72 73 74 76 77 78 80</table>
 		<table name="#ench2mpConsume">82 79 78 78 75 74 74 71 70 70 67 66 64 63 62 60 59 58 56 55 54 52 51 50 48 47 46 44 43 42</table>
 		<table name="#ench2mpInitialConsume">20 20 20 19 19 19 18 18 18 17 17 17 16 16 16 15 15 15 14 14 14 13 13 13 12 12 11 11 11 10</table>
@@ -2000,34 +2001,34 @@
 		<!-- Level 3: Increases Resistance to Hold/Sleep/Mental attaks by 40 for 20 minutes. -->
 		<!-- Level 4: Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes. -->
 		<!-- Level 101 (+1 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 102 (+2 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 102 (+2 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 21 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 103 (+3 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 22 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 104 (+4 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 22 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 105 (+5 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 105 (+5 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 23 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 106 (+6 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 24 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 107 (+7 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 24 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 108 (+8 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 108 (+8 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 25 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 109 (+9 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 26 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 110 (+10 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 26 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 111 (+11 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 111 (+11 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 27 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 112 (+12 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 28 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 113 (+13 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 28 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 114 (+14 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 114 (+14 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 29 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 115 (+15 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 30 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 116 (+16 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 30 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 117 (+17 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 117 (+17 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 31 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 118 (+18 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 32 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 119 (+19 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 32 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 120 (+20 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 120 (+20 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 33 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 121 (+21 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 34 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 122 (+22 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 34 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 123 (+23 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 123 (+23 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 35 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 124 (+24 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 36 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 125 (+25 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 36 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 126 (+26 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 126 (+26 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 37 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 127 (+27 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 38 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 128 (+28 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 38 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 129 (+29 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 129 (+29 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 39 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 130 (+30 Time): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 40 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 201 (+1 Cost): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 202 (+2 Cost): Increases Resistance to Hold/Sleep/Mental attaks by 50 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
@@ -2515,7 +2516,7 @@
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
 		<set name="magicLevel" val="25" />
-		<set name="mpConsume" val="23" />
+		<set name="mpConsume" val="18" />
 		<set name="mpInitialConsume" val="5" />
 		<set name="reuseDelay" val="2000" />
 		<enchant1 name="abnormalTime" val="#ench1AbnormalTimes" />
@@ -3859,7 +3860,7 @@
 		<table name="#breath">5 7</table>
 		<table name="#effectPoints">121 417</table>
 		<table name="#magicLevel">20 52</table>
-		<table name="#mpConsume">20 48</table>
+		<table name="#mpConsume">16 38</table>
 		<table name="#ench1AbnormalTimes">1240 1280 1320 1360 1400 1440 1480 1520 1560 1600 1640 1680 1720 1760 1800 1840 1880 1920 1960 2000 2040 2080 2120 2160 2200 2240 2280 2320 2360 2400</table>
 		<table name="#ench2mpConsume">37 36 36 35 34 34 33 32 32 31 31 30 29 29 28 27 27 26 25 25 24 24 23 22 22 21 20 20 19 19</table>
 		<table name="#ench2mpInitialConsume">9 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 7 6 6 6 6 6 6 5 5 5 5 5 5</table>
@@ -4045,7 +4046,9 @@
 		<set name="effectRange" val="1100" />
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
+		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="5000" />
 		<set name="trait" val="DERANGEMENT" />
 		<effects>
@@ -4127,6 +4130,7 @@
 		<table name="#ench2mpConsume">37 36 36 35 34 34 33 32 32 31 31 30 29 29 28 27 27 26 25 25 24 24 23 22 22 21 20 20 19 19</table>
 		<table name="#ench2mpInitialConsume">9 9 9 9 9 9 8 8 8 8 8 8 7 7 7 7 7 7 6 6 6 6 6 6 5 5 5 5 5 5</table>
 		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>
+		<table name="#magicLevel">25 44 52</table>
 		<set name="icon" val="icon.skill1077" />
 		<set name="operateType" val="A2" />
 		<set name="targetType" val="ONE" />
@@ -4139,6 +4143,7 @@
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
 		<set name="mpConsume" val="#mpConsume" />
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
 		<enchant1 name="abnormalTime" val="#ench1AbnormalTimes" />
@@ -4160,34 +4165,34 @@
 		<!-- Level 5: Decreases magic cancel damage by 48 for 20 minutes. -->
 		<!-- Level 6: Decreases magic cancel damage by 53 for 20 minutes. -->
 		<!-- Level 101 (+1 Time): Decreases magic cancel damage by 53 for 20 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 102 (+2 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 102 (+2 Time): Decreases magic cancel damage by 53 for 21 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 103 (+3 Time): Decreases magic cancel damage by 53 for 22 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 104 (+4 Time): Decreases magic cancel damage by 53 for 22 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 105 (+5 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 105 (+5 Time): Decreases magic cancel damage by 53 for 23 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 106 (+6 Time): Decreases magic cancel damage by 53 for 24 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 107 (+7 Time): Decreases magic cancel damage by 53 for 24 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 108 (+8 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 108 (+8 Time): Decreases magic cancel damage by 53 for 25 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 109 (+9 Time): Decreases magic cancel damage by 53 for 26 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 110 (+10 Time): Decreases magic cancel damage by 53 for 26 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 111 (+11 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 111 (+11 Time): Decreases magic cancel damage by 53 for 27 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 112 (+12 Time): Decreases magic cancel damage by 53 for 28 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 113 (+13 Time): Decreases magic cancel damage by 53 for 28 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 114 (+14 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 114 (+14 Time): Decreases magic cancel damage by 53 for 29 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 115 (+15 Time): Decreases magic cancel damage by 53 for 30 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 116 (+16 Time): Decreases magic cancel damage by 53 for 30 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 117 (+17 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 117 (+17 Time): Decreases magic cancel damage by 53 for 31 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 118 (+18 Time): Decreases magic cancel damage by 53 for 32 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 119 (+19 Time): Decreases magic cancel damage by 53 for 32 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 120 (+20 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 120 (+20 Time): Decreases magic cancel damage by 53 for 33 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 121 (+21 Time): Decreases magic cancel damage by 53 for 34 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 122 (+22 Time): Decreases magic cancel damage by 53 for 34 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 123 (+23 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 123 (+23 Time): Decreases magic cancel damage by 53 for 35 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 124 (+24 Time): Decreases magic cancel damage by 53 for 36 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 125 (+25 Time): Decreases magic cancel damage by 53 for 36 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 126 (+26 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 126 (+26 Time): Decreases magic cancel damage by 53 for 37 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 127 (+27 Time): Decreases magic cancel damage by 53 for 38 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 128 (+28 Time): Decreases magic cancel damage by 53 for 38 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 129 (+29 Time): Decreases magic cancel damage by 53 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 129 (+29 Time): Decreases magic cancel damage by 53 for 39 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 130 (+30 Time): Decreases magic cancel damage by 53 for 40 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 201 (+1 Cost): Decreases magic cancel damage by 53 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 202 (+2 Cost): Decreases magic cancel damage by 53 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
@@ -4220,6 +4225,7 @@
 		<!-- Level 229 (+29 Cost): Decreases magic cancel damage by 53 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Decreases magic cancel damage by 53 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<table name="#abnormalLevels">1 2 3 4 5 6</table>
+		<table name="#magicLevel">20 30 44 52 60 68</table>
 		<table name="#cancel">18 25 36 42 48 53</table>
 		<table name="#effectPoints">204 285 418 495 566 624</table>
 		<table name="#mpConsume">16 21 31 38 44 51</table>
@@ -4239,6 +4245,7 @@
 		<set name="effectRange" val="900" />
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
 		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
@@ -4465,6 +4472,7 @@
 		<!-- Level 229 (+29 Cost): Increases Casting Spd. by 30% for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Increases Casting Spd. by 30% for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<table name="#abnormalLevels">1 2 3</table>
+		<table name="#magicLevel">20 35 48</table>
 		<table name="#effectPoints">204 331 457</table>
 		<table name="#mAtkSpd">1.15 1.23 1.3</table>
 		<table name="#mpConsume">16 24 35</table>
@@ -4484,6 +4492,7 @@
 		<set name="effectRange" val="900" />
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
 		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
@@ -4562,6 +4571,7 @@
 		<!-- Level 229 (+29 Cost): Increases Atk. Spd. by 33% for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Increases Atk. Spd. by 33% for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<table name="#abnormalLevels">1 2</table>
+		<table name="#magicLevel">44 52</table>
 		<table name="#effectPoints">418 495</table>
 		<table name="#mpConsume">31 38</table>
 		<table name="#mpInitialConsume">8 10</table>
@@ -4581,6 +4591,7 @@
 		<set name="effectRange" val="900" />
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
 		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
@@ -4600,34 +4611,34 @@
 		<!-- Level 2: Increases Evasion by 3 for 20 minutes. -->
 		<!-- Level 3: Increases Evasion by 4 for 20 minutes. -->
 		<!-- Level 101 (+1 Time): Increases Evasion by 4 for 20 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 102 (+2 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 102 (+2 Time): Increases Evasion by 4 for 21 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 103 (+3 Time): Increases Evasion by 4 for 22 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 104 (+4 Time): Increases Evasion by 4 for 22 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 105 (+5 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 105 (+5 Time): Increases Evasion by 4 for 23 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 106 (+6 Time): Increases Evasion by 4 for 24 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 107 (+7 Time): Increases Evasion by 4 for 24 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 108 (+8 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 108 (+8 Time): Increases Evasion by 4 for 25 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 109 (+9 Time): Increases Evasion by 4 for 26 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 110 (+10 Time): Increases Evasion by 4 for 26 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 111 (+11 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 111 (+11 Time): Increases Evasion by 4 for 27 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 112 (+12 Time): Increases Evasion by 4 for 28 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 113 (+13 Time): Increases Evasion by 4 for 28 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 114 (+14 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 114 (+14 Time): Increases Evasion by 4 for 29 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 115 (+15 Time): Increases Evasion by 4 for 30 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 116 (+16 Time): Increases Evasion by 4 for 30 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 117 (+17 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 117 (+17 Time): Increases Evasion by 4 for 31 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 118 (+18 Time): Increases Evasion by 4 for 32 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 119 (+19 Time): Increases Evasion by 4 for 32 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 120 (+20 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 120 (+20 Time): Increases Evasion by 4 for 33 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 121 (+21 Time): Increases Evasion by 4 for 34 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 122 (+22 Time): Increases Evasion by 4 for 34 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 123 (+23 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 123 (+23 Time): Increases Evasion by 4 for 35 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 124 (+24 Time): Increases Evasion by 4 for 36 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 125 (+25 Time): Increases Evasion by 4 for 36 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 126 (+26 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 126 (+26 Time): Increases Evasion by 4 for 37 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 127 (+27 Time): Increases Evasion by 4 for 38 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 128 (+28 Time): Increases Evasion by 4 for 38 minutes 40 seconds. Enchant Time: Increases duration. -->
-		<!-- Level 129 (+29 Time): Increases Evasion by 4 for 20 minutes 20 seconds. Enchant Time: Increases duration. -->
+		<!-- Level 129 (+29 Time): Increases Evasion by 4 for 39 minutes 20 seconds. Enchant Time: Increases duration. -->
 		<!-- Level 130 (+30 Time): Increases Evasion by 4 for 40 minutes. Enchant Time: Increases duration. -->
 		<!-- Level 201 (+1 Cost): Increases Evasion by 4 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 202 (+2 Cost): Increases Evasion by 4 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
@@ -4660,6 +4671,7 @@
 		<!-- Level 229 (+29 Cost): Increases Evasion by 4 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<!-- Level 230 (+30 Cost): Increases Evasion by 4 for 20 minutes. Enchant Cost: Decreases MP consumption. -->
 		<table name="#abnormalLevels">1 2 3</table>
+		<table name="#magicLevel">25 44 52</table>
 		<table name="#effectPoints">243 418 495</table>
 		<table name="#mpConsume">18 31 38</table>
 		<table name="#mpInitialConsume">5 8 10</table>
@@ -4679,6 +4691,7 @@
 		<set name="effectRange" val="900" />
 		<set name="hitTime" val="4000" />
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
 		<set name="mpConsume" val="#mpConsume" />
 		<set name="mpInitialConsume" val="#mpInitialConsume" />
 		<set name="reuseDelay" val="2000" />
@@ -4702,8 +4715,8 @@
 		<!-- Level 6: Inflicts non-attribute damage on the enemy with with 44 Power added to M. Atk. and re-absorbs 80% of the damage as HP. -->
 		<table name="#effectPoints">-121 -162 -204 -243 -285 -331</table>
 		<table name="#magicLevel">7 14 20 25 30 35</table>
-		<table name="#mpConsume">22 32 40 46 54 63</table>
-		<table name="#mpInitialConsume">5 8 10 12 14 16</table>
+		<table name="#mpConsume">21 32 40 46 54 63</table>
+		<table name="#mpInitialConsume">6 8 10 12 14 16</table>
 		<table name="#power">15 21 26 32 38 44</table>
 		<set name="icon" val="icon.skill1090" />
 		<set name="operateType" val="A1" />
@@ -4791,7 +4804,7 @@
 		<table name="#mpConsume">12 16 18 21 24 28 31 35 38 41 43 44 46 48 49 51 52 53 55</table>
 		<table name="#mpInitialConsume">3 4 5 6 6 7 8 9 10 11 11 11 12 12 13 13 13 14 14</table>
 		<table name="#ench1ActivateRates">41 42 44 45 46 48 49 50 52 53 54 56 57 58 60 61 62 64 65 66 68 69 70 72 73 74 76 77 78 80</table>
-		<table name="#ench1EffectPoints">-659 -662 -666 -669 -673 -676 -679 -681 -684 -687 -689 -692 -694 -696 -698 -700 -702 -704 -706 -707 -709 -710 -711 -713 -714 -715 -1 -1 -1 -1</table>
+		<table name="#ench1EffectPoints">-659 -662 -666 -669 -673 -676 -679 -681 -684 -687 -689 -692 -694 -696 -698 -700 -702 -704 -706 -707 -709 -710 -711 -713 -714 -715 -716 -717 -718 -719</table>
 		<table name="#ench2mpConsume">54 53 52 50 50 49 48 46 46 46 45 44 42 42 41 40 38 38 37 37 36 34 34 33 32 30 30 29 28 28</table>
 		<table name="#ench2mpInitialConsume">13 13 13 13 12 12 12 12 12 11 11 11 11 10 10 10 10 9 9 9 9 9 8 8 8 8 7 7 7 7</table>
 		<table name="#enchMagicLvl">76 76 76 77 77 77 78 78 78 79 79 79 80 80 80 81 81 81 82 82 82 83 83 83 84 84 84 85 85 85</table>

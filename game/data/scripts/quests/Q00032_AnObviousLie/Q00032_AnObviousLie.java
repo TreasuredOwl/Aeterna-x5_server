@@ -151,9 +151,7 @@ public class Q00032_AnObviousLie extends Quest
 				}
 				break;
 			}
-			case "cat":
-			case "raccoon":
-			case "rabbit":
+			case "cat", "raccoon", "rabbit":
 			{
 				if (qs.isCond(8) && takeAllItems(player, THREAD, SUEDE))
 				{
@@ -165,6 +163,10 @@ public class Q00032_AnObviousLie extends Quest
 				{
 					htmltext = "30094-17.html";
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -253,6 +255,10 @@ public class Q00032_AnObviousLie extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -268,9 +274,7 @@ public class Q00032_AnObviousLie extends Quest
 						}
 						break;
 					}
-					case 3:
-					case 4:
-					case 5:
+					case 3, 4, 5:
 					{
 						htmltext = "31706-03.html";
 						break;
@@ -285,7 +289,15 @@ public class Q00032_AnObviousLie extends Quest
 						htmltext = "31706-06.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

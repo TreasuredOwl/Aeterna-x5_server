@@ -33,6 +33,8 @@ import com.l2journey.gameserver.model.quest.State;
  */
 public class Q00254_LegendaryTales extends Quest
 {
+	private static final String RAIDS = "raids";
+
 	// NPC
 	private static final int GILMORE = 30754;
 	
@@ -115,13 +117,7 @@ public class Q00254_LegendaryTales extends Quest
 		
 		switch (event)
 		{
-			case "30754-02.html":
-			case "30754-03.html":
-			case "30754-04.htm":
-			case "30754-08.html":
-			case "30754-15.html":
-			case "30754-20.html":
-			case "30754-21.html":
+			case "30754-02.html", "30754-03.html", "30754-04.htm", "30754-08.html", "30754-15.html", "30754-20.html", "30754-21.html":
 			{
 				htmltext = event;
 				break;
@@ -167,17 +163,7 @@ public class Q00254_LegendaryTales extends Quest
 				htmltext = checkMask(qs, Bosses.MUSCLE_BOMBER) ? "30754-28.html" : "30754-18.html";
 				break;
 			}
-			case "13467": // Vesper Thrower
-			case "13466": // Vesper Singer
-			case "13465": // Vesper Caster
-			case "13464": // Vesper Retributer
-			case "13463": // Vesper Avenger
-			case "13457": // Vesper Cutter
-			case "13458": // Vesper Slasher
-			case "13459": // Vesper Buster
-			case "13460": // Vesper Sharper
-			case "13461": // Vesper Fighter
-			case "13462": // Vesper Stormer
+			case "13467", "13466", "13465", "13464", "13463", "13457", "13458", "13459", "13460", "13461", "13462": // Vesper Thrower; Vesper Singer; Vesper Caster; Vesper Retributer; Vesper Avenger; Vesper Cutter; Vesper Slasher; Vesper Buster; Vesper Sharper; Vesper Fighter; Vesper Stormer
 			{
 				if (qs.isCond(2) && (getQuestItemsCount(player, LARGE_DRAGON_SKULL) >= 7))
 				{
@@ -185,6 +171,10 @@ public class Q00254_LegendaryTales extends Quest
 					rewardItems(player, Integer.parseInt(event), 1);
 					qs.exitQuest(false, true);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -221,6 +211,10 @@ public class Q00254_LegendaryTales extends Quest
 				htmltext = "30754-29.html";
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -247,11 +241,11 @@ public class Q00254_LegendaryTales extends Quest
 		final QuestState qs = player.getQuestState(Q00254_LegendaryTales.class.getSimpleName());
 		if ((qs != null) && qs.isCond(1))
 		{
-			final int raids = qs.getInt("raids");
+			final int raids = qs.getInt(RAIDS);
 			final Bosses boss = Bosses.valueOf(npc.getId());
 			if (!checkMask(qs, boss))
 			{
-				qs.set("raids", raids | boss.getMask());
+				qs.set(RAIDS, raids | boss.getMask());
 				giveItems(player, LARGE_DRAGON_SKULL, 1);
 				if (getQuestItemsCount(player, LARGE_DRAGON_SKULL) < 7)
 				{
@@ -268,6 +262,6 @@ public class Q00254_LegendaryTales extends Quest
 	private static boolean checkMask(QuestState qs, Bosses boss)
 	{
 		final int pos = boss.getMask();
-		return (qs.getInt("raids") & pos) == pos;
+		return (qs.getInt(RAIDS) & pos) == pos;
 	}
 }

@@ -50,6 +50,11 @@ import instances.AbstractInstance;
  */
 public class CavernOfThePirateCaptain extends AbstractInstance
 {
+	private static final String PLAYERSINSIDE = "playersInside";
+	private static final String BLUEFOUNDED = "blueFounded";
+	private static final String ZAKENROOM = "zakenRoom";
+	private static final String ZAKEN = "zaken";
+
 	// NPCs
 	private static final int PATHFINDER = 32713; // Pathfinder Worker
 	private static final int ZAKEN_60 = 29176; // Zaken
@@ -195,7 +200,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 					managePlayerEnter(member, world);
 				}
 			}
-			world.setParameter("playersInside", playersInside);
+			world.setParameter(PLAYERSINSIDE, playersInside);
 			manageNpcSpawn(world);
 		}
 		else
@@ -235,7 +240,24 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 			return false;
 		}
 		
-		if ((members.size() < (is83 ? PLAYERS_83_MIN : isNight ? PLAYERS_60_NIGHT_MIN : PLAYERS_60_MIN)) || (members.size() > (is83 ? PLAYERS_83_MAX : isNight ? PLAYERS_60_NIGHT_MAX : PLAYERS_60_MAX)))
+		final int minPlayers;
+		final int maxPlayers;
+		if (is83)
+		{
+			minPlayers = PLAYERS_83_MIN;
+			maxPlayers = PLAYERS_83_MAX;
+		}
+		else if (isNight)
+		{
+			minPlayers = PLAYERS_60_NIGHT_MIN;
+			maxPlayers = PLAYERS_60_NIGHT_MAX;
+		}
+		else
+		{
+			minPlayers = PLAYERS_60_MIN;
+			maxPlayers = PLAYERS_60_MAX;
+		}
+		if ((members.size() < minPlayers) || (members.size() > maxPlayers))
 		{
 			broadcastSystemMessage(player, null, SystemMessageId.YOU_CANNOT_ENTER_DUE_TO_THE_PARTY_HAVING_EXCEEDED_THE_LIMIT, false);
 			return false;
@@ -255,7 +277,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(groupMembers.getObjectId(), (is83 ? TEMPLATE_ID_83 : isNight ? TEMPLATE_ID_60_NIGHT : TEMPLATE_ID_60));
+			final Long reentertime = InstanceManager.getInstance().getInstanceTime(groupMembers.getObjectId(), templateId);
 			if (System.currentTimeMillis() < reentertime)
 			{
 				broadcastSystemMessage(player, groupMembers, SystemMessageId.C1_MAY_NOT_RE_ENTER_YET, true);
@@ -325,7 +347,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 						{
 							npc.setRHandId(FIRE);
 							startQuestTimer("BURN_BLUE2", 3000, npc, player);
-							if (world.getParameters().getInt("blueFounded", 0) == 4)
+							if (world.getParameters().getInt(BLUEFOUNDED, 0) == 4)
 							{
 								startQuestTimer("SHOW_ZAKEN", 5000, npc, player);
 							}
@@ -369,11 +391,15 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 						{
 							manageScreenMsg(world, NpcStringId.WHO_DARES_AWAKEN_THE_MIGHTY_ZAKEN);
 						}
-						world.getParameters().getObject("zaken", Npc.class).setInvisible(false);
-						world.getParameters().getObject("zaken", Npc.class).setParalyzed(false);
-						spawnNpc(world.getParameters().getBoolean("is83", false) ? DOLL_BLADER_83 : DOLL_BLADER_60, world.getParameters().getInt("zakenRoom", 0), player, world);
-						spawnNpc(world.getParameters().getBoolean("is83", false) ? PIRATES_ZOMBIE_83 : PIRATES_ZOMBIE_60, world.getParameters().getInt("zakenRoom", 0), player, world);
-						spawnNpc(world.getParameters().getBoolean("is83", false) ? PIRATES_ZOMBIE_CAPTAIN_83 : PIRATES_ZOMBIE_CAPTAIN_60, world.getParameters().getInt("zakenRoom", 0), player, world);
+						world.getParameters().getObject(ZAKEN, Npc.class).setInvisible(false);
+						world.getParameters().getObject(ZAKEN, Npc.class).setParalyzed(false);
+						spawnNpc(world.getParameters().getBoolean("is83", false) ? DOLL_BLADER_83 : DOLL_BLADER_60, world.getParameters().getInt(ZAKENROOM, 0), player, world);
+						spawnNpc(world.getParameters().getBoolean("is83", false) ? PIRATES_ZOMBIE_83 : PIRATES_ZOMBIE_60, world.getParameters().getInt(ZAKENROOM, 0), player, world);
+						spawnNpc(world.getParameters().getBoolean("is83", false) ? PIRATES_ZOMBIE_CAPTAIN_83 : PIRATES_ZOMBIE_CAPTAIN_60, world.getParameters().getInt(ZAKENROOM, 0), player, world);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -390,7 +416,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 		{
 			if (npc.getId() == ZAKEN_83)
 			{
-				for (Player playersInside : world.getParameters().getList("playersInside", Player.class))
+				for (Player playersInside : world.getParameters().getList(PLAYERSINSIDE, Player.class))
 				{
 					if ((playersInside != null) && ((playersInside.getInstanceId() == world.getInstanceId()) && playersInside.isInsideRadius3D(npc, 1500)))
 					{
@@ -409,12 +435,9 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 								giveItems(playersInside, VORPAL_EARRING, 1);
 							}
 						}
-						else if (time <= 900000) // 15 minutes
+						else if ((time <= 900000) && (getRandom(100) < 25)) // 15 minutes
 						{
-							if (getRandom(100) < 25)
-							{
-								giveItems(playersInside, VORPAL_RING, 1);
-							}
+							giveItems(playersInside, VORPAL_RING, 1);
 						}
 					}
 				}
@@ -434,9 +457,9 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 			{
 				if (isBlue)
 				{
-					int blueFounded = world.getParameters().getInt("blueFounded", 0);
+					int blueFounded = world.getParameters().getInt(BLUEFOUNDED, 0);
 					blueFounded++;
-					world.setParameter("blueFounded", blueFounded);
+					world.setParameter(BLUEFOUNDED, blueFounded);
 					startQuestTimer("BURN_BLUE", 500, npc, player);
 				}
 				else
@@ -477,7 +500,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 	
 	private void manageScreenMsg(InstanceWorld world, NpcStringId stringId)
 	{
-		for (Player players : world.getParameters().getList("playersInside", Player.class))
+		for (Player players : world.getParameters().getList(PLAYERSINSIDE, Player.class))
 		{
 			if ((players != null) && (players.getInstanceId() == world.getInstanceId()))
 			{
@@ -500,7 +523,7 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 	private void manageNpcSpawn(InstanceWorld world)
 	{
 		final List<Npc> candles = new ArrayList<>();
-		world.setParameter("zakenRoom", getRandom(1, 15));
+		world.setParameter(ZAKENROOM, getRandom(1, 15));
 		for (int i = 0; i < 36; i++)
 		{
 			final Npc candle = addSpawn(CANDLE, CANDLE_LOC[i], false, 0, false, world.getInstanceId());
@@ -510,12 +533,25 @@ public class CavernOfThePirateCaptain extends AbstractInstance
 		
 		for (int i = 3; i < 7; i++)
 		{
-			candles.get(ROOM_DATA[world.getParameters().getInt("zakenRoom", 0) - 1][i] - 1).getVariables().set("isBlue", 1);
+			candles.get(ROOM_DATA[world.getParameters().getInt(ZAKENROOM, 0) - 1][i] - 1).getVariables().set("isBlue", 1);
 		}
-		final Npc zaken = spawnNpc(world.getParameters().getBoolean("is83", false) ? ZAKEN_83 : world.getParameters().getBoolean("isNight", false) ? ZAKEN_60_NIGHT : ZAKEN_60, world.getParameters().getInt("zakenRoom", 0), null, world);
+		final int zakenId;
+		if (world.getParameters().getBoolean("is83", false))
+		{
+			zakenId = ZAKEN_83;
+		}
+		else if (world.getParameters().getBoolean("isNight", false))
+		{
+			zakenId = ZAKEN_60_NIGHT;
+		}
+		else
+		{
+			zakenId = ZAKEN_60;
+		}
+		final Npc zaken = spawnNpc(zakenId, world.getParameters().getInt(ZAKENROOM, 0), null, world);
 		zaken.setInvisible(true);
 		zaken.setParalyzed(true);
-		world.setParameter("zaken", zaken);
+		world.setParameter(ZAKEN, zaken);
 	}
 	
 	public static void main(String[] args)

@@ -84,8 +84,7 @@ public class Q00629_CleanUpTheSwampOfScreams extends Quest
 				}
 				break;
 			}
-			case "31553-04.html":
-			case "31553-06.html":
+			case "31553-04.html", "31553-06.html":
 			{
 				if (qs.isStarted())
 				{
@@ -114,6 +113,10 @@ public class Q00629_CleanUpTheSwampOfScreams extends Quest
 					qs.exitQuest(true, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

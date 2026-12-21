@@ -172,7 +172,21 @@ public class KetraOrcSupport extends AbstractNpcAI
 			}
 			case ASEFA:
 			{
-				htmltext = (AllianceLevel > 0) ? (AllianceLevel < 3) ? "31372-01.html" : "31372-04.html" : "31372-03.html";
+				if (AllianceLevel > 0)
+				{
+					if (AllianceLevel < 3)
+					{
+						htmltext = "31372-01.html";
+					}
+					else
+					{
+						htmltext = "31372-04.html";
+					}
+				}
+				else
+				{
+					htmltext = "31372-03.html";
+				}
 				break;
 			}
 			case ATAN:
@@ -182,21 +196,33 @@ public class KetraOrcSupport extends AbstractNpcAI
 			}
 			case JAFF:
 			{
-				htmltext = (AllianceLevel > 0) ? (AllianceLevel == 1) ? "31374-01.html" : "31374-02.html" : "31374-no.html";
+				if (AllianceLevel > 0)
+				{
+					if (AllianceLevel == 1)
+					{
+						htmltext = "31374-01.html";
+					}
+					else
+					{
+						htmltext = "31374-02.html";
+					}
+				}
+				else
+				{
+					htmltext = "31374-no.html";
+				}
 				break;
 			}
 			case JUMARA:
 			{
 				switch (AllianceLevel)
 				{
-					case 1:
-					case 2:
+					case 1, 2:
 					{
 						htmltext = "31375-01.html";
 						break;
 					}
-					case 3:
-					case 4:
+					case 3, 4:
 					{
 						htmltext = "31375-02.html";
 						break;
@@ -218,9 +244,7 @@ public class KetraOrcSupport extends AbstractNpcAI
 			{
 				switch (AllianceLevel)
 				{
-					case 1:
-					case 2:
-					case 3:
+					case 1, 2, 3:
 					{
 						htmltext = "31376-01.html";
 						break;
@@ -241,6 +265,10 @@ public class KetraOrcSupport extends AbstractNpcAI
 						break;
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

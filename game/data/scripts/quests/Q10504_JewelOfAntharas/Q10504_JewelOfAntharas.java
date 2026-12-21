@@ -91,8 +91,7 @@ public class Q10504_JewelOfAntharas extends Quest
 		{
 			switch (event)
 			{
-				case "30755-05.htm":
-				case "30755-06.htm":
+				case "30755-05.htm", "30755-06.htm":
 				{
 					htmltext = event;
 					break;
@@ -102,6 +101,10 @@ public class Q10504_JewelOfAntharas extends Quest
 					qs.startQuest();
 					giveItems(player, CLEAR_CRYSTAL, 1);
 					htmltext = event;
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -163,12 +166,20 @@ public class Q10504_JewelOfAntharas extends Quest
 						htmltext = "30755-10.html";
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
 			case State.COMPLETED:
 			{
 				htmltext = "30755-03.html";
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

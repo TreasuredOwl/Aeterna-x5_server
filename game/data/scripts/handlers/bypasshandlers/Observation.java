@@ -126,7 +126,7 @@ public class Observation implements IBypassHandler
 		}
 		catch (NumberFormatException nfe)
 		{
-			LOGGER.log(Level.WARNING, "Exception in " + getClass().getSimpleName(), nfe);
+			LOGGER.log(Level.WARNING, nfe, () -> "Exception in " + getClass().getSimpleName());
 			return false;
 		}
 		
@@ -161,6 +161,10 @@ public class Observation implements IBypassHandler
 			{
 				doObserve(player, target.asNpc(), loc, cost);
 				return true;
+			}
+			default:
+			{
+				break;
 			}
 		}
 		return false;

@@ -54,6 +54,7 @@ import com.l2journey.gameserver.network.serverpackets.NpcSay;
 import com.l2journey.gameserver.network.serverpackets.PlaySound;
 
 import ai.AbstractNpcAI;
+import ai.bosses.BossMinionRespawn;
 
 /**
  * Orfen's AI
@@ -61,6 +62,10 @@ import ai.AbstractNpcAI;
  */
 public class Orfen extends AbstractNpcAI
 {
+	private static final String CHECK_MINION_LOC = "check_minion_loc";
+	private static final String CHECK_ORFEN_POS = "check_orfen_pos";
+	private static final String ORFEN_UNLOCK = "orfen_unlock";
+
 	private static final Location[] POS =
 	{
 		new Location(43728, 17220, -4342),
@@ -78,13 +83,13 @@ public class Orfen extends AbstractNpcAI
 	};
 	
 	private static final int ORFEN = 29014;
-	// private static final int RAIKEL = 29015;
 	private static final int RAIKEL_LEOS = 29016;
-	// private static final int RIBA = 29017;
 	private static final int RIBA_IREN = 29018;
 	
 	private static boolean _hasTeleported;
 	private static final Collection<Attackable> MINIONS = ConcurrentHashMap.newKeySet();
+	// Pending minion respawns, scheduled independently of the dead NPC's QuestTimer lifecycle.
+	final BossMinionRespawn _minionRespawn = new BossMinionRespawn();
 	private static BossZone ZONE;
 	
 	private static final byte ALIVE = 0;
@@ -110,7 +115,7 @@ public class Orfen extends AbstractNpcAI
 			// the unlock time has not yet expired.
 			if (temp > 0)
 			{
-				startQuestTimer("orfen_unlock", temp, null, null);
+				startQuestTimer(ORFEN_UNLOCK, temp, null, null);
 			}
 			else
 			{
@@ -161,7 +166,7 @@ public class Orfen extends AbstractNpcAI
 	{
 		GrandBossManager.getInstance().addBoss(npc);
 		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-		startQuestTimer("check_orfen_pos", 10000, npc, null, true);
+		startQuestTimer(CHECK_ORFEN_POS, 10000, npc, null, true);
 		// Spawn minions
 		final int x = npc.getX();
 		final int y = npc.getY();
@@ -178,13 +183,13 @@ public class Orfen extends AbstractNpcAI
 		mob = addSpawn(RAIKEL_LEOS, x - 100, y - 100, npc.getZ(), 0, false, 0).asAttackable();
 		mob.setIsRaidMinion(true);
 		MINIONS.add(mob);
-		startQuestTimer("check_minion_loc", 10000, npc, null, true);
+		startQuestTimer(CHECK_MINION_LOC, 10000, npc, null, true);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equalsIgnoreCase("orfen_unlock"))
+		if (event.equalsIgnoreCase(ORFEN_UNLOCK))
 		{
 			final int i = getRandom(10);
 			Location loc;
@@ -204,7 +209,7 @@ public class Orfen extends AbstractNpcAI
 			GrandBossManager.getInstance().setStatus(ORFEN, ALIVE);
 			spawnBoss(orfen);
 		}
-		else if (event.equalsIgnoreCase("check_orfen_pos"))
+		else if (event.equalsIgnoreCase(CHECK_ORFEN_POS))
 		{
 			if ((_hasTeleported && (npc.getCurrentHp() > (npc.getMaxHp() * 0.95))) || (!ZONE.isInsideZone(npc) && !_hasTeleported))
 			{
@@ -216,7 +221,7 @@ public class Orfen extends AbstractNpcAI
 				setSpawnPoint(npc, 0);
 			}
 		}
-		else if (event.equalsIgnoreCase("check_minion_loc"))
+		else if (event.equalsIgnoreCase(CHECK_MINION_LOC))
 		{
 			for (Attackable mob : MINIONS)
 			{
@@ -239,18 +244,17 @@ public class Orfen extends AbstractNpcAI
 			}
 			MINIONS.clear();
 		}
-		else if (event.equalsIgnoreCase("spawn_minion"))
-		{
-			final Attackable mob = addSpawn(RAIKEL_LEOS, npc.getX(), npc.getY(), npc.getZ(), 0, false, 0).asAttackable();
-			mob.setIsRaidMinion(true);
-			MINIONS.add(mob);
-		}
 		return super.onEvent(event, npc, player);
 	}
 	
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
+		if (npc.isDead())
+		{
+			return;
+		}
+		
 		if (npc.getId() == ORFEN)
 		{
 			final Creature originalCaster = isSummon ? caster.getSummon() : caster;
@@ -300,6 +304,11 @@ public class Orfen extends AbstractNpcAI
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
+		if (npc.isDead())
+		{
+			return;
+		}
+		
 		final int npcId = npc.getId();
 		if (npcId == ORFEN)
 		{
@@ -333,28 +342,48 @@ public class Orfen extends AbstractNpcAI
 			npc.broadcastPacket(new PlaySound(1, "BS02_D", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
 			GrandBossManager.getInstance().setStatus(ORFEN, DEAD);
 			
-			final long baseIntervalMillis = Config.ORFEN_SPAWN_INTERVAL * 3600000;
-			final long randomRangeMillis = Config.ORFEN_SPAWN_RANDOM * 3600000;
+			final long baseIntervalMillis = Config.ORFEN_SPAWN_INTERVAL * 3600000L;
+			final long randomRangeMillis = Config.ORFEN_SPAWN_RANDOM * 3600000L;
 			final long respawnTime = baseIntervalMillis + getRandom(-randomRangeMillis, randomRangeMillis);
 			
 			// Next respawn time.
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
 			LOGGER.info("Orfen will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer("orfen_unlock", respawnTime, null, null);
+			startQuestTimer(ORFEN_UNLOCK, respawnTime, null, null);
 			// also save the respawn time so that the info is maintained past reboots
 			final StatSet info = GrandBossManager.getInstance().getStatSet(ORFEN);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(ORFEN, info);
-			cancelQuestTimer("check_minion_loc", npc, null);
-			cancelQuestTimer("check_orfen_pos", npc, null);
+			cancelQuestTimer(CHECK_MINION_LOC, npc, null);
+			cancelQuestTimer(CHECK_ORFEN_POS, npc, null);
 			startQuestTimer("despawn_minions", 20000, null, null);
-			cancelQuestTimers("spawn_minion");
+			_minionRespawn.runExclusive(_minionRespawn::cancelPending);
 		}
 		else if ((GrandBossManager.getInstance().getStatus(ORFEN) == ALIVE) && (npc.getId() == RAIKEL_LEOS))
 		{
 			MINIONS.remove(npc);
-			startQuestTimer("spawn_minion", 360000, npc, null);
+			// Capture location now: the npc decays and would cancel a QuestTimer on the corpse.
+			final int x = npc.getX();
+			final int y = npc.getY();
+			final int z = npc.getZ();
+			_minionRespawn.schedule(360000L, () -> spawnMinion(x, y, z));
+		}
+	}
+
+	/**
+	 * Spawns a Raikel Leos replacing one that was previously killed, as long as Orfen is still alive.
+	 * @param x spawn x
+	 * @param y spawn y
+	 * @param z spawn z
+	 */
+	void spawnMinion(int x, int y, int z)
+	{
+		final Attackable mob = _minionRespawn.spawnIfBossAlive(() -> GrandBossManager.getInstance().getStatus(ORFEN) == ALIVE, () -> addSpawn(RAIKEL_LEOS, x, y, z, 0, false, 0).asAttackable(), Attackable::deleteMe);
+		if (mob != null)
+		{
+			mob.setIsRaidMinion(true);
+			MINIONS.add(mob);
 		}
 	}
 	

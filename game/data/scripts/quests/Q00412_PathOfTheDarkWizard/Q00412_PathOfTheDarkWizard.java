@@ -148,8 +148,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 				}
 				break;
 			}
-			case "30421-08.html":
-			case "30415-02.html":
+			case "30421-08.html", "30415-02.html":
 			{
 				htmltext = event;
 				break;
@@ -164,6 +163,10 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 			{
 				giveItems(player, CANDLE, 1);
 				htmltext = event;
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -194,9 +197,7 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 					}
 					break;
 				}
-				case MISERY_SKELETON:
-				case SKELETON_HUNTER:
-				case SKELETON_HUNTER_ARCHER:
+				case MISERY_SKELETON, SKELETON_HUNTER, SKELETON_HUNTER_ARCHER:
 				{
 					if (hasQuestItems(killer, CANDLE) && (getQuestItemsCount(killer, KNEE_BONE) < 2) && (getRandom(2) == 0))
 					{
@@ -226,6 +227,10 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -368,6 +373,10 @@ public class Q00412_PathOfTheDarkWizard extends Quest
 							htmltext = "30419-03.html";
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

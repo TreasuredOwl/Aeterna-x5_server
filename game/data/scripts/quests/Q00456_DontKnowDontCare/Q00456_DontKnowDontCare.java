@@ -220,7 +220,15 @@ public class Q00456_DontKnowDontCare extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -235,9 +243,7 @@ public class Q00456_DontKnowDontCare extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "32864-04.htm":
-			case "32864-05.htm":
-			case "32864-06.htm":
+			case "32864-04.htm", "32864-05.htm", "32864-06.htm":
 			{
 				if ((qs != null) && qs.isCreated())
 				{
@@ -258,6 +264,10 @@ public class Q00456_DontKnowDontCare extends Quest
 			{
 				allowedPlayerMap.remove(npc.getObjectId());
 				npc.deleteMe();
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -290,7 +300,7 @@ public class Q00456_DontKnowDontCare extends Quest
 			final Player attacker = aggro.getAttacker().asPlayer();
 			if (attacker.isInParty() //
 				&& attacker.getParty().isInCommandChannel() //
-				&& attacker.getParty().getCommandChannel().equals(cc) // only players from the same cc are allowed
+				&& attacker.getParty().getCommandChannel().hasSameLeader(cc) // only players from the same cc are allowed
 				&& LocationUtil.checkIfInRange(Config.ALT_PARTY_RANGE, npc, attacker, true))
 			{
 				allowedPlayers.add(attacker.getObjectId());

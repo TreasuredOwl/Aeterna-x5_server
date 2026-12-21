@@ -48,6 +48,11 @@ import quests.Q00066_CertifiedArbalester.Q00066_CertifiedArbalester;
  */
 public class KamaelChange2 extends AbstractNpcAI
 {
+	private static final String HTML_N_32145_02 = "32145-02.htm";
+	private static final String HTML_N_32145_03 = "32145-03.htm";
+	private static final String HTML_N_32145_10 = "32145-10.htm";
+	private static final String HTML_N_32145_04 = "32145-04.htm";
+
 	// NPCs
 	private static int[] NPCS_MALE =
 	{
@@ -94,26 +99,18 @@ public class KamaelChange2 extends AbstractNpcAI
 		String htmltext = null;
 		switch (event)
 		{
-			case "32145-05.htm": // master_all_kamael003t
-			case "32145-06.htm": // master_all_kamael006ta
-			case "32145-07.htm": // master_all_kamael007ta
-			case "32145-08.htm": // master_all_kamael006msa
-			case "32145-09.htm": // master_all_kamael007msa
-			case "32145-11.htm": // master_all_kamael003w
-			case "32145-12.htm": // master_all_kamael006wa
-			case "32145-13.htm": // master_all_kamael007wa
-			case "32145-14.htm": // master_all_kamael006fsa
-			case "32145-15.htm": // master_all_kamael007fsa
+			case "32145-05.htm", "32145-06.htm", "32145-07.htm", "32145-08.htm", "32145-09.htm", "32145-11.htm", "32145-12.htm", "32145-13.htm", "32145-14.htm", "32145-15.htm": // master_all_kamael003t; master_all_kamael006ta; master_all_kamael007ta; master_all_kamael006msa; master_all_kamael007msa; master_all_kamael003w; master_all_kamael006wa; master_all_kamael007wa; master_all_kamael006fsa; master_all_kamael007fsa
 			{
 				htmltext = event;
 				break;
 			}
-			case "127":
-			case "128":
-			case "129":
-			case "130":
+			case "127", "128", "129", "130":
 			{
 				htmltext = ClassChangeRequested(player, npc, Integer.parseInt(event));
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -129,11 +126,11 @@ public class KamaelChange2 extends AbstractNpcAI
 			{
 				if (ArrayUtil.contains(NPCS_MALE, npc.getId()))
 				{
-					htmltext = "32145-02.htm"; // master_all_kamael012b
+					htmltext = HTML_N_32145_02; // master_all_kamael012b
 				}
 				else
 				{
-					htmltext = "32145-03.htm"; // master_all_kamael012c
+					htmltext = HTML_N_32145_03; // master_all_kamael012c
 				}
 			}
 			else if (player.isInCategory(CategoryType.KAMAEL_THIRD_CLASS_GROUP))
@@ -223,14 +220,14 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else
 				{
-					htmltext = "32145-10.htm"; // master_all_kamael002c
+					htmltext = HTML_N_32145_10; // master_all_kamael002c
 				}
 			}
 			else if (player.getPlayerClass() == PlayerClass.WARDER)
 			{
 				if (ArrayUtil.contains(NPCS_MALE, npc.getId()))
 				{
-					htmltext = "32145-04.htm"; // master_all_kamael002b
+					htmltext = HTML_N_32145_04; // master_all_kamael002b
 				}
 				else
 				{
@@ -310,11 +307,11 @@ public class KamaelChange2 extends AbstractNpcAI
 		{
 			if (player.getPlayerClass() == PlayerClass.MALE_SOLDIER)
 			{
-				htmltext = "32145-02.htm"; // master_all_kamael012b
+				htmltext = HTML_N_32145_02; // master_all_kamael012b
 			}
 			else if (player.getPlayerClass() == PlayerClass.FEMALE_SOLDIER)
 			{
-				htmltext = "32145-03.htm"; // master_all_kamael012c
+				htmltext = HTML_N_32145_03; // master_all_kamael012c
 			}
 		}
 		else if (player.isInCategory(CategoryType.KAMAEL_SECOND_CLASS_GROUP))
@@ -323,7 +320,7 @@ public class KamaelChange2 extends AbstractNpcAI
 			{
 				if (player.isInCategory(CategoryType.KAMAEL_FEMALE_MAIN_OCCUPATION))
 				{
-					htmltext = "32145-04.htm"; // master_all_kamael002b
+					htmltext = HTML_N_32145_04; // master_all_kamael002b
 					return htmltext;
 				}
 				
@@ -333,20 +330,20 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else if (player.getPlayerClass() == PlayerClass.WARDER)
 				{
-					htmltext = "32145-02.htm"; // master_all_kamael012b
+					htmltext = HTML_N_32145_02; // master_all_kamael012b
 				}
 			}
 			else
 			{
 				if (player.isInCategory(CategoryType.KAMAEL_MALE_MAIN_OCCUPATION))
 				{
-					htmltext = "32145-10.htm"; // master_all_kamael002c
+					htmltext = HTML_N_32145_10; // master_all_kamael002c
 					return htmltext;
 				}
 				
 				if (player.getPlayerClass() == PlayerClass.TROOPER)
 				{
-					htmltext = "32145-03.htm"; // master_all_kamael012c
+					htmltext = HTML_N_32145_03; // master_all_kamael012c
 				}
 				else if (player.getPlayerClass() == PlayerClass.WARDER)
 				{
@@ -364,7 +361,7 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else
 				{
-					htmltext = "32145-04.htm"; // master_all_kamael002b
+					htmltext = HTML_N_32145_04; // master_all_kamael002b
 				}
 			}
 			else
@@ -375,7 +372,7 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else
 				{
-					htmltext = "32145-10.htm"; // master_all_kamael002c
+					htmltext = HTML_N_32145_10; // master_all_kamael002c
 				}
 			}
 		}
@@ -389,7 +386,7 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else
 				{
-					htmltext = "32145-04.htm"; // master_all_kamael002b
+					htmltext = HTML_N_32145_04; // master_all_kamael002b
 				}
 			}
 			else
@@ -400,7 +397,7 @@ public class KamaelChange2 extends AbstractNpcAI
 				}
 				else
 				{
-					htmltext = "32145-10.htm"; // master_all_kamael002c
+					htmltext = HTML_N_32145_10; // master_all_kamael002c
 				}
 			}
 		}

@@ -52,6 +52,10 @@ import ai.AbstractNpcAI;
  */
 public class SeedOfAnnihilation extends AbstractNpcAI
 {
+	private static final String SEEDNEXTSTATUSCHANGE = "SeedNextStatusChange";
+	private static final String CHANGESEEDSSTATUS = "ChangeSeedsStatus";
+	private static final String SEEDBUFFSLIST = "SeedBuffsList";
+
 	private static final Map<Integer, Location> TELEPORT_ZONES = new HashMap<>();
 	static
 	{
@@ -97,7 +101,7 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 		}
 		for (SeedRegion element : _regionsData)
 		{
-			for (int elite_mob_id : element.elite_mob_ids)
+			for (int elite_mob_id : element.eliteMobIds)
 			{
 				addSpawnId(elite_mob_id);
 			}
@@ -238,18 +242,18 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 		});
 		
 		int buffsNow = 0;
-		final Long var = GlobalVariablesManager.getInstance().getLong("SeedNextStatusChange", 0);
+		final Long var = GlobalVariablesManager.getInstance().getLong(SEEDNEXTSTATUSCHANGE, 0);
 		if (var < System.currentTimeMillis())
 		{
 			buffsNow = getRandom(ZONE_BUFFS_LIST.length);
-			GlobalVariablesManager.getInstance().set("SeedBuffsList", String.valueOf(buffsNow));
+			GlobalVariablesManager.getInstance().set(SEEDBUFFSLIST, String.valueOf(buffsNow));
 			_seedsNextStatusChange = getNextSeedsStatusChangeTime();
-			GlobalVariablesManager.getInstance().set("SeedNextStatusChange", String.valueOf(_seedsNextStatusChange));
+			GlobalVariablesManager.getInstance().set(SEEDNEXTSTATUSCHANGE, String.valueOf(_seedsNextStatusChange));
 		}
 		else
 		{
 			_seedsNextStatusChange = var;
-			buffsNow = GlobalVariablesManager.getInstance().getInt("SeedBuffsList", 0);
+			buffsNow = GlobalVariablesManager.getInstance().getInt(SEEDBUFFSLIST, 0);
 		}
 		for (int i = 0; i < _regionsData.length; i++)
 		{
@@ -275,14 +279,14 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 	{
 		for (SeedRegion a_regionsData : _regionsData)
 		{
-			for (int j = 0; j < a_regionsData.af_spawns.length; j++)
+			for (int j = 0; j < a_regionsData.afSpawns.length; j++)
 			{
-				a_regionsData.af_npcs[j] = addSpawn(ANNIHILATION_FURNACE, a_regionsData.af_spawns[j][0], a_regionsData.af_spawns[j][1], a_regionsData.af_spawns[j][2], a_regionsData.af_spawns[j][3], false, 0);
-				a_regionsData.af_npcs[j].setDisplayEffect(a_regionsData.activeBuff);
+				a_regionsData.afNpcs[j] = addSpawn(ANNIHILATION_FURNACE, a_regionsData.afSpawns[j][0], a_regionsData.afSpawns[j][1], a_regionsData.afSpawns[j][2], a_regionsData.afSpawns[j][3], false, 0);
+				a_regionsData.afNpcs[j].setDisplayEffect(a_regionsData.activeBuff);
 			}
-			ZoneManager.getInstance().getZoneById(a_regionsData.buff_zone, EffectZone.class).addSkill(ZONE_BUFFS[a_regionsData.activeBuff], 1);
+			ZoneManager.getInstance().getZoneById(a_regionsData.buffZone, EffectZone.class).addSkill(ZONE_BUFFS[a_regionsData.activeBuff], 1);
 		}
-		startQuestTimer("ChangeSeedsStatus", _seedsNextStatusChange - System.currentTimeMillis(), null, null);
+		startQuestTimer(CHANGESEEDSSTATUS, _seedsNextStatusChange - System.currentTimeMillis(), null, null);
 	}
 	
 	private void spawnGroupOfMinion(Monster npc, int[] mobIds)
@@ -298,9 +302,9 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 	{
 		for (SeedRegion element : _regionsData)
 		{
-			if (ArrayUtil.contains(element.elite_mob_ids, npc.getId()))
+			if (ArrayUtil.contains(element.eliteMobIds, npc.getId()))
 			{
-				spawnGroupOfMinion(npc.asMonster(), getRandomEntry(element.minion_lists));
+				spawnGroupOfMinion(npc.asMonster(), getRandomEntry(element.minionLists));
 			}
 		}
 	}
@@ -308,26 +312,26 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if (event.equalsIgnoreCase("ChangeSeedsStatus"))
+		if (event.equalsIgnoreCase(CHANGESEEDSSTATUS))
 		{
 			final int buffsNow = getRandom(ZONE_BUFFS_LIST.length);
-			GlobalVariablesManager.getInstance().set("SeedBuffsList", String.valueOf(buffsNow));
+			GlobalVariablesManager.getInstance().set(SEEDBUFFSLIST, String.valueOf(buffsNow));
 			_seedsNextStatusChange = getNextSeedsStatusChangeTime();
-			GlobalVariablesManager.getInstance().set("SeedNextStatusChange", String.valueOf(_seedsNextStatusChange));
+			GlobalVariablesManager.getInstance().set(SEEDNEXTSTATUSCHANGE, String.valueOf(_seedsNextStatusChange));
 			for (int i = 0; i < _regionsData.length; i++)
 			{
 				_regionsData[i].activeBuff = ZONE_BUFFS_LIST[buffsNow][i];
 				
-				for (Npc af : _regionsData[i].af_npcs)
+				for (Npc af : _regionsData[i].afNpcs)
 				{
 					af.setDisplayEffect(_regionsData[i].activeBuff);
 				}
 				
-				final EffectZone zone = ZoneManager.getInstance().getZoneById(_regionsData[i].buff_zone, EffectZone.class);
+				final EffectZone zone = ZoneManager.getInstance().getZoneById(_regionsData[i].buffZone, EffectZone.class);
 				zone.clearSkills();
 				zone.addSkill(ZONE_BUFFS[_regionsData[i].activeBuff], 1);
 			}
-			startQuestTimer("ChangeSeedsStatus", _seedsNextStatusChange - System.currentTimeMillis(), null, null);
+			startQuestTimer(CHANGESEEDSSTATUS, _seedsNextStatusChange - System.currentTimeMillis(), null, null);
 		}
 		else if (event.equalsIgnoreCase("transform"))
 		{
@@ -358,19 +362,19 @@ public class SeedOfAnnihilation extends AbstractNpcAI
 	
 	private static class SeedRegion
 	{
-		public int[] elite_mob_ids;
-		public int[][] minion_lists;
-		public int buff_zone;
-		public int[][] af_spawns;
-		public Npc[] af_npcs = new Npc[2];
+		public int[] eliteMobIds;
+		public int[][] minionLists;
+		public int buffZone;
+		public int[][] afSpawns;
+		public Npc[] afNpcs = new Npc[2];
 		public int activeBuff = 0;
 		
 		public SeedRegion(int[] emi, int[][] ml, int bz, int[][] as)
 		{
-			elite_mob_ids = emi;
-			minion_lists = ml;
-			buff_zone = bz;
-			af_spawns = as;
+			eliteMobIds = emi;
+			minionLists = ml;
+			buffZone = bz;
+			afSpawns = as;
 		}
 	}
 }

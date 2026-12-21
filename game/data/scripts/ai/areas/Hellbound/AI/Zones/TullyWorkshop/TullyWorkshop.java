@@ -71,6 +71,9 @@ import ai.AbstractNpcAI;
  */
 public class TullyWorkshop extends AbstractNpcAI
 {
+	private static final String END_7TH_FLOOR_ATTACK = "end_7th_floor_attack";
+	private static final String DESPAWN_SERVANT = "despawn_servant";
+
 	// NPCs
 	private static final int AGENT = 32372;
 	private static final int CUBE_68 = 32467;
@@ -81,7 +84,6 @@ public class TullyWorkshop extends AbstractNpcAI
 	private static final int TOMBSTONE = 32344;
 	private static final int INGENIOUS_CONTRAPTION = 32371;
 	private static final int PILLAR = 18506;
-	// private static final int BRIDGE_CONTROLLER = 32468;
 	private static final int TIMETWISTER_GOLEM = 22392;
 	private static final int[] SIN_WARDENS =
 	{
@@ -132,7 +134,7 @@ public class TullyWorkshop extends AbstractNpcAI
 	private int killedFollowersCount = 0;
 	private boolean allowServantSpawn = true;
 	private boolean allowAgentSpawn = true;
-	private boolean allowAgentSpawn_7th = true;
+	private boolean allowAgentSpawn7th = true;
 	private boolean is7thFloorAttackBegan = false;
 	
 	protected ScheduledFuture<?> _countdown = null;
@@ -723,7 +725,7 @@ public class TullyWorkshop extends AbstractNpcAI
 			final Npc spawnedNpc = addSpawn(CUBE_68, 12527, 279714, -11622, 16384, false, 0, false);
 			startQuestTimer("cube_68_despawn", 600000, spawnedNpc, null);
 		}
-		else if (event.equalsIgnoreCase("end_7th_floor_attack"))
+		else if (event.equalsIgnoreCase(END_7TH_FLOOR_ATTACK))
 		{
 			do7thFloorDespawn();
 		}
@@ -758,7 +760,7 @@ public class TullyWorkshop extends AbstractNpcAI
 			npc.broadcastSay(ChatType.NPC_SHOUT, NpcStringId.DE_ACTIVATE_THE_ALARM);
 			brokenContraptions.remove(npc.getObjectId());
 		}
-		else if (event.equalsIgnoreCase("despawn_servant") && !npc.isDead())
+		else if (event.equalsIgnoreCase(DESPAWN_SERVANT) && !npc.isDead())
 		{
 			if ((npc.getAI().getIntention() != Intention.ATTACK) && (npc.getAI().getIntention() != Intention.CAST) && (npc.getCurrentHp() == npc.getMaxHp()))
 			{
@@ -767,7 +769,7 @@ public class TullyWorkshop extends AbstractNpcAI
 			}
 			else
 			{
-				startQuestTimer("despawn_servant", 180000, npc, null);
+				startQuestTimer(DESPAWN_SERVANT, 180000, npc, null);
 			}
 		}
 		else if (event.equalsIgnoreCase("despawn_agent"))
@@ -786,7 +788,7 @@ public class TullyWorkshop extends AbstractNpcAI
 				}
 			});
 			
-			allowAgentSpawn_7th = true;
+			allowAgentSpawn7th = true;
 			spawnedAgent = null;
 			npc.deleteMe();
 		}
@@ -938,14 +940,14 @@ public class TullyWorkshop extends AbstractNpcAI
 				if (party == null)
 				{
 					player.teleToLocation(-12501, 281397, -11936);
-					if (allowAgentSpawn_7th)
+					if (allowAgentSpawn7th)
 					{
 						if (spawnedAgent != null)
 						{
 							spawnedAgent.deleteMe();
 						}
 						spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
-						allowAgentSpawn_7th = false;
+						allowAgentSpawn7th = false;
 					}
 				}
 				else
@@ -964,19 +966,19 @@ public class TullyWorkshop extends AbstractNpcAI
 							}
 						}
 						
-						if (allowAgentSpawn_7th)
+						if (allowAgentSpawn7th)
 						{
 							if (spawnedAgent != null)
 							{
 								spawnedAgent.deleteMe();
 							}
 							spawnedAgent = addSpawn(AGENT, -12527, 279714, -11622, 16384, false, 0, false);
-							allowAgentSpawn_7th = false;
+							allowAgentSpawn7th = false;
 						}
 					}
 				}
 			}
-			else if (event.equalsIgnoreCase("buff") && !allowAgentSpawn_7th)
+			else if (event.equalsIgnoreCase("buff") && !allowAgentSpawn7th)
 			{
 				htmltext = null;
 				final Party party = player.getParty();
@@ -1010,9 +1012,9 @@ public class TullyWorkshop extends AbstractNpcAI
 					startQuestTimer("despawn_agent_7", 60000, npc, null);
 				}
 			}
-			else if (event.equalsIgnoreCase("refuse") && !allowAgentSpawn_7th)
+			else if (event.equalsIgnoreCase("refuse") && !allowAgentSpawn7th)
 			{
-				allowAgentSpawn_7th = true;
+				allowAgentSpawn7th = true;
 				spawnedAgent = null;
 				for (Monster monster : spawnedFollowers)
 				{
@@ -1036,7 +1038,7 @@ public class TullyWorkshop extends AbstractNpcAI
 				if (!is7thFloorAttackBegan)
 				{
 					is7thFloorAttackBegan = true;
-					startQuestTimer("end_7th_floor_attack", 1200000, null, null);
+					startQuestTimer(END_7TH_FLOOR_ATTACK, 1200000, null, null);
 				}
 				
 				npc.deleteMe();
@@ -1145,7 +1147,7 @@ public class TullyWorkshop extends AbstractNpcAI
 		
 		if (((npcId == TEMENIR) || (npcId == DRAXIUS)) && spawnedFollowers.contains(npc))
 		{
-			final Monster victim = npcId == TEMENIR ? spawnedFollowers.get(1) : spawnedFollowers.get(2);
+			final Monster victim = spawnedFollowers.get((npcId == TEMENIR) ? 1 : 2);
 			final Monster actor = spawnedFollowers.get(0);
 			if ((actor != null) && (victim != null) && !actor.isDead() && !victim.isDead() && (getRandom(1000) > 333))
 			{
@@ -1173,12 +1175,12 @@ public class TullyWorkshop extends AbstractNpcAI
 			if (!is7thFloorAttackBegan)
 			{
 				is7thFloorAttackBegan = true;
-				startQuestTimer("end_7th_floor_attack", 1200000, null, null);
+				startQuestTimer(END_7TH_FLOOR_ATTACK, 1200000, null, null);
 				if (spawnedAgent != null)
 				{
 					spawnedAgent.deleteMe();
 					spawnedAgent = null;
-					allowAgentSpawn_7th = true;
+					allowAgentSpawn7th = true;
 				}
 			}
 		}
@@ -1306,7 +1308,7 @@ public class TullyWorkshop extends AbstractNpcAI
 						final int[] coords = SERVANT_COORDINATES[(room + cf)];
 						final Npc spawnedNpc = addSpawn(servantId, coords[0], coords[1], coords[2], 0, false, 0, false);
 						allowServantSpawn = false;
-						startQuestTimer("despawn_servant", 180000, spawnedNpc, null);
+						startQuestTimer(DESPAWN_SERVANT, 180000, spawnedNpc, null);
 					}
 				}
 			}
@@ -1497,7 +1499,7 @@ public class TullyWorkshop extends AbstractNpcAI
 	
 	private void do7thFloorDespawn()
 	{
-		cancelQuestTimers("end_7th_floor_attack");
+		cancelQuestTimers(END_7TH_FLOOR_ATTACK);
 		for (Monster monster : spawnedFollowers)
 		{
 			if ((monster != null) && !monster.isDead())
@@ -1547,7 +1549,6 @@ public class TullyWorkshop extends AbstractNpcAI
 			handleDoorsOnDeath();
 		}
 		
-		// addSpawn(BRIDGE_CONTROLLER, 12527, 279714, -11622, 16384, false, 0, false);
 	}
 	
 	private void handleDoorsOnDeath()
@@ -1622,6 +1623,10 @@ public class TullyWorkshop extends AbstractNpcAI
 						case STATE_CLOSE:
 						{
 							door.closeMe();
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}

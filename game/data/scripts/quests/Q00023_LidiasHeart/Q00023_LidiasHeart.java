@@ -35,6 +35,8 @@ import quests.Q00024_InhabitantsOfTheForestOfTheDead.Q00024_InhabitantsOfTheFore
  */
 public class Q00023_LidiasHeart extends Quest
 {
+	private static final String SPAWNED = "SPAWNED";
+
 	// NPCs
 	private static final int HIGH_PRIEST_INNOCENTIN = 31328;
 	private static final int TRADER_VIOLET = 31386;
@@ -71,7 +73,7 @@ public class Q00023_LidiasHeart extends Quest
 			final Npc npc0 = npc.getVariables().getObject("npc0", Npc.class);
 			if (npc0 != null)
 			{
-				npc0.getVariables().set("SPAWNED", false);
+				npc0.getVariables().set(SPAWNED, false);
 			}
 			npc.deleteMe();
 			return super.onEvent(event, npc, player);
@@ -105,18 +107,7 @@ public class Q00023_LidiasHeart extends Quest
 				}
 				break;
 			}
-			case "31328-05.html":
-			case "31328-06.html":
-			case "31328-10.html":
-			case "31328-11.html":
-			case "31328-16.html":
-			case "31328-17.html":
-			case "31328-18.html":
-			case "31524-03.html":
-			case "31526-04.html":
-			case "31526-05.html":
-			case "31526-07a.html":
-			case "31526-09.html":
+			case "31328-05.html", "31328-06.html", "31328-10.html", "31328-11.html", "31328-16.html", "31328-17.html", "31328-18.html", "31524-03.html", "31526-04.html", "31526-05.html", "31526-07a.html", "31526-09.html":
 			{
 				htmltext = event;
 				break;
@@ -177,9 +168,9 @@ public class Q00023_LidiasHeart extends Quest
 				if (qs.isMemoState(8) || qs.isMemoState(9))
 				{
 					playSound(player, QuestSound.SKILLSOUND_HORROR_02);
-					if (!npc.getVariables().getBoolean("SPAWNED", false))
+					if (!npc.getVariables().getBoolean(SPAWNED, false))
 					{
-						npc.getVariables().set("SPAWNED", true);
+						npc.getVariables().set(SPAWNED, true);
 						final Npc ghost = addSpawn(npc, GHOST_OF_VON_HELLMANN, GHOST_SPAWN, false, 0);
 						ghost.getVariables().set("npc0", npc);
 						htmltext = event;
@@ -278,6 +269,10 @@ public class Q00023_LidiasHeart extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -341,6 +336,10 @@ public class Q00023_LidiasHeart extends Quest
 							htmltext = "31328-22.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -373,6 +372,10 @@ public class Q00023_LidiasHeart extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -395,6 +398,10 @@ public class Q00023_LidiasHeart extends Quest
 							htmltext = "31523-05.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -412,13 +419,10 @@ public class Q00023_LidiasHeart extends Quest
 							htmltext = "31524-05.html";
 						}
 					}
-					else if ((memoState == 9) || (memoState == 10))
+					else if (((memoState == 9) || (memoState == 10)) && (hasQuestItems(player, SILVER_KEY)))
 					{
-						if (hasQuestItems(player, SILVER_KEY))
-						{
-							qs.setMemoState(10);
-							htmltext = "31524-06.html";
-						}
+						qs.setMemoState(10);
+						htmltext = "31524-06.html";
 					}
 					break;
 				}
@@ -460,6 +464,10 @@ public class Q00023_LidiasHeart extends Quest
 							}
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					break;
 				}
@@ -476,6 +484,10 @@ public class Q00023_LidiasHeart extends Quest
 							htmltext = "31530-03.html";
 						}
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}

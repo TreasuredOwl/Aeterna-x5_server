@@ -230,6 +230,10 @@ public class Q00063_PathOfTheWarder extends Quest
 				}
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		return htmltext;
 	}
@@ -274,9 +278,7 @@ public class Q00063_PathOfTheWarder extends Quest
 					}
 					break;
 				}
-				case MAILLE_LIZARDMAN:
-				case MAILLE_LIZARDMAN_SCOUT:
-				case MAILLE_LIZARDMAN_GUARD:
+				case MAILLE_LIZARDMAN, MAILLE_LIZARDMAN_SCOUT, MAILLE_LIZARDMAN_GUARD:
 				{
 					if (qs.isMemoState(16) && !hasQuestItems(killer, TAKS_CAPTURED_SOUL))
 					{
@@ -302,6 +304,10 @@ public class Q00063_PathOfTheWarder extends Quest
 						giveItems(killer, TAKS_CAPTURED_SOUL, 1);
 						qs.setCond(12, true);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -519,14 +525,15 @@ public class Q00063_PathOfTheWarder extends Quest
 					}
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 		}
-		else if (qs.isCompleted())
+		else if ((qs.isCompleted()) && ((npc.getId() == MASTER_GOBIE) && hasQuestItems(player, STEELRAZOR_EVALUTION)))
 		{
-			if ((npc.getId() == MASTER_GOBIE) && hasQuestItems(player, STEELRAZOR_EVALUTION))
-			{
-				htmltext = "32198-20.html";
-			}
+			htmltext = "32198-20.html";
 		}
 		return htmltext;
 	}

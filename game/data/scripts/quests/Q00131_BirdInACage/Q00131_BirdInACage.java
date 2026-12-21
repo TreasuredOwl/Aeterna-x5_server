@@ -87,9 +87,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-09.html":
-			case "32264-10.html":
-			case "32264-11.html":
+			case "32264-09.html", "32264-10.html", "32264-11.html":
 			{
 				if (qs.isCond(2))
 				{
@@ -107,8 +105,7 @@ public class Q00131_BirdInACage extends Quest
 				}
 				break;
 			}
-			case "32264-14.html":
-			case "32264-15.html":
+			case "32264-14.html", "32264-15.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -155,6 +152,10 @@ public class Q00131_BirdInACage extends Quest
 					player.teleToLocation(INSTANCE_EXIT, true);
 					htmltext = event;
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -212,6 +213,10 @@ public class Q00131_BirdInACage extends Quest
 							htmltext = "32264-18.html";
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 				}
 				else if (npc.getId() == PARME)
@@ -225,6 +230,10 @@ public class Q00131_BirdInACage extends Quest
 						htmltext = "32271-02.html";
 					}
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}

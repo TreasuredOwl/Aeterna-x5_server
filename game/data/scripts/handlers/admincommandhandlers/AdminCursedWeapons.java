@@ -159,7 +159,7 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 			try
 			{
 				String parameter = st.nextToken();
-				if (parameter.matches("[0-9]*"))
+				if (parameter.matches("\\d*"))
 				{
 					id = Integer.parseInt(parameter);
 				}
@@ -177,7 +177,7 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 				}
 				cw = cwm.getCursedWeapon(id);
 			}
-			catch (Exception e)
+			catch (Exception _)
 			{
 				activeChar.sendSysMessage("Usage: //cw_remove|//cw_goto|//cw_add <itemid|name>");
 			}

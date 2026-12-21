@@ -53,9 +53,7 @@ public class Panel implements IVoicedCommandHandler
 	{
 		switch (command)
 		{
-			case "panel":
-			case "cp":
-			case "user":
+			case "panel", "cp", "user":
 				break;
 			case "tradeprot":
 				toggleSetting(activeChar, "noTrade", "Block Trade");
@@ -66,6 +64,10 @@ public class Panel implements IVoicedCommandHandler
 			case "enchantanime":
 				toggleSetting(activeChar, "showEnchantAnime", "Enchant Animation");
 				break;
+			default:
+			{
+				break;
+			}
 		}
 		sendHtml(activeChar);
 		return true;

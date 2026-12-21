@@ -70,7 +70,7 @@ public class OlympiadObservation implements IBypassHandler
 			}
 			else
 			{
-				if ((olymanager == null) || !(olymanager instanceof OlympiadManager) || (!player.inObserverMode() && !player.isInsideRadius2D(olymanager, 300)))
+				if (!(olymanager instanceof OlympiadManager) || (!player.inObserverMode() && !player.isInsideRadius2D(olymanager, 300)))
 				{
 					return false;
 				}
@@ -106,7 +106,7 @@ public class OlympiadObservation implements IBypassHandler
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, "Exception in " + getClass().getSimpleName(), e);
+			LOGGER.log(Level.WARNING, e, () -> "Exception in " + getClass().getSimpleName());
 		}
 		
 		return false;

@@ -50,6 +50,20 @@ import com.l2journey.gameserver.network.serverpackets.TutorialShowQuestionMark;
  */
 public class Q00255_Tutorial extends Quest
 {
+	private static final String HTML_TUTORIAL_HUMAN_FIGHTER_007 = "tutorial-human-fighter-007.html";
+	private static final String TUTORIAL_VOICE_009A = "tutorial_voice_009a";
+	private static final String TUTORIAL_VOICE_009B = "tutorial_voice_009b";
+	private static final String TUTORIAL_VOICE_021 = "tutorial_voice_021";
+	private static final String TUTORIAL_VOICE_026 = "tutorial_voice_026";
+	private static final String TUTORIAL_VOICE_027 = "tutorial_voice_027";
+	private static final String TUTORIAL_VOICE_025 = "tutorial_voice_025";
+	private static final String HTML_N_30009_001 = "30009-001.html";
+	private static final String HTML_N_30009_006 = "30009-006.html";
+	private static final String HTML_N_30009_002 = "30009-002.html";
+	private static final String HTML_N_30009_005 = "30009-005.html";
+	private static final String HTML_N_30019_001 = "30019-001.html";
+	private static final String HTML_N_30019_002 = "30019-002.html";
+
 	// NPCs
 	private static final int ROIEN = 30008;
 	private static final int NEWBIE_HELPER_HUMAN_FIGHTER = 30009;
@@ -294,6 +308,10 @@ public class Q00255_Tutorial extends Quest
 				talkHelperKrenisk(npc, talker, qs);
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 		
 		return "";
@@ -361,13 +379,17 @@ public class Q00255_Tutorial extends Quest
 				{
 					case 0:
 					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
+						playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						qs.setMemoStateEx(1, 1);
 						break;
 					}
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010a");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -379,13 +401,17 @@ public class Q00255_Tutorial extends Quest
 				{
 					case 0:
 					{
-						playTutorialVoice(talker, "tutorial_voice_009b");
+						playTutorialVoice(talker, TUTORIAL_VOICE_009B);
 						qs.setMemoStateEx(1, 1);
 						break;
 					}
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010b");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -399,11 +425,11 @@ public class Q00255_Tutorial extends Quest
 					{
 						if (!talker.isMageClass())
 						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
+							playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						}
 						else
 						{
-							playTutorialVoice(talker, "tutorial_voice_009b");
+							playTutorialVoice(talker, TUTORIAL_VOICE_009B);
 						}
 						
 						qs.setMemoStateEx(1, 1);
@@ -412,6 +438,10 @@ public class Q00255_Tutorial extends Quest
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010d");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -425,11 +455,11 @@ public class Q00255_Tutorial extends Quest
 					{
 						if (!talker.isMageClass())
 						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
+							playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						}
 						else
 						{
-							playTutorialVoice(talker, "tutorial_voice_009b");
+							playTutorialVoice(talker, TUTORIAL_VOICE_009B);
 						}
 						
 						qs.setMemoStateEx(1, 1);
@@ -438,6 +468,10 @@ public class Q00255_Tutorial extends Quest
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010c");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -449,13 +483,17 @@ public class Q00255_Tutorial extends Quest
 				{
 					case 0:
 					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
+						playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						qs.setMemoStateEx(1, 1);
 						break;
 					}
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010f");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -469,7 +507,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						if (!talker.isMageClass())
 						{
-							playTutorialVoice(talker, "tutorial_voice_009a");
+							playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						}
 						else
 						{
@@ -484,6 +522,10 @@ public class Q00255_Tutorial extends Quest
 						playTutorialVoice(talker, "tutorial_voice_010e");
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -493,13 +535,17 @@ public class Q00255_Tutorial extends Quest
 				{
 					case 0:
 					{
-						playTutorialVoice(talker, "tutorial_voice_009a");
+						playTutorialVoice(talker, TUTORIAL_VOICE_009A);
 						qs.setMemoStateEx(1, 1);
 						break;
 					}
 					case 3:
 					{
 						playTutorialVoice(talker, "tutorial_voice_010g");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -513,7 +559,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
@@ -534,7 +580,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
@@ -550,7 +596,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
@@ -566,7 +612,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
@@ -582,7 +628,7 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
@@ -598,12 +644,16 @@ public class Q00255_Tutorial extends Quest
 					{
 						showQuestionMark(talker, 7);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
-						playTutorialVoice(talker, "tutorial_voice_025");
+						playTutorialVoice(talker, TUTORIAL_VOICE_025);
 					}
 					break;
 				}
 				
 				eventSubelderPerwan(eventId, talker, npc, qs);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -679,11 +729,14 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-dwarven-fighter-001.html");
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
 						playTutorialVoice(talker, "tutorial_voice_001k");
 						showTutorialHTML(talker, "tutorial-kamael-001.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -706,6 +759,10 @@ public class Q00255_Tutorial extends Quest
 			{
 				playTutorialVoice(talker, "tutorial_voice_008");
 				qs.setMemoStateEx(1, -5);
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -815,6 +872,10 @@ public class Q00255_Tutorial extends Quest
 					closeTutorialHtml(talker);
 					break;
 				}
+				default:
+				{
+					break;
+				}
 			}
 			return;
 		}
@@ -847,7 +908,7 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getLevel() < 6)
 				{
-					showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+					showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 					playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 					switch (talker.getPlayerClass())
 					{
@@ -861,20 +922,17 @@ public class Q00255_Tutorial extends Quest
 							addRadar(talker, -91036, 248044, -3568);
 							break;
 						}
-						case ELVEN_FIGHTER:
-						case ELVEN_MAGE:
+						case ELVEN_FIGHTER, ELVEN_MAGE:
 						{
 							addRadar(talker, 46112, 41200, -3504);
 							break;
 						}
-						case DARK_FIGHTER:
-						case DARK_MAGE:
+						case DARK_FIGHTER, DARK_MAGE:
 						{
 							addRadar(talker, 28384, 11056, -4233);
 							break;
 						}
-						case ORC_FIGHTER:
-						case ORC_MAGE:
+						case ORC_FIGHTER, ORC_MAGE:
 						{
 							addRadar(talker, -56736, -113680, -672);
 							break;
@@ -884,10 +942,13 @@ public class Q00255_Tutorial extends Quest
 							addRadar(talker, 108567, -173994, -406);
 							break;
 						}
-						case MALE_SOLDIER:
-						case FEMALE_SOLDIER:
+						case MALE_SOLDIER, FEMALE_SOLDIER:
 						{
 							addRadar(talker, -125872, 38016, 1251);
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -951,10 +1012,13 @@ public class Q00255_Tutorial extends Quest
 						addRadar(talker, 115271, -182692, -1445);
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
 						addRadar(talker, -118132, 42788, 723);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1009,6 +1073,10 @@ public class Q00255_Tutorial extends Quest
 							addRadar(talker, -46225, -113312, -21);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					
 					qs.setMemoState(memoState & ~2048);
@@ -1021,7 +1089,7 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getPlayerClass() == PlayerClass.FIGHTER)
 				{
-					playTutorialVoice(talker, "tutorial_voice_021");
+					playTutorialVoice(talker, TUTORIAL_VOICE_021);
 					showQuestionMark(talker, 25);
 					playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 					qs.setMemoState(memoState & ~268435456);
@@ -1034,16 +1102,9 @@ public class Q00255_Tutorial extends Quest
 			{
 				switch (talker.getPlayerClass())
 				{
-					case DWARVEN_FIGHTER:
-					case MAGE:
-					case ELVEN_FIGHTER:
-					case ELVEN_MAGE:
-					case DARK_MAGE:
-					case DARK_FIGHTER:
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case DWARVEN_FIGHTER, MAGE, ELVEN_FIGHTER, ELVEN_MAGE, DARK_MAGE, DARK_FIGHTER, MALE_SOLDIER, FEMALE_SOLDIER:
 					{
-						playTutorialVoice(talker, "tutorial_voice_021");
+						playTutorialVoice(talker, TUTORIAL_VOICE_021);
 						showQuestionMark(talker, 25);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 						qs.setMemoState(memoState & ~536870912);
@@ -1066,13 +1127,16 @@ public class Q00255_Tutorial extends Quest
 			{
 				switch (talker.getPlayerClass())
 				{
-					case ORC_FIGHTER:
-					case ORC_MAGE:
+					case ORC_FIGHTER, ORC_MAGE:
 					{
-						playTutorialVoice(talker, "tutorial_voice_021");
+						playTutorialVoice(talker, TUTORIAL_VOICE_021);
 						showQuestionMark(talker, 25);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 						qs.setMemoState(memoState & ~1073741824);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1212,6 +1276,10 @@ public class Q00255_Tutorial extends Quest
 					qs.setMemoState(memoState & ~8388608);
 					enableTutorialEvent(qs, (memoFlag & ~8388608));
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -1363,6 +1431,10 @@ public class Q00255_Tutorial extends Quest
 					playSound(player, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 					addRadar(player, 146995, 23755, -1984);
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -1633,6 +1705,10 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-28b.html");
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -1655,12 +1731,20 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-22qc.html");
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
 			case 34:
 			{
 				showTutorialHTML(talker, "tutorial-22qd.html");
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -1685,48 +1769,48 @@ public class Q00255_Tutorial extends Quest
 				{
 					case FIGHTER:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, -71424, 258336, -3109);
 						break;
 					}
 					case MAGE:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, -91036, 248044, -3568);
 						break;
 					}
-					case ELVEN_FIGHTER:
-					case ELVEN_MAGE:
+					case ELVEN_FIGHTER, ELVEN_MAGE:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, -91036, 248044, -3568);
 						break;
 					}
-					case DARK_FIGHTER:
-					case DARK_MAGE:
+					case DARK_FIGHTER, DARK_MAGE:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, 28384, 11056, -4233);
 						break;
 					}
-					case ORC_FIGHTER:
-					case ORC_MAGE:
+					case ORC_FIGHTER, ORC_MAGE:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, -56736, -113680, -672);
 						break;
 					}
 					case DWARVEN_FIGHTER:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, 108567, -173994, -406);
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
-						showTutorialHTML(talker, "tutorial-human-fighter-007.html");
+						showTutorialHTML(talker, HTML_TUTORIAL_HUMAN_FIGHTER_007);
 						addRadar(talker, -125872, 38016, 1251);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1748,20 +1832,17 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-human-mage-008.html");
 						break;
 					}
-					case ELVEN_FIGHTER:
-					case ELVEN_MAGE:
+					case ELVEN_FIGHTER, ELVEN_MAGE:
 					{
 						showTutorialHTML(talker, "tutorial-elf-008.html");
 						break;
 					}
-					case DARK_FIGHTER:
-					case DARK_MAGE:
+					case DARK_FIGHTER, DARK_MAGE:
 					{
 						showTutorialHTML(talker, "tutorial-delf-008.html");
 						break;
 					}
-					case ORC_FIGHTER:
-					case ORC_MAGE:
+					case ORC_FIGHTER, ORC_MAGE:
 					{
 						showTutorialHTML(talker, "tutorial-orc-008.html");
 						break;
@@ -1771,10 +1852,13 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-dwarven-fighter-008.html");
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
 						showTutorialHTML(talker, "tutorial-kamael-008.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1808,20 +1892,17 @@ public class Q00255_Tutorial extends Quest
 						addRadar(talker, -91036, 248044, -3568);
 						break;
 					}
-					case ELVEN_FIGHTER:
-					case ELVEN_MAGE:
+					case ELVEN_FIGHTER, ELVEN_MAGE:
 					{
 						addRadar(talker, 46112, 41200, -3504);
 						break;
 					}
-					case DARK_FIGHTER:
-					case DARK_MAGE:
+					case DARK_FIGHTER, DARK_MAGE:
 					{
 						addRadar(talker, 28384, 11056, -4233);
 						break;
 					}
-					case ORC_FIGHTER:
-					case ORC_MAGE:
+					case ORC_FIGHTER, ORC_MAGE:
 					{
 						addRadar(talker, -56736, -113680, -672);
 						break;
@@ -1831,10 +1912,13 @@ public class Q00255_Tutorial extends Quest
 						addRadar(talker, 108567, -173994, -406);
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
 						addRadar(talker, -125872, 38016, 1251);
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1859,9 +1943,7 @@ public class Q00255_Tutorial extends Quest
 				{
 					switch (talker.getRace())
 					{
-						case HUMAN:
-						case ELF:
-						case DARK_ELF:
+						case HUMAN, ELF, DARK_ELF:
 						{
 							showTutorialHTML(talker, "tutorial-fighter-017.html");
 							break;
@@ -1879,6 +1961,10 @@ public class Q00255_Tutorial extends Quest
 						case KAMAEL:
 						{
 							showTutorialHTML(talker, "tutorial-kamael-017.html");
+							break;
+						}
+						default:
+						{
 							break;
 						}
 					}
@@ -1899,8 +1985,7 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-mage-020.html");
 						break;
 					}
-					case ELF:
-					case DARK_ELF:
+					case ELF, DARK_ELF:
 					{
 						showTutorialHTML(talker, "tutorial-mage-elf-020.html");
 						break;
@@ -1908,6 +1993,10 @@ public class Q00255_Tutorial extends Quest
 					case ORC:
 					{
 						showTutorialHTML(talker, "tutorial-mage-orc-020.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -1975,6 +2064,10 @@ public class Q00255_Tutorial extends Quest
 					case FEMALE_SOLDIER:
 					{
 						showTutorialHTML(talker, "tutorial-21j.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -2065,6 +2158,10 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-newbie-003f.html");
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -2082,8 +2179,7 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-newbie-002b.html");
 						break;
 					}
-					case ELVEN_FIGHTER:
-					case ELVEN_MAGE:
+					case ELVEN_FIGHTER, ELVEN_MAGE:
 					{
 						showTutorialHTML(talker, "tutorial-newbie-002c.html");
 						break;
@@ -2103,16 +2199,18 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tutorial-newbie-002g.html");
 						break;
 					}
-					case ORC_FIGHTER:
-					case ORC_MAGE:
+					case ORC_FIGHTER, ORC_MAGE:
 					{
 						showTutorialHTML(talker, "tutorial-newbie-002f.html");
 						break;
 					}
-					case MALE_SOLDIER:
-					case FEMALE_SOLDIER:
+					case MALE_SOLDIER, FEMALE_SOLDIER:
 					{
 						showTutorialHTML(talker, "tutorial-newbie-002i.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -2134,11 +2232,13 @@ public class Q00255_Tutorial extends Quest
 			{
 				switch (talker.getPlayerClass())
 				{
-					case FIGHTER:
-					case ORC_MAGE:
-					case ORC_FIGHTER:
+					case FIGHTER, ORC_MAGE, ORC_FIGHTER:
 					{
 						showTutorialHTML(talker, "tutorial-newbie-002h.html");
+						break;
+					}
+					default:
+					{
 						break;
 					}
 				}
@@ -2203,6 +2303,10 @@ public class Q00255_Tutorial extends Quest
 						showTutorialHTML(talker, "tw-rune.html");
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 				break;
 			}
@@ -2212,6 +2316,10 @@ public class Q00255_Tutorial extends Quest
 				{
 					showTutorialHTML(talker, "tutorial-ss-79.html");
 				}
+				break;
+			}
+			default:
+			{
 				break;
 			}
 		}
@@ -2313,6 +2421,10 @@ public class Q00255_Tutorial extends Quest
 							showQuestionMark(talker, 5);
 							break;
 						}
+						default:
+						{
+							break;
+						}
 					}
 					
 					playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
@@ -2322,6 +2434,10 @@ public class Q00255_Tutorial extends Quest
 				{
 					showQuestionMark(talker, 12);
 					playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -2393,6 +2509,10 @@ public class Q00255_Tutorial extends Quest
 						showQuestionMark(talker, 34);
 						playSound(talker, QuestSound.ITEMSOUND_QUEST_TUTORIAL);
 					}
+					break;
+				}
+				default:
+				{
 					break;
 				}
 			}
@@ -2596,6 +2716,10 @@ public class Q00255_Tutorial extends Quest
 						}
 						break;
 					}
+					default:
+					{
+						break;
+					}
 				}
 			}
 			else
@@ -2657,7 +2781,7 @@ public class Q00255_Tutorial extends Quest
 					if (!talker.isMageClass() && (qs.getMemoStateEx(1) <= 3))
 					{
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-						playTutorialVoice(talker, "tutorial_voice_026");
+						playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						addExpAndSp(talker, 0, 50);
 						qs.setMemoStateEx(1, 4);
 					}
@@ -2667,12 +2791,12 @@ public class Q00255_Tutorial extends Quest
 						if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 						{
 							giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-							playTutorialVoice(talker, "tutorial_voice_026");
+							playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						}
 						else
 						{
 							giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
-							playTutorialVoice(talker, "tutorial_voice_027");
+							playTutorialVoice(talker, TUTORIAL_VOICE_027);
 						}
 						
 						addExpAndSp(talker, 0, 50);
@@ -2697,6 +2821,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30008-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2710,7 +2838,7 @@ public class Q00255_Tutorial extends Quest
 				{
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
-						playTutorialVoice(talker, "tutorial_voice_026");
+						playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
 					}
@@ -2719,12 +2847,12 @@ public class Q00255_Tutorial extends Quest
 					{
 						if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 						{
-							playTutorialVoice(talker, "tutorial_voice_026");
+							playTutorialVoice(talker, TUTORIAL_VOICE_026);
 							giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						}
 						else
 						{
-							playTutorialVoice(talker, "tutorial_voice_027");
+							playTutorialVoice(talker, TUTORIAL_VOICE_027);
 							giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						}
 						
@@ -2755,6 +2883,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30017-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2768,7 +2900,7 @@ public class Q00255_Tutorial extends Quest
 				{
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
-						playTutorialVoice(talker, "tutorial_voice_026");
+						playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
 					}
@@ -2777,12 +2909,12 @@ public class Q00255_Tutorial extends Quest
 					{
 						if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 						{
-							playTutorialVoice(talker, "tutorial_voice_026");
+							playTutorialVoice(talker, TUTORIAL_VOICE_026);
 							giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						}
 						else
 						{
-							playTutorialVoice(talker, "tutorial_voice_027");
+							playTutorialVoice(talker, TUTORIAL_VOICE_027);
 							giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						}
 						
@@ -2813,6 +2945,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30129-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2827,14 +2963,14 @@ public class Q00255_Tutorial extends Quest
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
 						
-						playTutorialVoice(talker, "tutorial_voice_026");
+						playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
 					}
 					
 					if (talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200) && (getQuestItemsCount(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS) <= 100))
 					{
-						playTutorialVoice(talker, "tutorial_voice_027");
+						playTutorialVoice(talker, TUTORIAL_VOICE_027);
 						giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
 					}
@@ -2863,6 +2999,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30370-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2877,14 +3017,14 @@ public class Q00255_Tutorial extends Quest
 					if (!talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200))
 					{
 						
-						playTutorialVoice(talker, "tutorial_voice_026");
+						playTutorialVoice(talker, TUTORIAL_VOICE_026);
 						giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 						addExpAndSp(talker, 0, 50);
 					}
 					
 					if (talker.isMageClass() && (getQuestItemsCount(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) <= 200) && (getQuestItemsCount(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS) <= 100))
 					{
-						playTutorialVoice(talker, "tutorial_voice_027");
+						playTutorialVoice(talker, TUTORIAL_VOICE_027);
 						giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 						addExpAndSp(talker, 0, 50);
 					}
@@ -2913,6 +3053,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30528-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2937,7 +3081,7 @@ public class Q00255_Tutorial extends Quest
 						addExpAndSp(talker, 0, 50);
 					}
 					
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					showHtmlFile(talker, "30573-002.html");
 				}
 				break;
@@ -2955,6 +3099,10 @@ public class Q00255_Tutorial extends Quest
 				showHtmlFile(talker, "30573-006.html");
 				break;
 			}
+			default:
+			{
+				break;
+			}
 		}
 	}
 	
@@ -2965,7 +3113,7 @@ public class Q00255_Tutorial extends Quest
 			if ((talker.getRace() == Race.KAMAEL) && (talker.getPlayerClass().level() == 0) && (qs.getMemoStateEx(1) <= 3))
 			{
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 				addExpAndSp(talker, 0, 50);
 				qs.setMemoStateEx(1, 4);
 			}
@@ -3005,16 +3153,16 @@ public class Q00255_Tutorial extends Quest
 				startQuestTimer(npc.getId() + "", 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
-				showHtmlFile(talker, "30009-001.html");
+				showHtmlFile(talker, HTML_N_30009_001);
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
-			showHtmlFile(talker, "30009-002.html");
+			showHtmlFile(talker, HTML_N_30009_002);
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
 		{
@@ -3027,7 +3175,7 @@ public class Q00255_Tutorial extends Quest
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 				
 			}
 			
@@ -3035,12 +3183,12 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 				{
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 				}
 				else
 				{
-					playTutorialVoice(talker, "tutorial_voice_027");
+					playTutorialVoice(talker, TUTORIAL_VOICE_027);
 					giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 			}
@@ -3053,7 +3201,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3083,16 +3231,16 @@ public class Q00255_Tutorial extends Quest
 				startQuestTimer(npc.getId() + "", 30000, npc, talker);
 				qs.setMemoStateEx(1, 0);
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
-				showHtmlFile(talker, "30019-001.html");
+				showHtmlFile(talker, HTML_N_30019_001);
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
-			showHtmlFile(talker, "30019-002.html");
+			showHtmlFile(talker, HTML_N_30019_002);
 		}
 		
 		if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
@@ -3106,19 +3254,19 @@ public class Q00255_Tutorial extends Quest
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 			}
 			
 			if (talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS) && !hasQuestItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
 				if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 				{
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 				}
 				else
 				{
-					playTutorialVoice(talker, "tutorial_voice_027");
+					playTutorialVoice(talker, TUTORIAL_VOICE_027);
 					giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 			}
@@ -3131,7 +3279,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3162,11 +3310,11 @@ public class Q00255_Tutorial extends Quest
 				
 				if (!talker.isMageClass())
 				{
-					showHtmlFile(talker, "30009-001.html");
+					showHtmlFile(talker, HTML_N_30009_001);
 				}
 				else
 				{
-					showHtmlFile(talker, "30019-001.html");
+					showHtmlFile(talker, HTML_N_30019_001);
 				}
 				
 				qs.setMemoStateEx(1, 0);
@@ -3174,18 +3322,18 @@ public class Q00255_Tutorial extends Quest
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
 			if (!talker.isMageClass())
 			{
-				showHtmlFile(talker, "30009-002.html");
+				showHtmlFile(talker, HTML_N_30009_002);
 			}
 			else
 			{
-				showHtmlFile(talker, "30019-002.html");
+				showHtmlFile(talker, HTML_N_30019_002);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
@@ -3209,7 +3357,7 @@ public class Q00255_Tutorial extends Quest
 			
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 			}
 			
@@ -3217,12 +3365,12 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 				{
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 				else
 				{
-					playTutorialVoice(talker, "tutorial_voice_027");
+					playTutorialVoice(talker, TUTORIAL_VOICE_027);
 					giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 			}
@@ -3233,7 +3381,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3265,27 +3413,27 @@ public class Q00255_Tutorial extends Quest
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				if (!talker.isMageClass())
 				{
-					showHtmlFile(talker, "30009-001.html");
+					showHtmlFile(talker, HTML_N_30009_001);
 				}
 				else
 				{
-					showHtmlFile(talker, "30019-001.html");
+					showHtmlFile(talker, HTML_N_30019_001);
 				}
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
 			if (!talker.isMageClass())
 			{
-				showHtmlFile(talker, "30009-002.html");
+				showHtmlFile(talker, HTML_N_30009_002);
 			}
 			else
 			{
-				showHtmlFile(talker, "30019-002.html");
+				showHtmlFile(talker, HTML_N_30019_002);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
@@ -3297,7 +3445,7 @@ public class Q00255_Tutorial extends Quest
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 			}
 			
@@ -3305,12 +3453,12 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 				{
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 				}
 				else
 				{
-					playTutorialVoice(talker, "tutorial_voice_027");
+					playTutorialVoice(talker, TUTORIAL_VOICE_027);
 					giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 			}
@@ -3330,7 +3478,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3363,21 +3511,21 @@ public class Q00255_Tutorial extends Quest
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				if (!talker.isMageClass())
 				{
-					showHtmlFile(talker, "30009-001.html");
+					showHtmlFile(talker, HTML_N_30009_001);
 				}
 				else
 				{
-					showHtmlFile(talker, "30019-001.html");
+					showHtmlFile(talker, HTML_N_30019_001);
 				}
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
-			showHtmlFile(talker, "30009-002.html");
+			showHtmlFile(talker, HTML_N_30009_002);
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && hasQuestItems(talker, BLUE_GEMSTONE))
 		{
@@ -3388,7 +3536,7 @@ public class Q00255_Tutorial extends Quest
 			qs.setMemoState((qs.getMemoState() & 2147483392) | 4);
 			if (!talker.isMageClass() && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 			}
 			
@@ -3396,12 +3544,12 @@ public class Q00255_Tutorial extends Quest
 			{
 				if (talker.getPlayerClass() == PlayerClass.ORC_MAGE)
 				{
-					playTutorialVoice(talker, "tutorial_voice_026");
+					playTutorialVoice(talker, TUTORIAL_VOICE_026);
 					giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 				}
 				else
 				{
-					playTutorialVoice(talker, "tutorial_voice_027");
+					playTutorialVoice(talker, TUTORIAL_VOICE_027);
 					giveItems(talker, SPIRITSHOT_NO_GRADE_FOR_BEGINNERS, 100);
 				}
 			}
@@ -3416,7 +3564,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3448,7 +3596,7 @@ public class Q00255_Tutorial extends Quest
 				enableTutorialEvent(qs, (qs.getMemoState() & 2147483392) | 1048576);
 				if (!talker.isMageClass())
 				{
-					showHtmlFile(talker, "30009-001.html");
+					showHtmlFile(talker, HTML_N_30009_001);
 				}
 				else
 				{
@@ -3457,14 +3605,14 @@ public class Q00255_Tutorial extends Quest
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
 		{
 			if (!talker.isMageClass())
 			{
-				showHtmlFile(talker, "30009-002.html");
+				showHtmlFile(talker, HTML_N_30009_002);
 			}
 			else
 			{
@@ -3492,7 +3640,7 @@ public class Q00255_Tutorial extends Quest
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
 			}
 			
-			playTutorialVoice(talker, "tutorial_voice_026");
+			playTutorialVoice(talker, TUTORIAL_VOICE_026);
 		}
 		else if (qs.getMemoStateEx(1) == 3)
 		{
@@ -3500,7 +3648,7 @@ public class Q00255_Tutorial extends Quest
 		}
 		else if (qs.getMemoStateEx(1) > 3)
 		{
-			showHtmlFile(talker, "30009-005.html");
+			showHtmlFile(talker, HTML_N_30009_005);
 		}
 	}
 	
@@ -3534,7 +3682,7 @@ public class Q00255_Tutorial extends Quest
 			}
 			else
 			{
-				showHtmlFile(talker, "30009-006.html");
+				showHtmlFile(talker, HTML_N_30009_006);
 			}
 		}
 		else if (((qs.getMemoStateEx(1) == 0) || (qs.getMemoStateEx(1) == 1) || (qs.getMemoStateEx(1) == 2)) && !hasQuestItems(talker, BLUE_GEMSTONE))
@@ -3552,7 +3700,7 @@ public class Q00255_Tutorial extends Quest
 			if ((talker.getRace() == Race.KAMAEL) && (talker.getPlayerClass().level() == 0) && !hasQuestItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS))
 			{
 				giveItems(talker, SOULSHOT_NO_GRADE_FOR_BEGINNERS, 200);
-				playTutorialVoice(talker, "tutorial_voice_026");
+				playTutorialVoice(talker, TUTORIAL_VOICE_026);
 			}
 		}
 		else if (qs.getMemoStateEx(1) == 3)

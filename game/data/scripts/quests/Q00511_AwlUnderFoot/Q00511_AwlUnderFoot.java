@@ -45,23 +45,25 @@ import com.l2journey.gameserver.util.LocationUtil;
  */
 public class Q00511_AwlUnderFoot extends Quest
 {
+	private static final String PH_PLAYER = "%player%";
+
 	protected class FAUWorld extends InstanceWorld
 	{
 	}
 	
 	public static class FortDungeon
 	{
-		private final int INSTANCEID;
+		private final int instanceId;
 		private long _reEnterTime = 0;
 		
 		public FortDungeon(int iId)
 		{
-			INSTANCEID = iId;
+			instanceId = iId;
 		}
 		
 		public int getInstanceId()
 		{
-			return INSTANCEID;
+			return instanceId;
 		}
 		
 		public long getReEnterTime()
@@ -103,9 +105,9 @@ public class Q00511_AwlUnderFoot extends Quest
 					spawnId = RAIDS3[getRandom(RAIDS3.length)];
 				}
 				final Npc raid = addSpawn(spawnId, 53319, 245814, -6576, 0, false, 0, false, _world.getInstanceId());
-				if (raid instanceof RaidBoss)
+				if (raid instanceof RaidBoss raidBoss)
 				{
-					((RaidBoss) raid).setUseRaidCurse(false);
+					raidBoss.setUseRaidCurse(false);
 				}
 			}
 			catch (Exception e)
@@ -120,7 +122,7 @@ public class Q00511_AwlUnderFoot extends Quest
 	
 	private static final long RAID_SPAWN_DELAY = 120000;
 	
-	private final Map<Integer, FortDungeon> _fortDungeons = new HashMap<>(21);
+	private final Map<Integer, FortDungeon> _fortDungeons = HashMap.newHashMap(21);
 	// QUEST ITEMS
 	private static final int DL_MARK = 9797;
 	// REWARDS
@@ -210,11 +212,11 @@ public class Q00511_AwlUnderFoot extends Quest
 			final QuestState qs = getQuestState(partyMember, false);
 			if ((qs == null) || (qs.getCond() < 1))
 			{
-				return getHtm(player, "FortressWarden-05.htm").replace("%player%", partyMember.getName());
+				return getHtm(player, "FortressWarden-05.htm").replace(PH_PLAYER, partyMember.getName());
 			}
 			if (!LocationUtil.checkIfInRange(1000, player, partyMember, true))
 			{
-				return getHtm(player, "FortressWarden-06.htm").replace("%player%", partyMember.getName());
+				return getHtm(player, "FortressWarden-06.htm").replace(PH_PLAYER, partyMember.getName());
 			}
 		}
 		return null;
@@ -254,7 +256,7 @@ public class Q00511_AwlUnderFoot extends Quest
 		{
 			if ((partyMember.getClan() == null) || (partyMember.getClan().getFortId() == 0) || (partyMember.getClan().getFortId() != fortress.getResidenceId()))
 			{
-				return getHtm(player, "FortressWarden-05.htm").replace("%player%", partyMember.getName());
+				return getHtm(player, "FortressWarden-05.htm").replace(PH_PLAYER, partyMember.getName());
 			}
 		}
 		return null;
@@ -296,7 +298,7 @@ public class Q00511_AwlUnderFoot extends Quest
 		dungeon.setReEnterTime(System.currentTimeMillis() + REENTERTIME);
 		InstanceManager.getInstance().addWorld(world);
 		final int instanceId = world.getInstanceId();
-		LOGGER.info("Fortress AwlUnderFoot started " + dungeon.getInstanceId() + " Instance: " + instanceId + " created by player: " + player.getName());
+		LOGGER.info(() -> "Fortress AwlUnderFoot started " + dungeon.getInstanceId() + " Instance: " + instanceId + " created by player: " + player.getName());
 		ThreadPool.schedule(new spawnRaid((FAUWorld) world), RAID_SPAWN_DELAY);
 		
 		// teleport players
@@ -373,9 +375,8 @@ public class Q00511_AwlUnderFoot extends Quest
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
 		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof FAUWorld)
+		if (tmpworld instanceof FAUWorld world)
 		{
-			final FAUWorld world = (FAUWorld) tmpworld;
 			if (ArrayUtil.contains(RAIDS3, npc.getId()))
 			{
 				final Party party = player.getParty();
